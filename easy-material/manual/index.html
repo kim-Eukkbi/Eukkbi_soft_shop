@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="img/logo.png">
+<style>
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { margin: 0; }
+  img { max-width: 100%; }
+</style>
+<title>Easy Material Manual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Jua&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+  /* Easy Material's buyer manual, in the Easy Ikiiki manual's layout (sticky header with the language switch, a table
+     of contents beside one reading column, Unity screenshots framed like editor windows), recoloured to the product's
+     periwinkle and peach. Built into the shop site by Booth/build-site.ps1. */
+  :root {
+    --bg: #f5f6ff;
+    --surface: #ffffff;
+    --surface-2: #eceeff;
+    --ink: #262a40;
+    --muted: #61677f;
+    --line: #dcdff5;
+    --accent: #4f5ae0;
+    --accent-ink: #ffffff;
+    --accent-soft: #dfe2ff;
+    --lav: #c4602a;
+    --lav-soft: #ffeadc;
+    --tip: #eceeff;
+    --tip-ink: #353fa8;
+    --warn: #fff2dc;
+    --warn-ink: #855510;
+    --frame: #24262c;
+
+    --font-display: "M PLUS Rounded 1c", "Noto Sans JP", "Hiragino Maru Gothic ProN", sans-serif;
+    --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+    --header-h: 60px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #12131c; --surface: #1a1c28; --surface-2: #22253a; --ink: #e8eaf7; --muted: #a5aac4; --line: #2c3047;
+      --accent: #a7b0ff; --accent-ink: #151833; --accent-soft: #262b4d; --lav: #ffb48a; --lav-soft: #3a2a20;
+      --tip: #1f2340; --tip-ink: #b9c0ff; --warn: #33270f; --warn-ink: #f2c879; --frame: #0d0d12;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #12131c; --surface: #1a1c28; --surface-2: #22253a; --ink: #e8eaf7; --muted: #a5aac4; --line: #2c3047;
+    --accent: #a7b0ff; --accent-ink: #151833; --accent-soft: #262b4d; --lav: #ffb48a; --lav-soft: #3a2a20;
+    --tip: #1f2340; --tip-ink: #b9c0ff; --warn: #33270f; --warn-ink: #f2c879; --frame: #0d0d12;
+    color-scheme: dark;
+  }
+  html[lang="ko"] {
+    --font-display: "Jua", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+    --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  html[lang="en"] { --font-body: "Noto Sans JP", "Segoe UI", system-ui, sans-serif; }
+
+  /* Other languages stay hidden even where a rule below sets display. */
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.75;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10;
+    background: var(--surface);
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--lav); outline-offset: 2px; border-radius: 6px; }
+
+  /* ---- Header ---- */
+  .bar {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar-inner {
+    max-width: 1120px; margin: 0 auto; min-height: var(--header-h);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 8px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .brand img { width: 34px; height: 34px; flex: none; }
+  .brand b { font-family: var(--font-display); font-weight: 800; font-size: 18px; line-height: 1.2; }
+  .brand small { display: block; color: var(--muted); font-size: 12px; letter-spacing: 0.04em; }
+  .langs { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: none; }
+  .langs button {
+    font: inherit; font-size: 14px; font-weight: 700; color: var(--muted); background: var(--surface);
+    border: 0; padding: 6px 14px; cursor: pointer;
+  }
+  .langs button + button { border-left: 1px solid var(--line); }
+  .langs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+
+  /* ---- Page ---- */
+  .wrap {
+    max-width: 1120px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 32px 64px;
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px;
+  }
+  @media (min-width: 980px) { .wrap { grid-template-columns: 210px minmax(0, 1fr); gap: 48px; } }
+
+  .toc { min-width: 0; }
+  .toc ol {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;
+  }
+  .toc a {
+    display: block; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 500;
+    padding: 4px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+  }
+  .toc a:hover { border-color: var(--accent); color: var(--accent); }
+  @media (min-width: 980px) {
+    .toc nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--header-h) + 24px); }
+    .toc ol { flex-direction: column; flex-wrap: nowrap; gap: 2px; }
+    .toc a { border: 0; background: none; padding: 6px 10px; border-radius: 8px; }
+    .toc a:hover { background: var(--surface-2); }
+  }
+  .toc .label { font-size: 12px; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 8px; font-weight: 700; }
+
+  main { min-width: 0; max-width: 760px; }
+  article { display: flex; flex-direction: column; gap: 56px; }
+  section { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--header-h) + 16px); display: flex; flex-direction: column; gap: 16px; }
+
+  .hero { gap: 14px; }
+  .eyebrow { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: 0.06em; margin: 0; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.3; }
+  h1 { font-size: clamp(30px, 6vw, 42px); font-weight: 800; }
+  h2 {
+    font-size: 26px; font-weight: 800; padding-bottom: 10px; border-bottom: 2px solid var(--accent-soft);
+    display: flex; align-items: baseline; gap: 10px;
+  }
+  h3 { font-size: 19px; font-weight: 700; margin-top: 8px; }
+  p { margin: 0; }
+  .lead { font-size: 18px; color: var(--muted); }
+  ul, ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+
+  .facts { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
+  .facts li {
+    font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 999px;
+    background: var(--lav-soft); color: var(--ink);
+  }
+  .facts li b { color: var(--lav); margin-right: 6px; }
+
+  /* Install steps: a real sequence, so numbered. */
+  .steps { list-style: none; padding: 0; counter-reset: step; gap: 12px; }
+  .steps li {
+    counter-increment: step; position: relative; padding: 14px 16px 14px 60px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  }
+  .steps li::before {
+    content: counter(step); position: absolute; left: 14px; top: 12px;
+    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent); color: var(--accent-ink); font-family: var(--font-display); font-weight: 800;
+  }
+
+  /* Window labels quoted in the text. */
+  .ui {
+    font-weight: 700; white-space: nowrap; padding: 0 6px; border-radius: 6px;
+    background: var(--surface-2); border: 1px solid var(--line); font-size: 0.92em;
+  }
+  code { font-family: var(--font-mono); font-size: 0.86em; background: var(--surface-2); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+
+  .note { padding: 12px 16px; border-radius: 12px; font-size: 15px; }
+  .note.tip { background: var(--tip); color: var(--tip-ink); }
+  .note.warn { background: var(--warn); color: var(--warn-ink); }
+  .quick { padding: 16px 18px; border-radius: 14px; background: var(--tip); color: var(--tip-ink); display: flex; flex-direction: column; gap: 8px; }
+  .quick strong { font-size: 19px; }
+  .quick ol { gap: 4px; }
+  .note b { margin-right: 6px; }
+
+  figure { margin: 4px 0; display: flex; flex-direction: column; gap: 8px; }
+  figure img { display: block; max-width: 100%; height: auto; border-radius: 10px; }
+  figure .shot { border: 6px solid var(--frame); border-radius: 14px; background: var(--frame); align-self: flex-start; max-width: 100%; }
+  figure .shot img { border-radius: 6px; }
+  figcaption { font-size: 13px; color: var(--muted); }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: start; }
+  .pair figure { margin: 0; }
+
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
+  details + details { margin-top: 8px; }
+  summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+  details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
+  details > *:last-child { margin-bottom: 14px; }
+
+  .contact { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .contact .id { font-family: var(--font-mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; user-select: all; }
+  .copy {
+    font: inherit; font-size: 13px; font-weight: 700; border: 1px solid var(--accent); color: var(--accent);
+    background: var(--surface); border-radius: 999px; padding: 4px 12px; cursor: pointer;
+  }
+
+  .foot {
+    text-align: center; color: var(--muted); font-size: 13px; padding-block: 24px 40px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="bar-inner">
+    <div class="brand">
+      <img src="img/logo.png" alt="" width="34" height="34">
+      <div>
+        <b>Easy Material</b>
+        <small data-lang="ja">マニュアル · Eukkbi_Soft</small>
+        <small data-lang="ko" hidden>설명서 · Eukkbi_Soft</small>
+        <small data-lang="en" hidden>Manual · Eukkbi_Soft</small>
+      </div>
+    </div>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" id="lang-ja" data-set-lang="ja" aria-pressed="true">日本語</button>
+      <button type="button" id="lang-ko" data-set-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" id="lang-en" data-set-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="toc">
+    <nav data-lang="ja" aria-label="目次">
+      <p class="label">目次</p>
+      <ol>
+        <li><a href="#ja-install">導入</a></li>
+        <li><a href="#ja-window">ウィンドウの見かた</a></li>
+        <li><a href="#ja-material">マテリアルごとに編集</a></li>
+        <li><a href="#ja-group">部位ごとに編集</a></li>
+        <li><a href="#ja-sync">同期（質感をそろえる）</a></li>
+        <li><a href="#ja-fix">壊れたマテリアルを直す</a></li>
+        <li><a href="#ja-queue">レンダーキューの整理</a></li>
+        <li><a href="#ja-light">ライティングメニュー</a></li>
+        <li><a href="#ja-ao">AO マップ</a></li>
+        <li><a href="#ja-how">しくみ</a></li>
+        <li><a href="#ja-faq">よくある質問</a></li>
+        <li><a href="#ja-info">注意事項・お問い合わせ</a></li>
+      </ol>
+    </nav>
+    <nav data-lang="ko" aria-label="목차" hidden>
+      <p class="label">목차</p>
+      <ol>
+        <li><a href="#ko-install">설치</a></li>
+        <li><a href="#ko-window">창 보는 법</a></li>
+        <li><a href="#ko-material">머티리얼별 편집</a></li>
+        <li><a href="#ko-group">부위별 편집</a></li>
+        <li><a href="#ko-sync">동기화 (질감 맞추기)</a></li>
+        <li><a href="#ko-fix">깨진 머티리얼 고치기</a></li>
+        <li><a href="#ko-queue">렌더 큐 정리</a></li>
+        <li><a href="#ko-light">라이팅 메뉴</a></li>
+        <li><a href="#ko-ao">AO 맵</a></li>
+        <li><a href="#ko-how">동작 방식</a></li>
+        <li><a href="#ko-faq">자주 묻는 질문</a></li>
+        <li><a href="#ko-info">주의사항·문의</a></li>
+      </ol>
+    </nav>
+    <nav data-lang="en" aria-label="CONTENTS" hidden>
+      <p class="label">CONTENTS</p>
+      <ol>
+        <li><a href="#en-install">Install</a></li>
+        <li><a href="#en-window">The window</a></li>
+        <li><a href="#en-material">Edit one material</a></li>
+        <li><a href="#en-group">Edit by group</a></li>
+        <li><a href="#en-sync">Sync (match the look)</a></li>
+        <li><a href="#en-fix">Fixing broken materials</a></li>
+        <li><a href="#en-queue">Render queue clean-up</a></li>
+        <li><a href="#en-light">Lighting menu</a></li>
+        <li><a href="#en-ao">AO maps</a></li>
+        <li><a href="#en-how">How it works</a></li>
+        <li><a href="#en-faq">FAQ</a></li>
+        <li><a href="#en-info">Notes and contact</a></li>
+      </ol>
+    </nav>
+  </aside>
+  <main>
+    <article data-lang="ja">
+
+<section class="hero" id="ja-top">
+  <p class="eyebrow">EASY MATERIAL · イージーマテリアル</p>
+  <h1>lilToon・Poiyomi の設定を、解説を見ながらひとつの窓で。</h1>
+  <p class="lead">項目ごとの解説を見ながらマテリアルを直したり、衣装・髪・肌でバラバラな質感をそろえたり、ゲームの中で明るさを変えたりできるツールです。元のマテリアルファイルは変更しません。</p>
+  <ul class="facts"><li><b>Unity</b>2022.3</li><li><b>VRChat SDK</b>3.10+</li><li><b>Modular Avatar</b>1.18+</li><li><b>NDMF</b>1.14+</li><li><b>lilToon / Poiyomi</b></li></ul>
+  <div class="quick"><strong>3 ステップ</strong><ol><li><code>Easy_Material.prefab</code> をアバターの中に入れる</li><li><span class="ui">イージーマテリアルのウィンドウを開く</span> で設定</li><li>そのままアップロード</li></ol></div>
+</section>
+
+<section id="ja-install">
+  <h2>導入</h2>
+  <ol class="steps">
+    <li>VCC（VRChat Creator Companion）で <b>Modular Avatar</b> をプロジェクトに追加します（NDMF も一緒に入ります）。</li>
+    <li>unitypackage を Unity にドラッグ＆ドロップしてインポートします。<code>Assets/Eukkbi_Soft/Easy_Material</code> ができます。</li>
+    <li><code>Easy_Material.prefab</code> を Hierarchy のアバターの中に入れます。場所はアバターの中ならどこでも大丈夫です。</li>
+    <li>プレハブを選んでインスペクターの <span class="ui">イージーマテリアルのウィンドウを開く</span> を押すか、メニューの <b>Tools › Eukkbi_Soft › Easy Material</b> から開きます。</li>
+  </ol>
+  <p class="note tip"><b>ヒント</b>言語はウィンドウ右上で 日本語 / 한국어 / English を切り替えられます。設定はこのプレハブに保存され、アップロードされるアバターからは消えます。</p>
+</section>
+
+<section id="ja-window">
+  <h2>ウィンドウの見かた</h2>
+  <figure><div class="shot"><img src="img/window_ja.png" alt="イージーマテリアルのウィンドウ" width="1200" height="960" loading="lazy"></div><figcaption>左：アバターのマテリアル一覧　右：マテリアル / 同期 / オプション のタブ（ここでは「明るさの上限」の解説を表示中）</figcaption></figure>
+  <ul>
+    <li><b>上の欄</b>：編集するアバター。<span class="ui">シーンビューでプレビュー</span> をオンにすると、変えた見た目がシーンビューのアバターにそのまま表示されます（NDMF のプレビュー）。<span class="ui">シーンで見る</span> でシーンビューのカメラをアバターに合わせます。</li>
+    <li><b>左のリスト</b>：マテリアルを 肌・髪・目・服・小物 などの部位ごとに表示します。シェーダー名とレンダーキュー、<span class="ui">基準</span> <span class="ui">同期中</span> <span class="ui">変更</span> の印が付きます。上の欄で名前を絞り込めます。</li>
+    <li>部位の分け方は名前から自動で決まります。違うときは、行を右クリックして部位を選び直してください。行の右のチェックを外したマテリアルは、イージーマテリアルの対象から外れます。</li>
+    <li>オフのオブジェクトだけが使うマテリアルは、下の <span class="ui">オフのオブジェクト</span> にまとまっています。</li>
+    <li>まだ何も設定していないアバターでは、マテリアルタブの上に <span class="ui">はじめに：やりたいことから選んでください</span> が出て、やりたいことごとに行き先のタブへ移れます（✕ で閉じられます）。</li>
+    <li><span class="ui">シーンビューでプレビュー</span> がオフのときは、ヘッダーの下にオレンジの帯が出ます。<span class="ui">オンにする</span> で戻せます。</li>
+    <li>タイトルの横はバージョンです（例：v1.0.0）。</li>
+    <li><b>壊れたマテリアル</b>：マテリアルが外れた枠やシェーダーが壊れたマテリアルがあると、ヘッダーの下に赤い帯が、一覧のいちばん上に「壊れたマテリアル」が出ます（<a href="#ja-fix">壊れたマテリアルを直す</a>）。</li>
+  </ul>
+  <figure><div class="shot"><img src="img/start_ja.png" alt="はじめにの案内" width="856" height="232" loading="lazy"></div><figcaption>まだ何も設定していないアバターで出る「はじめに」。ボタンで行き先のタブへ移れます。</figcaption></figure>
+</section>
+
+<section id="ja-material">
+  <h2>マテリアルごとに編集</h2>
+  <p>「マテリアル」タブの <span class="ui">マテリアルごと</span> で、左のリストで選んだマテリアルの lilToon・Poiyomi の項目を直接変えられます。</p>
+  <figure><div class="shot"><img src="img/material_ja.png" alt="マテリアルのカード" width="856" height="316" loading="lazy"></div><figcaption>変えた項目の数と「すべて元に戻す」。表示の切り替えとヘルプのオン／オフ。</figcaption></figure>
+  <ul>
+    <li>上のカードに <span class="ui">このアバターで変えた項目 N 個</span> と <span class="ui">すべて元に戻す</span>。<span class="ui">場所を表示</span> で、そのマテリアルを使っているオブジェクトを選びます。</li>
+    <li><span class="ui">項目ごと（解説つき）</span> / <span class="ui">シェーダー本来の画面</span>：いつもの lilToon・Poiyomi のインスペクターで変えても、同じようにこのアバターの設定として保存されます。</li>
+    <li><span class="ui">ヘルプ オン</span> / <span class="ui">ヘルプ オフ</span>：オンだと項目を押したときに右に解説が出ます。</li>
+    <li><span class="ui">項目名で検索</span>：日本語・英語・韓国語のどれでも、プロパティ名（<code>_OutlineWidth</code> など）でも探せます。「輪郭線の太さ」「アウトライン 太さ」のように言葉を続けても見つかります。</li>
+    <li>セクションを押して開き、値をそのまま変えます。変えた行には <span class="ui">戻す</span> が付き、1 つずつ元に戻せます。Ctrl+Z も使えます。セクションの <span class="ui">解説</span> で、その機能全体の説明が出ます。</li>
+    <li>部位ごとの設定や同期で変わった値も一緒に表示されます。ここで変えると、その上に上書きします。</li>
+  </ul>
+  <h3>解説とプレビュー</h3>
+  <figure><div class="shot"><img src="img/guide_ja.png" alt="解説パネル" width="372" height="470" loading="lazy"></div><figcaption>「明るさの上限」の解説。低く・いま・高く を並べて比べます。</figcaption></figure>
+  <ul>
+    <li>項目を押すと右に、その項目が何をするか、機能全体の説明、いまの値、プレビュー画像（低く / いま / 高く、オフ / オン、テクスチャなし / あり など）と、何が変わったかの一言が出ます。</li>
+    <li>選択肢のある項目は、選択肢ごとの解説とプレビュー、<span class="ui">これに変える</span> が出ます。</li>
+    <li><span class="ui">テクスチャを消す</span> で陰影だけを比べ、<span class="ui">実際のメッシュで見る</span> で球ではなくそのマテリアルのメッシュで描きます。プレビューはマテリアルのコピーで描くので、元のマテリアルは変わりません。</li>
+  </ul>
+  <p class="note tip"><b>解説の範囲</b>lilToon は全 456 項目と選択肢 447 個すべてに解説があります。Poiyomi は 3,186 項目に対応し、主な項目は書き下ろしの解説、ほかは項目の名前と種類から作った説明と Poiyomi 自体のヒントを表示します。</p>
+  <h3>レンダーキュー</h3>
+  <p>カードの下の <span class="ui">レンダーキュー</span> を開くと、そのマテリアルだけ <span class="ui">自動で整える</span> / <span class="ui">元の値のまま</span> / <span class="ui">手動で入力</span> を選べます（<a href="#ja-queue">レンダーキューの整理</a>）。</p>
+</section>
+
+<section id="ja-group">
+  <h2>部位ごとに編集</h2>
+  <p>「マテリアル」タブの <span class="ui">部位ごと</span> で、顔・肌・髪・目・服などの部位のマテリアルすべてに、同じ値をまとめて入れます。</p>
+  <figure><div class="shot"><img src="img/group_ja.png" alt="部位ごとの編集" width="856" height="800" loading="lazy"></div><figcaption>「服・小物」の 4 マテリアルに同じ値。変えた行には自動でチェックが入ります。</figcaption></figure>
+  <ul>
+    <li>上で部位を選びます。<span class="ui">この値が入るマテリアル</span> で、値が入るマテリアルを確かめられます。<span class="ui">すべての部位をまとめて編集</span> をオンにすると、すべての部位に入ります。</li>
+    <li>項目は「明るさ・ライティング」「影」「リムライト」などのまとまりに、何が変わるかわかる名前で並びます。</li>
+    <li>値を変えるとその行に自動でチェックが入り、チェックを外すと、それぞれのマテリアルの元の値に戻ります。薄い値は、まだ決めていないマテリアルそれぞれの値です。</li>
+    <li>マテリアルごとに値が違う行には <span class="ui">（ばらばら）</span> が付き、スライダーのつまみが出ません。動かすと全部に同じ値が入ります。</li>
+    <li><span class="ui">この部位の変更をすべて戻す</span> で、その部位に入れた値をまとめて外せます。</li>
+    <li>同期が上書きするまとまりには <span class="ui">同期が上書き</span> が付きます。</li>
+    <li>Poiyomi のマテリアルにも、対応する項目に同じ値が入ります（影の値は Poiyomi の「Multilayer Math」ライティングで使われます。Poiyomi にない項目は隠れます）。</li>
+  </ul>
+</section>
+
+<section id="ja-sync">
+  <h2>同期（質感をそろえる）</h2>
+  <p>衣装や髪を変えて部位ごとに見た目がばらばらなときは、気に入ったマテリアル 1 つを基準に、ほかを合わせます。基準をあとで直すと、合わせたマテリアルもついてきます。</p>
+  <p class="note tip"><b>まずはそのまま</b>基準には最初から、肌のマテリアル（不透明で影がオンのもの）が自動で選ばれ、合わせる項目も明るさ・影・リムになっています。範囲は「すべて」（目は除く）なので、<span class="ui">マテリアル N 個を同期</span> を押すだけでアバター全体がそろいます（色はそれぞれのまま）。</p>
+  <h3>1. プレビュー</h3>
+  <figure><div class="shot"><img src="img/sync_stage_ja.png" alt="同期のプレビュー" width="856" height="622" loading="lazy"></div><figcaption>アバターとマテリアルのカード。緑が基準、枠だけが「そろう」、灰色が「そのまま」。</figcaption></figure>
+  <ul>
+    <li>カードを押すと、そのマテリアルが基準になります。</li>
+    <li><span class="ui">いま</span> / <span class="ui">同期後</span> / <span class="ui">並べる</span> / <span class="ui">違い</span> で見比べ、全身 / 上半身 / 顔 を切り替えます。<span class="ui">並べる</span> は左にいま、右に同期後を並べ、回転や拡大も両方いっしょに動きます（この表示ではカードは隠れます）。<span class="ui">違い</span> は変わる所をオレンジで塗り、アバターの何 % が違って見えるかを出します（薄い影のぼかしなど、絵では見えにくい違いも見つかります）。左ドラッグで回転、ホイールで拡大、右ドラッグで移動、<span class="ui">最初に戻す</span> で正面に戻ります。</li>
+  </ul>
+  <figure><div class="shot"><img src="img/sync_diff_ja.png" alt="違いの表示" width="856" height="560" loading="lazy"></div><figcaption>「違い」：髪を基準に服をそろえると変わる所（オレンジ）。下に、アバターの何 % が違って見えるかが出ます。</figcaption></figure>
+  <h3>2. 合わせる項目、3. 変える範囲</h3>
+  <figure><div class="shot"><img src="img/sync_steps_ja.png" alt="合わせる項目と変える範囲" width="856" height="810" loading="lazy"></div><figcaption>合わせる項目、変える範囲（この基準は影とリムがオフなので注意が出ています）、同期ボタン、適用中の同期。</figcaption></figure>
+  <ul>
+    <li><b>合わせる項目</b>：明るさ・ライティング / 影 / リムライト / 光沢・反射 / 輪郭線 / 色味。ふつうは明るさ・影・リムで十分です。</li>
+    <li><span class="ui">色も合わせる（影・リム・輪郭線の色）</span>：オフなら色はそれぞれのまま。<span class="ui">テクスチャ・マスクも合わせる</span> もあります。</li>
+    <li><span class="ui">シェーダーの項目から詳しく選ぶ</span>：基準のシェーダーのセクションを直接選び、セクションの中の項目を 1 つずつ外せます。</li>
+    <li><b>変える範囲</b>：<span class="ui">基準のマテリアル</span> の行でいまの基準を確認できます。<span class="ui">部位ごと</span> なら すべて / 顔 / 肌 / 髪 / 目 / 服・小物（<span class="ui">目はそのまま</span> も）、<span class="ui">マテリアルごと</span> なら合わせるマテリアルを押して選びます（もう一度押すと外れます）。</li>
+    <li>基準が半透明のマテリアルだったり、合わせる「影」「リムライト」が基準でオフだったりすると、基準の行の下に注意が出ます（そのまま同期すると、合わせるマテリアルの影やリムもオフになります）。</li>
+    <li>そろうマテリアルが下に並びます。<span class="ui">変わる値を見る</span> を開くと、マテリアルごとに変わる値（例：影のぼかし 0.25 → 0.77）が出ます。<span class="ui">マテリアル N 個を同期</span> で同期します。</li>
+  </ul>
+  <figure><div class="shot"><img src="img/sync_changes_ja.png" alt="変わる値" width="856" height="600" loading="lazy"></div><figcaption>「変わる値を見る」を開いたところ。</figcaption></figure>
+  <h3>適用中の同期・元に戻す</h3>
+  <ul>
+    <li>同期は「ルール」として <span class="ui">適用中の同期</span> に残り、プレビューとアップロードのたびに基準のいまの値を読みます。</li>
+    <li>上から順に適用され、下のルールが優先です。チェックを外すと一時的にオフになります。</li>
+    <li><span class="ui">戻す</span> でその同期の前に、<span class="ui">すべて戻す</span> ですべての同期の前に戻ります。同期した直後はボタンの下に <span class="ui">同期前に戻す</span> も出ます。同期はマテリアルファイルを変えないので、いつでも戻せます。</li>
+  </ul>
+</section>
+
+<section id="ja-fix">
+  <h2>壊れたマテリアルを直す</h2>
+  <p>シーンでピンク色になったり見えなかったりする部分は、マテリアルが外れた枠か、シェーダーが壊れたマテリアルです。アバターにあると、ウィンドウのヘッダーの下に赤い帯が出ます。</p>
+  <figure><div class="shot"><img src="img/fix_compare.png" alt="直す前と直した後" width="812" height="507" loading="lazy"></div><figcaption>左：直す前（髪の枠が外れ、肌は lilToon、服は Poiyomi のシェーダーが壊れた状態）。右：<span class="ui">元のアバターにすぐ適用</span> を押した後。キプフェルの複製でわざと壊した例です。</figcaption></figure>
+  <figure><div class="shot"><img src="img/fix_ja.png" alt="壊れたマテリアルの帯" width="1200" height="229" loading="lazy"></div><figcaption>何が壊れていて、それぞれどう直すかが並びます。</figcaption></figure>
+  <ul>
+    <li><b>lilToon は lilToon に、Poiyomi は Poiyomi に</b>：壊れたマテリアルの元のシェーダーを調べ、設定そのままでつなぎ直します（ロックされた Poiyomi はロックを解除し、アップロード時に Poiyomi がまたロックします）。</li>
+    <li><b>外れた枠</b>：モデルファイルに残っているマテリアル名で、アバターのフォルダからマテリアルを探してつなぎます。見つからなければ新しく作ります（同じ名前のテクスチャがあれば入れます）。</li>
+    <li><b>分からないものだけ選ぶ</b>：元のシェーダーが分からないもの・このプロジェクトに入っていないもの、見つからない枠があるときだけ、lilToon か Poiyomi を選ぶボタンが出ます。最初はアバターに多いほうが選ばれています。</li>
+    <li><b>元のアバターにすぐ適用</b>：このボタンだけは、アップロード用のコピーではなくシーンのアバターそのものを直します。シーンを保存すれば残り、Ctrl+Z で元に戻せます。</li>
+  </ul>
+  <p class="note tip"><b>元のファイルは変わりません</b>壊れたマテリアルのファイルはそのままで、直したものはコピーとして <code>Assets/Easy Material Generated/&lt;アバター名&gt;/Fixed</code> に保存されます。Poiyomi のマテリアルが壊れているのに Poiyomi が入っていない場合は、Poiyomi を入れるだけで元どおりになります（帯にもそう出ます）。</p>
+</section>
+
+<section id="ja-queue">
+  <h2>レンダーキューの整理</h2>
+  <p>ワールドで服が透けて見えたり、髪や顔のエフェクトが消えたりするのは、たいていマテリアルを描く順番（レンダーキュー）がばらばらだったり、ワールドの半透明エフェクト（水・ガラス・霧、ふつう 3000）と重なったりするためです。「オプション」タブで、アバター全体の順番をアップロード時にまとめて整えます。</p>
+  <figure><div class="shot"><img src="img/queue_ja.png" alt="レンダーキューの整理" width="856" height="520" loading="lazy"></div><figcaption>透けて見えそうな髪を見つけた例：「アップロード時に直すもの」と、マテリアルごとの種類・理由・キュー（前 → 後）。</figcaption></figure>
+  <ul>
+    <li>オンにする前から、透けて見えそうなマテリアルを理由つきで知らせます（霧・水などの効果で透けて見えることがある / 半透明の部分越しに透けることがある / 空に隠れて見えないことがある）。</li>
+    <li>新しく入れたときからオンです。オンのときは <span class="ui">アップロード時に直すもの</span> に、直すマテリアルと理由が出ます。ほかのマテリアルも、パーツどうしの前後が入れ替わらないように一緒に動くことがあります（理由は各行に）。</li>
+    <li><span class="ui">アップロード時に自動で整える（おすすめ）</span>：不透明 2000 → カットアウト 2450 → 深度を書く半透明 2460 から（元の順番のまま）→ 深度を書かない半透明（レンズやエフェクト）3000 から。</li>
+    <li>ステンシルを使うマテリアル、lilToon の特殊シェーダー（フェイクシャドウ・オーバーレイ・ファー・宝石・屈折）、すでに安全な不透明・カットアウトはそのままにします。</li>
+    <li>色替えトグル（MA Material Setter・Material Swap、アニメーションでのマテリアル差し替え）で入るマテリアルも同じルールで整えます。シェーダーは問いません。</li>
+    <li>開始キューなどは <span class="ui">詳細設定</span> で変えられます。</li>
+  </ul>
+</section>
+
+<section id="ja-light">
+  <h2>ライティングメニュー</h2>
+  <p>ワールドの照明でアバターが明るすぎたり暗すぎたりするとき、ゲームの中で自分で直せる円形スライダーを Expression メニューに入れます。</p>
+  <figure><div class="shot"><img src="img/light_ja.png" alt="ライティングメニューの設定" width="856" height="600" loading="lazy"></div><figcaption>メニュー名が空欄なら、ウィンドウの言語の名前（ライティング）になります。</figcaption></figure>
+  <ul>
+    <li><span class="ui">アップロード時にメニューを追加</span>、<span class="ui">メニュー名</span>、<span class="ui">メニューアイコン</span>。</li>
+    <li><b>明るさ</b>：50% がいまの見た目。0% で真っ暗（発光する部分だけ残ります）、100% でいちばん明るく（暗いワールドでも元の色の明るさ、明るいワールドでは 2 倍まで）。</li>
+    <li><b>ワールドの照明の色を無視</b>：0% がいまの見た目。上げるほど赤や青の照明に染まらず、明るさだけを受けます。</li>
+    <li><b>ライト無視（アンリット）</b>：0% がいまの見た目。100% で照明を受けず、テクスチャの色そのままに見えます（影と立体感はなくなります）。</li>
+    <li>最初の位置がいまの見た目なので、メニューを入れるだけでは何も変わりません。値はマテリアルごとの元の値が基準です。</li>
+    <li><span class="ui">ほかの人にも見えるように（同期）</span>：オンでスライダー 1 つ 8 bit（3 つで 24 bit）、オフなら 0 bit で自分の画面だけ。<span class="ui">値を保存する</span> でワールドを移っても値が残ります。</li>
+    <li>lilToon・Poiyomi（ロックされた Poiyomi も）に効きます。下の <span class="ui">シーンビューでプレビュー</span> のスライダーで、シーンビューで試せます（アップロードには影響しません）。</li>
+  </ul>
+  <h3>メニューの場所</h3>
+  <figure><div class="shot"><img src="img/picker_ja.png" alt="メニューの場所を選ぶ" width="460" height="640" loading="lazy"></div><figcaption>ゲーム内と同じ見た目の円形メニュー。緑の縁の項目がライティングです。</figcaption></figure>
+  <ul>
+    <li><span class="ui">メニューの場所を選ぶ</span> で円形メニューが開きます。サブメニューを開いて <span class="ui">このメニューに入れる</span>。何番目かは、項目をほかの項目へドラッグするか ◀ ▶ で選びます。</li>
+    <li>ほかのメニューに入れると、このオブジェクトに MA Menu Installer が付き、アップロード時にそこへ入ります。<span class="ui">いちばん上に戻す</span> で元に戻ります。<span class="ui">MA の一覧で選ぶ</span> から Modular Avatar の選択画面も使えます。</li>
+    <li>イージーいきいきが入っているアバターでは、いきいきのメニューも同じ画面に表示されます。</li>
+  </ul>
+</section>
+
+<section id="ja-ao">
+  <h2>AO マップ（すき間の影）</h2>
+  <p>服のしわの間、わきの下、髪の下など光が届きにくい所をアバターの形から計算し、マテリアルごとに暗く塗るマップ（AO）を作ります。「オプション」タブにあります。</p>
+  <div class="pair">
+    <figure><img src="img/ao_off.png" alt="AO なし" width="520" height="760" loading="lazy"><figcaption>AO なし</figcaption></figure>
+    <figure><img src="img/ao_on.png" alt="AO あり" width="520" height="760" loading="lazy"><figcaption>AO あり（色に乗算・強さ 1・距離 0.25 m）</figcaption></figure>
+  </div>
+  <figure><div class="shot"><img src="img/ao_ja.png" alt="AO マップの設定" width="856" height="815" loading="lazy"></div><figcaption>作るマテリアルを選び、作ったマップごとに強さとかかり方を決めます。</figcaption></figure>
+  <ol class="steps">
+    <li><span class="ui">AO を作るマテリアル</span> を押して選びます。見えている（オンの）オブジェクトだけが計算に入るので、着る服はオンにしておいてください。</li>
+    <li><span class="ui">届く距離 (m)</span>、<span class="ui">顔は除く</span>（前髪や横髪で顔のまわりが暗くならないように）、<span class="ui">速く</span> / <span class="ui">ふつう</span> / <span class="ui">きれいに</span> を選びます。</li>
+    <li><span class="ui">選んだマテリアルの AO を作る</span> を押します。マップは <code>Assets/Easy Material Generated/&lt;アバター名&gt;/AO</code> に保存され、そのまま適用されます。</li>
+  </ol>
+  <ul>
+    <li><span class="ui">作った AO マップ</span> で、マテリアルごとにオン／オフ、<span class="ui">強さ</span>、かかり方、<span class="ui">作り直す</span>、<span class="ui">外す</span>。</li>
+    <li>かかり方：<span class="ui">色に乗算</span>（影の色に関係なく見える・おすすめ）/ <span class="ui">影の境界（セル）</span> / <span class="ui">やわらかい影</span>。あとの 2 つは影の色で暗くなるので、影の色が薄いとほとんど見えません。</li>
+    <li>lilToon のマテリアル用です。「色に乗算」は lilToon の空いているカラーレイヤー（3rd か 2nd）を使い、どちらも使用中なら「影の境界」の方式で入ります。</li>
+    <li>VRChat が必要とする Streaming Mip Maps をオンにして保存します。</li>
+  </ul>
+</section>
+
+<section id="ja-how">
+  <h2>しくみ</h2>
+  <ul>
+    <li><b>非破壊</b>：設定はアバターの中の Easy_Material オブジェクトに保存され、アップロード時に NDMF がマテリアルのコピーを作って値を入れます。設定とオブジェクトはアップロードされるアバターから消えます。元のマテリアルファイルは変更しません。</li>
+    <li><b>順番</b>：Modular Avatar が衣装を合わせたあと、Avatar Optimizer などがマテリアルを結合する前に動きます。</li>
+    <li><b>値の重なり</b>：部位ごとの設定 → 同期（下のルールが優先）→ マテリアルごとの変更（いちばん優先）。</li>
+    <li>シーンビューのプレビューも同じ計算です。アニメーションで差し替わるマテリアル（MA Material Setter など）にも同じコピーが入ります。</li>
+    <li>ロックされた Poiyomi のマテリアルは、コピーだけロックを外して編集し、アップロード時に Poiyomi が再ロックします。</li>
+  </ul>
+</section>
+
+<section id="ja-faq">
+  <h2>よくある質問</h2>
+  <details><summary>シーンビューで見た目が変わらない</summary><p>ウィンドウ上の <span class="ui">シーンビューでプレビュー</span> がオンか確かめてください（オフのときはオレンジの帯が出ます）。NDMF のプレビューがオフになっていると表示されません。</p></details>
+  <details><summary>元に戻したい</summary><p>項目ごとの <span class="ui">戻す</span>、マテリアルの <span class="ui">すべて元に戻す</span>、同期の <span class="ui">戻す</span> / <span class="ui">すべて戻す</span>、Ctrl+Z が使えます。すべてやめるときは Easy_Material オブジェクトを削除してください。</p></details>
+  <details><summary>ほかのアバターも同じマテリアルを使っている</summary><p>変更はこのアバターのアップロード用コピーにだけ入るので、ほかのアバターは変わりません。</p></details>
+  <details><summary>アップロードで「Streaming Mip Maps」のエラーが出る</summary><p>イージーマテリアルが作る AO マップは、保存時とアップロード時に自動でオンになります。ほかのテクスチャの場合は、VRChat SDK の <span class="ui">Auto Fix</span> を押してください。</p></details>
+  <details><summary>アップデートしたのに変わらない</summary><p>ウィンドウのタイトル横のバージョン（例：v1.0.0）を確かめてください。変わっていないときは、<code>Assets/Eukkbi_Soft/Easy_Material</code> フォルダを削除してから、もう一度インポートしてください。アバターに付けた設定はそのまま残ります。</p></details>
+  <details><summary>外したい</summary><p>アバターの中の Easy_Material を削除するだけです。作った AO マップは <code>Assets/Easy Material Generated</code> に残るので、要らなければ削除してください。</p></details>
+  <details><summary>lilToon・Poiyomi 以外のマテリアルは？</summary><p>編集・同期・AO は lilToon と Poiyomi のマテリアルだけです（AO は lilToon のみ）。レンダーキューの整理はシェーダーを問いません。</p></details>
+  <details><summary>Quest / Android でも使えますか</summary><p>PC 向けです。Quest / Android では確認していません。</p></details>
+</section>
+
+<section id="ja-info">
+  <h2>注意事項・お問い合わせ</h2>
+  <ul><li>1 つのアバターに 1 つまで使えます。</li><li>質感のプリセットやワンクリックの「セル風／リアル風」ではありません。アバターの中のマテリアル 1 つを基準にそろえるツールです。</li><li>最適化ツールではありません（マテリアル結合・アトラス化・ポリゴン削減はしません）。</li><li>本商品の使用によって生じたトラブルについて、作者は責任を負いかねます。</li><li>利用規約：<a href="../terms/">Easy Material 利用規約</a></li></ul>
+  <h3>うまく動かないとき（診断情報を送る）</h3>
+  <ol class="steps">
+    <li>「オプション」タブの <span class="ui">困ったとき</span> で <span class="ui">診断情報を見る・送る</span> を押します。</li>
+    <li>開いたウィンドウで送る内容を確認し、同意にチェックして送信します。同意して押したときだけ送信され、自動で送ることはありません。</li>
+    <li>表示された受付番号を、BOOTH のメッセージか Discord（eukkbi_soft）でお知らせください。</li>
+  </ol>
+  <p>送信は同梱の <a href="https://eukkbi.booth.pm/items/9093824">Eukkbi_Soft アバター診断ツール</a>（<code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>）が行います（消してしまったときは <span class="ui">Avatar Diagnostics を入手（BOOTH）</span> から無料で入れ直せます）。イージーマテリアル自体には通信機能がありません。送信したくない場合は <span class="ui">コピーだけ</span> で内容をコピーし、メッセージに貼り付けて送ってください。</p>
+  <h3>更新履歴</h3><ul><li>v1.0.0 公開</li></ul>
+  <h3>お問い合わせ</h3>
+  <div class="contact"><span>BOOTH のメッセージ / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="コピーしました">コピー</button></div>
+</section>
+
+    </article>
+    <article data-lang="ko" hidden>
+
+<section class="hero" id="ko-top">
+  <p class="eyebrow">EASY MATERIAL · 이지 머티리얼</p>
+  <h1>릴툰·포이요미 설정을, 설명을 보면서 한 창에서.</h1>
+  <p class="lead">항목마다 설명을 보면서 머티리얼을 고치고, 옷·머리·피부마다 제각각인 질감을 맞추고, 게임 안에서 밝기를 바꿀 수 있는 도구예요. 원본 머티리얼 파일은 바꾸지 않아요.</p>
+  <ul class="facts"><li><b>Unity</b>2022.3</li><li><b>VRChat SDK</b>3.10+</li><li><b>Modular Avatar</b>1.18+</li><li><b>NDMF</b>1.14+</li><li><b>lilToon / Poiyomi</b></li></ul>
+  <div class="quick"><strong>3단계</strong><ol><li><code>Easy_Material.prefab</code>을 아바타 안에 넣기</li><li><span class="ui">이지 머티리얼 창 열기</span>로 설정</li><li>그대로 업로드</li></ol></div>
+</section>
+
+<section id="ko-install">
+  <h2>설치</h2>
+  <ol class="steps">
+    <li>VCC(VRChat Creator Companion)로 <b>Modular Avatar</b>를 프로젝트에 추가해요 (NDMF도 함께 들어와요).</li>
+    <li>unitypackage를 Unity에 끌어다 놓아 임포트해요. <code>Assets/Eukkbi_Soft/Easy_Material</code>이 생겨요.</li>
+    <li><code>Easy_Material.prefab</code>을 Hierarchy의 아바타 안에 넣어요. 아바타 안이면 어디든 괜찮아요.</li>
+    <li>프리팹을 선택하고 인스펙터의 <span class="ui">이지 머티리얼 창 열기</span>를 누르거나, 메뉴 <b>Tools › Eukkbi_Soft › Easy Material</b>에서 열어요.</li>
+  </ol>
+  <p class="note tip"><b>팁</b>언어는 창 오른쪽 위에서 日本語 / 한국어 / English로 바꿀 수 있어요. 설정은 이 프리팹에 저장되고, 업로드되는 아바타에서는 빠져요.</p>
+</section>
+
+<section id="ko-window">
+  <h2>창 보는 법</h2>
+  <figure><div class="shot"><img src="img/window_ko.png" alt="이지 머티리얼 창" width="1200" height="960" loading="lazy"></div><figcaption>왼쪽: 아바타의 머티리얼 목록 　오른쪽: 머티리얼 / 동기화 / 옵션 탭 (여기서는 "밝기 상한" 설명을 보는 중)</figcaption></figure>
+  <ul>
+    <li><b>위쪽 줄</b>: 편집할 아바타. <span class="ui">씬 뷰 미리보기</span>를 켜면 바꾼 모습이 씬 뷰의 아바타에 그대로 보여요 (NDMF 미리보기). <span class="ui">씬에서 보기</span>는 씬 뷰 카메라를 아바타에 맞춰요.</li>
+    <li><b>왼쪽 목록</b>: 머티리얼을 피부·머리카락·눈·옷·소품 같은 부위별로 보여줘요. 셰이더 이름과 렌더 큐, <span class="ui">기준</span> <span class="ui">동기화됨</span> <span class="ui">바꿈</span> 표시가 붙어요. 위쪽 칸에서 이름으로 걸러 볼 수 있어요.</li>
+    <li>부위는 이름으로 자동으로 나눠요. 틀렸으면 줄을 오른쪽 클릭해서 부위를 다시 고르세요. 줄 오른쪽의 체크를 끄면 그 머티리얼은 이지 머티리얼 대상에서 빠져요.</li>
+    <li>꺼진 오브젝트만 쓰는 머티리얼은 아래 <span class="ui">꺼진 오브젝트</span>에 모여 있어요.</li>
+    <li>아직 아무것도 설정하지 않은 아바타는 머티리얼 탭 위에 <span class="ui">처음이라면: 하고 싶은 일부터 고르세요</span>가 나와서, 하고 싶은 일마다 해당 탭으로 갈 수 있어요 (✕로 닫을 수 있어요).</li>
+    <li><span class="ui">씬 뷰 미리보기</span>가 꺼져 있으면 위쪽 줄 아래에 주황색 띠가 나와요. <span class="ui">켜기</span>로 다시 켤 수 있어요.</li>
+    <li>제목 옆은 버전이에요 (예: v1.0.0).</li>
+    <li><b>깨진 머티리얼</b>: 머티리얼이 빠진 칸이나 셰이더가 깨진 머티리얼이 있으면 위쪽 줄 아래에 빨간 띠가, 목록 맨 위에 "깨진 머티리얼"이 나와요 (<a href="#ko-fix">깨진 머티리얼 고치기</a>).</li>
+  </ul>
+  <figure><div class="shot"><img src="img/start_ko.png" alt="처음이라면 안내" width="856" height="232" loading="lazy"></div><figcaption>아직 아무것도 설정하지 않은 아바타에서 나오는 "처음이라면" 안내. 버튼으로 해당 탭으로 갈 수 있어요.</figcaption></figure>
+</section>
+
+<section id="ko-material">
+  <h2>머티리얼별 편집</h2>
+  <p>"머티리얼" 탭의 <span class="ui">머티리얼별</span>에서 왼쪽 목록에서 고른 머티리얼의 lilToon·Poiyomi 항목을 바로 바꿀 수 있어요.</p>
+  <figure><div class="shot"><img src="img/material_ko.png" alt="머티리얼 카드" width="856" height="316" loading="lazy"></div><figcaption>바꾼 항목 수와 "모두 되돌리기", 보기 전환과 도움말 켜기/끄기.</figcaption></figure>
+  <ul>
+    <li>위쪽 카드에 <span class="ui">이 아바타에서 바꾼 항목 N개</span>와 <span class="ui">모두 되돌리기</span>. <span class="ui">위치 보기</span>는 그 머티리얼을 쓰는 오브젝트를 선택해요.</li>
+    <li><span class="ui">항목별 보기 (설명)</span> / <span class="ui">셰이더 원래 화면</span>: 평소의 lilToon·Poiyomi 인스펙터에서 바꿔도 똑같이 이 아바타의 설정으로 저장돼요.</li>
+    <li><span class="ui">도움말 켜짐</span> / <span class="ui">도움말 꺼짐</span>: 켜져 있으면 항목을 눌렀을 때 오른쪽에 설명이 나와요.</li>
+    <li><span class="ui">항목 이름으로 찾기</span>: 한국어·일본어·영어 어느 것으로도, 속성 이름(<code>_OutlineWidth</code> 등)으로도 찾을 수 있어요. "윤곽선의 굵기", "아웃라인 굵기"처럼 여러 낱말로 써도 찾아져요.</li>
+    <li>섹션을 눌러 펼치고 값을 바로 바꿔요. 바꾼 줄에는 <span class="ui">되돌리기</span>가 붙어서 하나씩 되돌릴 수 있어요. Ctrl+Z도 돼요. 섹션의 <span class="ui">설명</span>은 그 기능 전체를 설명해요.</li>
+    <li>부위별 설정이나 동기화로 바뀐 값도 함께 보여요. 여기서 바꾸면 그 위에 덮어써요.</li>
+  </ul>
+  <h3>설명과 미리보기</h3>
+  <figure><div class="shot"><img src="img/guide_ko.png" alt="설명 패널" width="372" height="470" loading="lazy"></div><figcaption>"밝기 상한" 설명. 낮게·지금·높게를 나란히 비교해요.</figcaption></figure>
+  <ul>
+    <li>항목을 누르면 오른쪽에 그 항목이 하는 일, 기능 전체 설명, 지금 값, 미리보기 그림(낮게 / 지금 / 높게, 끔 / 켬, 텍스처 없음 / 있음 등)과 무엇이 바뀌었는지 한 줄 설명이 나와요.</li>
+    <li>선택지가 있는 항목은 선택지마다 설명과 미리보기, <span class="ui">이걸로 바꾸기</span>가 나와요.</li>
+    <li><span class="ui">텍스처 끄기</span>로 음영만 비교하고, <span class="ui">실제 메시로 보기</span>로 구 대신 그 머티리얼의 메시로 그려요. 미리보기는 머티리얼 복사본으로 그려서 원래 머티리얼은 바뀌지 않아요.</li>
+  </ul>
+  <p class="note tip"><b>설명 범위</b>lilToon은 456개 항목과 선택지 447개 모두 설명이 있어요. Poiyomi는 3,186개 항목을 지원하고, 주요 항목은 직접 쓴 설명, 나머지는 항목 이름과 종류로 만든 설명과 Poiyomi 자체 힌트를 보여줘요.</p>
+  <h3>렌더 큐</h3>
+  <p>카드 아래 <span class="ui">렌더 큐</span>를 펼치면 그 머티리얼만 <span class="ui">자동 정리</span> / <span class="ui">원래 값 그대로</span> / <span class="ui">직접 입력</span>을 고를 수 있어요 (<a href="#ko-queue">렌더 큐 정리</a>).</p>
+</section>
+
+<section id="ko-group">
+  <h2>부위별 편집</h2>
+  <p>"머티리얼" 탭의 <span class="ui">부위별</span>에서 얼굴·피부·머리카락·눈·옷 같은 부위의 머티리얼 모두에 같은 값을 한 번에 넣어요.</p>
+  <figure><div class="shot"><img src="img/group_ko.png" alt="부위별 편집" width="856" height="800" loading="lazy"></div><figcaption>"옷·소품" 머티리얼 4개에 같은 값. 바꾼 줄에는 자동으로 체크가 들어가요.</figcaption></figure>
+  <ul>
+    <li>위에서 부위를 골라요. <span class="ui">이 값이 들어가는 머티리얼</span>에서 값이 들어갈 머티리얼을 확인할 수 있어요. <span class="ui">모든 부위 함께 편집</span>을 켜면 모든 부위에 들어가요.</li>
+    <li>항목은 "밝기·조명", "그림자", "림 라이트" 같은 묶음에, 무엇이 바뀌는지 알 수 있는 이름으로 나와요.</li>
+    <li>값을 바꾸면 그 줄에 자동으로 체크가 들어가고, 체크를 풀면 각 머티리얼의 원래 값으로 돌아가요. 흐린 값은 아직 정하지 않은 머티리얼 각자의 값이에요.</li>
+    <li>머티리얼마다 값이 다른 줄에는 <span class="ui">(제각각)</span>이 붙고 슬라이더 손잡이가 보이지 않아요. 움직이면 전부에 같은 값이 들어가요.</li>
+    <li><span class="ui">이 부위의 변경 모두 되돌리기</span>로 그 부위에 넣은 값을 한 번에 뺄 수 있어요.</li>
+    <li>동기화가 덮어쓰는 묶음에는 <span class="ui">동기화가 덮어씀</span>이 붙어요.</li>
+    <li>Poiyomi 머티리얼에도 대응하는 항목에 같은 값이 들어가요 (그림자 값은 Poiyomi의 "Multilayer Math" 라이팅에서 쓰이고, Poiyomi에 없는 항목은 숨겨져요).</li>
+  </ul>
+</section>
+
+<section id="ko-sync">
+  <h2>동기화 (질감 맞추기)</h2>
+  <p>옷이나 머리를 바꿔서 부위마다 느낌이 다르면, 마음에 드는 머티리얼 하나를 기준으로 나머지를 맞춰요. 기준을 나중에 고쳐도 맞춘 머티리얼이 따라 바뀌어요.</p>
+  <p class="note tip"><b>우선 그대로</b>기준은 처음부터 피부 머티리얼(불투명하고 그림자가 켜진 것)이 자동으로 골라져 있고, 맞출 항목도 밝기·그림자·림이에요. 범위는 "전부"(눈은 빼고)라서 <span class="ui">머티리얼 N개 동기화하기</span>만 누르면 아바타 전체가 맞춰져요 (색은 각자 그대로).</p>
+  <h3>1. 미리보기</h3>
+  <figure><div class="shot"><img src="img/sync_stage_ko.png" alt="동기화 미리보기" width="856" height="622" loading="lazy"></div><figcaption>아바타와 머티리얼 카드. 초록이 기준, 테두리만 있는 것이 "맞춰짐", 회색이 "그대로".</figcaption></figure>
+  <ul>
+    <li>카드를 누르면 그 머티리얼이 기준이 돼요.</li>
+    <li><span class="ui">지금</span> / <span class="ui">동기화 후</span> / <span class="ui">나란히</span> / <span class="ui">차이</span>로 비교하고, 전신 / 상반신 / 얼굴을 바꿔요. <span class="ui">나란히</span>는 왼쪽에 지금, 오른쪽에 동기화 후를 놓고, 회전·확대도 둘이 같이 움직여요 (이 보기에서는 카드가 숨겨져요). <span class="ui">차이</span>는 달라지는 곳을 주황색으로 칠하고 아바타의 몇 %가 달라 보이는지 알려줘요 (연한 그림자의 흐림처럼 그림으로는 잘 안 보이는 차이도 찾을 수 있어요). 왼쪽 드래그로 회전, 휠로 확대, 오른쪽 드래그로 이동, <span class="ui">처음으로</span>로 정면으로 돌아와요.</li>
+  </ul>
+  <figure><div class="shot"><img src="img/sync_diff_ko.png" alt="차이 보기" width="856" height="560" loading="lazy"></div><figcaption>"차이": 머리카락을 기준으로 옷을 맞추면 바뀌는 곳(주황색). 아래에 아바타의 몇 %가 달라 보이는지 나와요.</figcaption></figure>
+  <h3>2. 맞출 항목, 3. 바꿀 범위</h3>
+  <figure><div class="shot"><img src="img/sync_steps_ko.png" alt="맞출 항목과 바꿀 범위" width="856" height="810" loading="lazy"></div><figcaption>맞출 항목, 바꿀 범위 (이 기준은 그림자와 림이 꺼져 있어서 주의가 나와 있어요), 동기화 버튼, 적용 중인 동기화.</figcaption></figure>
+  <ul>
+    <li><b>맞출 항목</b>: 밝기·조명 / 그림자 / 림 라이트 / 광택·반사 / 외곽선 / 색감. 보통은 밝기·그림자·림이면 충분해요.</li>
+    <li><span class="ui">색도 같이 맞추기 (그림자·림·외곽선 색)</span>: 끄면 색은 각자 그대로. <span class="ui">텍스처·마스크도 맞추기</span>도 있어요.</li>
+    <li><span class="ui">셰이더 항목으로 자세히 고르기</span>: 기준 셰이더의 섹션을 직접 고르고, 섹션 안 항목을 하나씩 뺄 수 있어요.</li>
+    <li><b>바꿀 범위</b>: <span class="ui">기준 머티리얼</span> 줄에서 지금 기준을 확인할 수 있어요. <span class="ui">부위별</span>이면 전부 / 얼굴 / 피부 / 머리카락 / 눈 / 옷·소품(<span class="ui">눈은 그대로 두기</span>도), <span class="ui">머티리얼별</span>이면 맞출 머티리얼을 눌러서 골라요 (다시 누르면 빠져요).</li>
+    <li>기준이 반투명 머티리얼이거나, 맞출 "그림자"·"림 라이트"가 기준에서 꺼져 있으면 기준 줄 아래에 주의가 나와요 (그대로 동기화하면 맞춰질 머티리얼의 그림자나 림도 꺼져요).</li>
+    <li>맞춰질 머티리얼이 아래에 나와요. <span class="ui">바뀌는 값 보기</span>를 펼치면 머티리얼마다 바뀌는 값(예: 그림자 흐림 0.25 → 0.77)이 나와요. <span class="ui">머티리얼 N개 동기화하기</span>로 동기화해요.</li>
+  </ul>
+  <figure><div class="shot"><img src="img/sync_changes_ko.png" alt="바뀌는 값" width="856" height="600" loading="lazy"></div><figcaption>"바뀌는 값 보기"를 펼친 모습.</figcaption></figure>
+  <h3>적용 중인 동기화·되돌리기</h3>
+  <ul>
+    <li>동기화는 "규칙"으로 <span class="ui">적용 중인 동기화</span>에 남고, 미리보기와 업로드 때마다 기준의 지금 값을 읽어요.</li>
+    <li>위에서부터 차례로 적용되고, 아래 규칙이 이겨요. 체크를 끄면 잠시 꺼 둘 수 있어요.</li>
+    <li><span class="ui">되돌리기</span>로 그 동기화 전으로, <span class="ui">모두 되돌리기</span>로 모든 동기화 전으로 돌아가요. 동기화 직후에는 버튼 아래에 <span class="ui">동기화 전으로 되돌리기</span>도 나와요. 동기화는 머티리얼 파일을 바꾸지 않아서 언제든 되돌릴 수 있어요.</li>
+  </ul>
+</section>
+
+<section id="ko-fix">
+  <h2>깨진 머티리얼 고치기</h2>
+  <p>씬에서 분홍색이거나 안 보이는 부분은 머티리얼이 빠진 칸이거나 셰이더가 깨진 머티리얼이에요. 아바타에 있으면 창 위쪽 줄 아래에 빨간 띠가 나와요.</p>
+  <figure><div class="shot"><img src="img/fix_compare.png" alt="고치기 전과 고친 후" width="812" height="507" loading="lazy"></div><figcaption>왼쪽: 고치기 전 (머리카락 칸이 비고, 피부는 lilToon, 옷은 Poiyomi 셰이더가 깨진 상태). 오른쪽: <span class="ui">원본 아바타에 바로 적용</span>을 누른 뒤. 키프펠 복사본을 일부러 깨뜨린 예예요.</figcaption></figure>
+  <figure><div class="shot"><img src="img/fix_ko.png" alt="깨진 머티리얼 띠" width="1200" height="229" loading="lazy"></div><figcaption>무엇이 깨졌고 각각 어떻게 고칠지가 나와요.</figcaption></figure>
+  <ul>
+    <li><b>lilToon은 lilToon에, Poiyomi는 Poiyomi에</b>: 깨진 머티리얼의 원래 셰이더를 알아내서 설정 그대로 다시 이어 줘요 (잠긴 Poiyomi는 잠금을 풀고, 업로드할 때 Poiyomi가 다시 잠가요).</li>
+    <li><b>빠진 칸</b>: 모델 파일에 남아 있는 머티리얼 이름으로 아바타 폴더에서 찾아 연결해요. 못 찾으면 새로 만들어요 (같은 이름의 텍스처가 있으면 넣어요).</li>
+    <li><b>알 수 없는 것만 고르기</b>: 원래 셰이더를 알 수 없거나 이 프로젝트에 없는 것, 못 찾은 칸이 있을 때만 lilToon / Poiyomi를 고르는 버튼이 나와요. 처음엔 아바타에 더 많은 쪽이 골라져 있어요.</li>
+    <li><b>원본 아바타에 바로 적용</b>: 이 버튼만은 업로드용 복사본이 아니라 씬의 아바타 자체를 고쳐요. 씬을 저장하면 그대로 남고, Ctrl+Z로 되돌릴 수 있어요.</li>
+  </ul>
+  <p class="note tip"><b>원본 파일은 바뀌지 않아요</b>깨진 머티리얼 파일은 그대로이고, 고친 것은 복사본으로 <code>Assets/Easy Material Generated/&lt;아바타 이름&gt;/Fixed</code>에 저장돼요. Poiyomi 머티리얼이 깨졌는데 Poiyomi가 설치돼 있지 않다면, Poiyomi를 설치하기만 해도 원래대로 돌아와요 (띠에도 그렇게 나와요).</p>
+</section>
+
+<section id="ko-queue">
+  <h2>렌더 큐 정리</h2>
+  <p>월드에서 옷이 비쳐 보이거나 머리·얼굴 효과가 사라지는 건 대개 머티리얼을 그리는 순서(렌더 큐)가 제각각이거나, 월드의 반투명 효과(물·유리·안개, 보통 3000)와 겹치기 때문이에요. "옵션" 탭에서 아바타 전체의 순서를 업로드할 때 한 번에 정리해요.</p>
+  <figure><div class="shot"><img src="img/queue_ko.png" alt="렌더 큐 정리" width="856" height="520" loading="lazy"></div><figcaption>비쳐 보일 수 있는 머리카락을 찾은 예: "업로드할 때 고치는 것"과 머티리얼마다 종류·이유·큐(전 → 후).</figcaption></figure>
+  <ul>
+    <li>켜기 전부터 비쳐 보일 수 있는 머티리얼을 이유와 함께 알려줘요 (안개·물 같은 효과에 비쳐 보일 수 있음 / 반투명 부분 너머로 비칠 수 있음 / 하늘에 가려 안 보일 수 있음).</li>
+    <li>처음 넣을 때부터 켜져 있어요. 켜져 있으면 <span class="ui">업로드할 때 고치는 것</span>에 고칠 머티리얼과 이유가 나와요. 파츠끼리 앞뒤가 바뀌지 않도록 다른 머티리얼도 함께 옮겨질 수 있어요 (이유는 줄마다).</li>
+    <li><span class="ui">업로드할 때 자동으로 정리하기 (추천)</span>: 불투명 2000 → 컷아웃 2450 → 깊이를 쓰는 반투명 2460부터(원래 순서 유지) → 깊이를 안 쓰는 반투명(렌즈·이펙트) 3000부터.</li>
+    <li>스텐실을 쓰는 머티리얼, lilToon 특수 셰이더(가짜 그림자·오버레이·퍼·보석·굴절), 이미 안전한 불투명·컷아웃은 그대로 둬요.</li>
+    <li>색 바꾸기 토글(MA Material Setter·Material Swap, 애니메이션의 머티리얼 교체)로 들어가는 머티리얼도 같은 규칙으로 정리해요. 셰이더는 상관없어요.</li>
+    <li>시작 큐 등은 <span class="ui">고급 설정</span>에서 바꿀 수 있어요.</li>
+  </ul>
+</section>
+
+<section id="ko-light">
+  <h2>라이팅 메뉴</h2>
+  <p>월드 조명 때문에 아바타가 너무 밝거나 어두울 때, 게임 안에서 직접 고칠 수 있는 원형 슬라이더를 Expression 메뉴에 넣어요.</p>
+  <figure><div class="shot"><img src="img/light_ko.png" alt="라이팅 메뉴 설정" width="856" height="600" loading="lazy"></div><figcaption>메뉴 이름이 비어 있으면 창 언어의 이름(라이팅)이 돼요.</figcaption></figure>
+  <ul>
+    <li><span class="ui">업로드할 때 메뉴 추가</span>, <span class="ui">메뉴 이름</span>, <span class="ui">메뉴 아이콘</span>.</li>
+    <li><b>밝기</b>: 50%가 지금 모습. 0%면 완전히 검게(빛나는 발광 부분만 남아요), 100%면 가장 밝게(어두운 월드에서도 원래 색만큼 밝고, 밝은 월드에서는 2배까지).</li>
+    <li><b>월드 조명 색상 무시</b>: 0%가 지금 모습. 올릴수록 빨강·파랑 조명에 물들지 않고 밝기만 받아요.</li>
+    <li><b>조명 무시 (언릿)</b>: 0%가 지금 모습. 100%면 조명을 받지 않고 텍스처 색 그대로 보여요 (그림자와 입체감은 사라져요).</li>
+    <li>처음 위치가 지금 모습이라서 메뉴를 넣기만 해서는 아무것도 바뀌지 않아요. 값은 머티리얼마다 원래 값이 기준이에요.</li>
+    <li><span class="ui">다른 사람에게도 보이게 (동기화)</span>: 켜면 슬라이더 하나에 8 bit(3개면 24 bit), 끄면 0 bit로 내 화면에서만. <span class="ui">값 기억하기</span>로 월드를 옮겨도 값이 남아요.</li>
+    <li>lilToon·Poiyomi(잠긴 Poiyomi 포함)에 적용돼요. 아래 <span class="ui">씬 뷰에서 미리 보기</span> 슬라이더로 씬 뷰에서 시험해 볼 수 있어요 (업로드에는 영향 없어요).</li>
+  </ul>
+  <h3>메뉴 위치</h3>
+  <figure><div class="shot"><img src="img/picker_ko.png" alt="메뉴 위치 고르기" width="460" height="640" loading="lazy"></div><figcaption>게임 안과 똑같이 생긴 원형 메뉴. 초록 테두리 칸이 라이팅이에요.</figcaption></figure>
+  <ul>
+    <li><span class="ui">메뉴 위치 고르기</span>로 원형 메뉴가 열려요. 하위 메뉴를 열고 <span class="ui">이 메뉴에 넣기</span>. 몇 번째 칸인지는 칸을 다른 칸으로 끌어다 놓거나 ◀ ▶로 골라요.</li>
+    <li>다른 메뉴에 넣으면 이 오브젝트에 MA Menu Installer가 붙고, 업로드할 때 그곳에 들어가요. <span class="ui">맨 위로 되돌리기</span>로 원래대로. <span class="ui">MA 목록으로 고르기</span>로 Modular Avatar의 선택 화면도 쓸 수 있어요.</li>
+    <li>이지 이키이키가 들어 있는 아바타에서는 이키이키 메뉴도 같은 화면에 보여요.</li>
+  </ul>
+</section>
+
+<section id="ko-ao">
+  <h2>AO 맵 (구석 그림자)</h2>
+  <p>옷 주름 사이, 겨드랑이, 머리카락 아래처럼 빛이 잘 닿지 않는 곳을 아바타 모양에서 계산해서, 머티리얼마다 어둡게 칠하는 맵(AO)을 만들어요. "옵션" 탭에 있어요.</p>
+  <div class="pair">
+    <figure><img src="img/ao_off.png" alt="AO 없음" width="520" height="760" loading="lazy"><figcaption>AO 없음</figcaption></figure>
+    <figure><img src="img/ao_on.png" alt="AO 적용" width="520" height="760" loading="lazy"><figcaption>AO 적용 (색에 곱하기, 세기 1, 거리 0.25 m)</figcaption></figure>
+  </div>
+  <figure><div class="shot"><img src="img/ao_ko.png" alt="AO 맵 설정" width="856" height="815" loading="lazy"></div><figcaption>만들 머티리얼을 고르고, 만든 맵마다 세기와 방식을 정해요.</figcaption></figure>
+  <ol class="steps">
+    <li><span class="ui">AO를 만들 머티리얼</span>을 눌러서 골라요. 켜져 있는(보이는) 오브젝트만 계산에 들어가니, 입힐 옷은 켜 두세요.</li>
+    <li><span class="ui">닿는 거리 (m)</span>, <span class="ui">얼굴은 빼기</span>(앞머리·옆머리 때문에 얼굴 둘레가 어두워지지 않게), <span class="ui">빠르게</span> / <span class="ui">보통</span> / <span class="ui">곱게</span>를 골라요.</li>
+    <li><span class="ui">고른 머티리얼 AO 만들기</span>를 눌러요. 맵은 <code>Assets/Easy Material Generated/&lt;아바타 이름&gt;/AO</code>에 저장되고 바로 적용돼요.</li>
+  </ol>
+  <ul>
+    <li><span class="ui">만든 AO 맵</span>에서 머티리얼마다 켜기/끄기, <span class="ui">세기</span>, 방식, <span class="ui">다시 만들기</span>, <span class="ui">지우기</span>.</li>
+    <li>방식: <span class="ui">색에 곱하기</span>(그림자 색과 상관없이 보여요·추천) / <span class="ui">그림자 경계 (셀)</span> / <span class="ui">부드러운 그림자</span>. 뒤의 두 개는 그림자 색으로 어두워져서, 그림자 색이 연하면 거의 안 보여요.</li>
+    <li>lilToon 머티리얼용이에요. "색에 곱하기"는 lilToon의 빈 컬러 레이어(3rd 또는 2nd)를 쓰고, 둘 다 쓰고 있으면 "그림자 경계" 방식으로 들어가요.</li>
+    <li>VRChat에 필요한 Streaming Mip Maps를 켜서 저장해요.</li>
+  </ul>
+</section>
+
+<section id="ko-how">
+  <h2>동작 방식</h2>
+  <ul>
+    <li><b>비파괴</b>: 설정은 아바타 안의 Easy_Material 오브젝트에 저장되고, 업로드할 때 NDMF가 머티리얼 복사본을 만들어 값을 넣어요. 설정과 오브젝트는 업로드되는 아바타에서 빠져요. 원본 머티리얼 파일은 바꾸지 않아요.</li>
+    <li><b>순서</b>: Modular Avatar가 옷을 합친 뒤, Avatar Optimizer 등이 머티리얼을 합치기 전에 실행돼요.</li>
+    <li><b>값이 겹칠 때</b>: 부위별 설정 → 동기화(아래 규칙이 이김) → 머티리얼별 변경(가장 우선).</li>
+    <li>씬 뷰 미리보기도 같은 계산이에요. 애니메이션으로 바뀌어 들어가는 머티리얼(MA Material Setter 등)에도 같은 복사본이 들어가요.</li>
+    <li>잠긴 Poiyomi 머티리얼은 복사본만 잠금을 풀어서 편집하고, 업로드할 때 Poiyomi가 다시 잠가요.</li>
+  </ul>
+</section>
+
+<section id="ko-faq">
+  <h2>자주 묻는 질문</h2>
+  <details><summary>씬 뷰에서 모습이 안 바뀌어요</summary><p>창 위의 <span class="ui">씬 뷰 미리보기</span>가 켜져 있는지 확인해 주세요 (꺼져 있으면 주황색 띠가 나와요). NDMF 미리보기가 꺼져 있으면 보이지 않아요.</p></details>
+  <details><summary>원래대로 돌리고 싶어요</summary><p>항목마다 <span class="ui">되돌리기</span>, 머티리얼의 <span class="ui">모두 되돌리기</span>, 동기화의 <span class="ui">되돌리기</span> / <span class="ui">모두 되돌리기</span>, Ctrl+Z를 쓸 수 있어요. 전부 그만두려면 Easy_Material 오브젝트를 지우세요.</p></details>
+  <details><summary>다른 아바타도 같은 머티리얼을 써요</summary><p>바꾼 값은 이 아바타의 업로드용 복사본에만 들어가서 다른 아바타는 바뀌지 않아요.</p></details>
+  <details><summary>업로드할 때 "Streaming Mip Maps" 오류가 나요</summary><p>이지 머티리얼이 만드는 AO 맵은 저장할 때와 업로드할 때 자동으로 켜져요. 다른 텍스처라면 VRChat SDK의 <span class="ui">Auto Fix</span>를 눌러 주세요.</p></details>
+  <details><summary>업데이트했는데 그대로예요</summary><p>창 제목 옆의 버전(예: v1.0.0)을 확인해 주세요. 그대로면 <code>Assets/Eukkbi_Soft/Easy_Material</code> 폴더를 지운 뒤 다시 임포트해 주세요. 아바타에 넣은 설정은 그대로 남아요.</p></details>
+  <details><summary>빼고 싶어요</summary><p>아바타 안의 Easy_Material을 지우기만 하면 돼요. 만든 AO 맵은 <code>Assets/Easy Material Generated</code>에 남으니, 필요 없으면 지우세요.</p></details>
+  <details><summary>lilToon·Poiyomi가 아닌 머티리얼은요?</summary><p>편집·동기화·AO는 lilToon과 Poiyomi 머티리얼만 돼요 (AO는 lilToon만). 렌더 큐 정리는 셰이더와 상관없어요.</p></details>
+  <details><summary>Quest / Android에서도 쓸 수 있나요?</summary><p>PC용이에요. Quest / Android에서는 확인하지 않았어요.</p></details>
+</section>
+
+<section id="ko-info">
+  <h2>주의사항·문의</h2>
+  <ul><li>한 아바타에 하나만 쓸 수 있어요.</li><li>질감 프리셋이나 원클릭 "셀 느낌 / 리얼 느낌" 버튼이 아니에요. 아바타 안의 머티리얼 하나를 기준으로 맞추는 도구예요.</li><li>최적화 도구가 아니에요 (머티리얼 합치기·아틀라스·폴리곤 줄이기는 하지 않아요).</li><li>이 상품을 사용해 생긴 문제에 대해 제작자는 책임지지 않습니다.</li><li>이용 약관: <a href="../terms/">Easy Material 이용 약관</a></li></ul>
+  <h3>잘 안 될 때 (진단 정보 보내기)</h3>
+  <ol class="steps">
+    <li>"옵션" 탭의 <span class="ui">문제가 생겼을 때</span>에서 <span class="ui">진단 정보 보기·보내기</span>를 눌러요.</li>
+    <li>열린 창에서 보낼 내용을 확인하고, 동의에 체크한 뒤 보내요. 동의하고 눌렀을 때만 보내지고, 저절로 보내지는 일은 없어요.</li>
+    <li>나온 접수 번호를 BOOTH 메시지나 Discord(eukkbi_soft)로 알려 주세요.</li>
+  </ol>
+  <p>보내기는 함께 들어 있는 <a href="https://eukkbi.booth.pm/items/9093824">Eukkbi_Soft 아바타 진단 도구</a>(<code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>)가 해요 (지웠다면 <span class="ui">Avatar Diagnostics 받기 (BOOTH)</span>에서 무료로 다시 받을 수 있어요). 이지 머티리얼 자체에는 통신 기능이 없어요. 보내고 싶지 않으면 <span class="ui">복사만 하기</span>로 내용을 복사해서 메시지에 붙여 보내 주세요.</p>
+  <h3>업데이트 이력</h3><ul><li>v1.0.0 공개</li></ul>
+  <h3>문의</h3>
+  <div class="contact"><span>BOOTH 메시지 / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="복사했어요">복사</button></div>
+</section>
+
+    </article>
+    <article data-lang="en" hidden>
+
+<section class="hero" id="en-top">
+  <p class="eyebrow">EASY MATERIAL</p>
+  <h1>lilToon &amp; Poiyomi settings, explained, in one window.</h1>
+  <p class="lead">Fix materials with an explanation for every item, match the look of an outfit, hair and skin that don't fit together, and change your brightness in game. Your material files are never changed.</p>
+  <ul class="facts"><li><b>Unity</b>2022.3</li><li><b>VRChat SDK</b>3.10+</li><li><b>Modular Avatar</b>1.18+</li><li><b>NDMF</b>1.14+</li><li><b>lilToon / Poiyomi</b></li></ul>
+  <div class="quick"><strong>3 steps</strong><ol><li>Put <code>Easy_Material.prefab</code> in your avatar</li><li>Set it up with <span class="ui">Open the Easy Material window</span></li><li>Upload</li></ol></div>
+</section>
+
+<section id="en-install">
+  <h2>Install</h2>
+  <ol class="steps">
+    <li>Add <b>Modular Avatar</b> to the project with VCC (VRChat Creator Companion); NDMF comes with it.</li>
+    <li>Drag the unitypackage into Unity to import it. You get <code>Assets/Eukkbi_Soft/Easy_Material</code>.</li>
+    <li>Put <code>Easy_Material.prefab</code> in your avatar in the Hierarchy. Anywhere inside the avatar is fine.</li>
+    <li>Select the prefab and press <span class="ui">Open the Easy Material window</span> in the inspector, or open it from <b>Tools › Eukkbi_Soft › Easy Material</b>.</li>
+  </ol>
+  <p class="note tip"><b>Tip</b>Switch the language (日本語 / 한국어 / English) at the window's top right. The settings live on this prefab and are left out of the avatar you upload.</p>
+</section>
+
+<section id="en-window">
+  <h2>The window</h2>
+  <figure><div class="shot"><img src="img/window_en.png" alt="The Easy Material window" width="1200" height="960" loading="lazy"></div><figcaption>Left: the avatar's materials. Right: the Material / Sync / Options tabs (here showing the guide for "Upper brightness limit").</figcaption></figure>
+  <ul>
+    <li><b>Top row</b>: the avatar you edit. Turn on <span class="ui">Scene view preview</span> and the Scene view shows your avatar with the changes (NDMF's preview). <span class="ui">Show in scene</span> points the Scene view camera at the avatar.</li>
+    <li><b>The list on the left</b>: materials by group (skin, hair, eyes, clothes and items...), with their shader and render queue and the <span class="ui">Reference</span> <span class="ui">Synced</span> <span class="ui">Edited</span> marks. Filter them by name in the box above.</li>
+    <li>Groups are guessed from names. If one is wrong, right-click the row and pick the group. Untick the box at a row's right to leave that material out of Easy Material.</li>
+    <li>Materials used only by switched-off objects are gathered under <span class="ui">Switched-off objects</span> at the bottom.</li>
+    <li>On an avatar with nothing set up yet, <span class="ui">Getting started: pick what you want to do</span> at the top of the Material tab takes you to the right tab for each wish (close it with ✕).</li>
+    <li>While <span class="ui">Scene view preview</span> is off, an orange bar shows under the header; <span class="ui">Turn on</span> brings it back.</li>
+    <li>The version shows beside the title (e.g. v1.0.0).</li>
+    <li><b>Broken materials</b>: slots without a material and materials with a broken shader get a red bar under the header and a "Broken materials" group at the top of the list (<a href="#en-fix">Fixing broken materials</a>).</li>
+  </ul>
+  <figure><div class="shot"><img src="img/start_en.png" alt="The getting-started guide" width="856" height="232" loading="lazy"></div><figcaption>"Getting started" on an avatar with nothing set up yet; its buttons take you to the right tab.</figcaption></figure>
+</section>
+
+<section id="en-material">
+  <h2>Edit one material</h2>
+  <p>On the Material tab, <span class="ui">One material</span> lets you change the lilToon or Poiyomi items of the material picked in the list.</p>
+  <figure><div class="shot"><img src="img/material_en.png" alt="The material card" width="856" height="316" loading="lazy"></div><figcaption>How many items changed and "Put all back"; the view switch and the guide on/off.</figcaption></figure>
+  <ul>
+    <li>The card at the top shows <span class="ui">N items changed for this avatar</span> and <span class="ui">Put all back</span>. <span class="ui">Show</span> selects the objects using the material.</li>
+    <li><span class="ui">Items (with guide)</span> / <span class="ui">The shader's own inspector</span>: changes made in the usual lilToon or Poiyomi inspector are saved as this avatar's settings in the same way.</li>
+    <li><span class="ui">Guide on</span> / <span class="ui">Guide off</span>: when on, clicking an item shows its guide on the right.</li>
+    <li><span class="ui">Find an item by name</span>: in English, Japanese or Korean, or by property name (<code>_OutlineWidth</code> and so on). Several words work too, such as "outline width".</li>
+    <li>Click a section to open it and change values right there. Changed rows get <span class="ui">Reset</span>, so you can undo them one by one; Ctrl+Z works too. A section's <span class="ui">About</span> explains the whole feature.</li>
+    <li>Values from the group settings and sync rules show here too; changing them here overrides them.</li>
+  </ul>
+  <h3>Guide and previews</h3>
+  <figure><div class="shot"><img src="img/guide_en.png" alt="The guide panel" width="372" height="470" loading="lazy"></div><figcaption>The guide for "Upper brightness limit": low, now and high side by side.</figcaption></figure>
+  <ul>
+    <li>Click an item and the right side shows what it does, what the feature is, the current value, preview pictures (low / now / high, off / on, no texture / texture...) and a line on what changed.</li>
+    <li>Items with choices show each choice with its text and preview, and <span class="ui">Use this</span>.</li>
+    <li><span class="ui">Hide texture</span> compares the shading alone; <span class="ui">Use the real mesh</span> draws the material's own mesh instead of a ball. Previews use a copy of the material, so the real one doesn't change.</li>
+  </ul>
+  <p class="note tip"><b>Coverage</b>All 456 lilToon items and all 447 of their choices are explained. Poiyomi: 3,186 items, with hand-written notes for the main ones; the rest get text made from the item's name and kind, plus Poiyomi's own tips.</p>
+  <h3>Render queue</h3>
+  <p>Open <span class="ui">Render queue</span> under the card to set this material alone to <span class="ui">Tidy automatically</span> / <span class="ui">Keep its own</span> / <span class="ui">Set a number</span> (<a href="#en-queue">Render queue clean-up</a>).</p>
+</section>
+
+<section id="en-group">
+  <h2>Edit by group</h2>
+  <p>On the Material tab, <span class="ui">By group</span> puts the same values on every material of a group: face, skin, hair, eyes, clothes.</p>
+  <figure><div class="shot"><img src="img/group_en.png" alt="Editing by group" width="856" height="800" loading="lazy"></div><figcaption>The same values on the four "Clothes &amp; items" materials. Changed rows tick themselves.</figcaption></figure>
+  <ul>
+    <li>Pick the group at the top. <span class="ui">Materials these values go on</span> shows where the values land. Turn on <span class="ui">Edit all groups together</span> to change every group at once.</li>
+    <li>Rows come in blocks such as "Brightness &amp; lighting", "Shadows" and "Rim light", with names that say what they change.</li>
+    <li>Change a value and its row ticks itself; untick it and each material goes back to its own value. Faded values are each material's own, not set yet.</li>
+    <li>Rows whose materials differ are marked <span class="ui">(mixed)</span> and the slider shows no thumb; moving it puts one value on them all.</li>
+    <li><span class="ui">Undo all changes to this group</span> takes every value off the group at once.</li>
+    <li>Blocks a sync overrides are marked <span class="ui">Sync overrides</span>.</li>
+    <li>Poiyomi materials get the same values where Poiyomi has the setting (shadow values work in Poiyomi's "Multilayer Math" lighting; rows Poiyomi doesn't have are hidden).</li>
+  </ul>
+</section>
+
+<section id="en-sync">
+  <h2>Sync (match the look)</h2>
+  <p>When a swapped outfit or hair looks different from the rest, pick one material you like and match the others to it. Later edits to the reference carry over to the matched ones.</p>
+  <p class="note tip"><b>Just press it</b>The reference starts as the skin material (an opaque one with its shadow on), picked for you, and brightness, shadows and rim are already chosen. The range is Everything (eyes left out), so <span class="ui">Sync N materials</span> alone matches the whole avatar (colours stay their own).</p>
+  <h3>1. Preview</h3>
+  <figure><div class="shot"><img src="img/sync_stage_en.png" alt="The sync preview" width="856" height="622" loading="lazy"></div><figcaption>The avatar and material cards: green is the reference, outlined is matched, grey is unchanged.</figcaption></figure>
+  <ul>
+    <li>Click a card to make that material the reference.</li>
+    <li>Compare <span class="ui">Now</span> / <span class="ui">After sync</span> / <span class="ui">Side by side</span> / <span class="ui">Difference</span>, and switch full body / upper body / face. <span class="ui">Side by side</span> puts now on the left and after on the right, turning and zooming together (the cards hide in this view). <span class="ui">Difference</span> paints what changes in orange and says how much of the avatar looks different (it finds what hardly shows, such as a pale shadow's softer edge). Left drag turns, the wheel zooms, right drag moves, <span class="ui">Reset view</span> faces front again.</li>
+  </ul>
+  <figure><div class="shot"><img src="img/sync_diff_en.png" alt="The Difference view" width="856" height="560" loading="lazy"></div><figcaption>"Difference": what changes (orange) when the clothes are matched to the hair; below, how much of the avatar looks different.</figcaption></figure>
+  <h3>2. What to match, 3. Change</h3>
+  <figure><div class="shot"><img src="img/sync_steps_en.png" alt="What to match and the range" width="856" height="810" loading="lazy"></div><figcaption>What to match, the range (this reference has shadow and rim off, so notes show), the sync button and the sync rules in use.</figcaption></figure>
+  <ul>
+    <li><b>What to match</b>: Brightness &amp; lighting / Shadows / Rim light / Shine &amp; reflection / Outline / Colour. Brightness, shadows and rim are usually enough.</li>
+    <li><span class="ui">Match colours too (shadow, rim, outline colours)</span>: off keeps each material's colours. There is also <span class="ui">Match textures and masks too</span>.</li>
+    <li><span class="ui">Pick from the shader's own items</span>: choose the reference shader's sections yourself and leave single items out.</li>
+    <li><b>Change</b>: the <span class="ui">Reference</span> row shows the current reference. <span class="ui">By group</span>: Everything / Face / Skin / Hair / Eyes / Clothes &amp; items (and <span class="ui">Leave the eyes as they are</span>); <span class="ui">By material</span>: click the materials to match (click again to drop one).</li>
+    <li>A note shows under the reference when it is transparent, or when "Shadows" or "Rim light" is switched off on it (syncing would switch them off on the matched materials too).</li>
+    <li>The materials that will match are listed below. Open <span class="ui">See the values that change</span> for each one's changing values (such as Shadow blur 0.25 → 0.77). <span class="ui">Sync N materials</span> does it.</li>
+  </ul>
+  <figure><div class="shot"><img src="img/sync_changes_en.png" alt="The values that change" width="856" height="600" loading="lazy"></div><figcaption>"See the values that change", opened.</figcaption></figure>
+  <h3>Sync rules and undo</h3>
+  <ul>
+    <li>A sync stays as a rule under <span class="ui">Sync rules in use</span> and reads the reference's current values at every preview and upload.</li>
+    <li>Rules apply top to bottom; a lower one wins. Untick one to switch it off for now.</li>
+    <li><span class="ui">Undo</span> goes back to before that sync, <span class="ui">Undo all</span> to before every sync. Right after a sync, <span class="ui">Back to before the sync</span> shows under the button too. Sync never changes the material files, so you can always go back.</li>
+  </ul>
+</section>
+
+<section id="en-fix">
+  <h2>Fixing broken materials</h2>
+  <p>Parts that show pink or not at all in the Scene view are slots without a material, or materials whose shader is broken. When the avatar has any, a red bar shows under the window's header.</p>
+  <figure><div class="shot"><img src="img/fix_compare.png" alt="Before and after the fix" width="812" height="507" loading="lazy"></div><figcaption>Left: before (hair slots emptied, the skin's lilToon and the shirt's Poiyomi shader broken). Right: after <span class="ui">Fix the avatar itself now</span>. A Kipfel copy broken on purpose.</figcaption></figure>
+  <figure><div class="shot"><img src="img/fix_en.png" alt="The broken-material bar" width="1200" height="242" loading="lazy"></div><figcaption>What is broken, and how each one will be fixed.</figcaption></figure>
+  <ul>
+    <li><b>lilToon back on lilToon, Poiyomi on Poiyomi</b>: the shader a broken material was made on is worked out, and it goes back on it with every setting (a locked Poiyomi one is unlocked; Poiyomi locks it again at upload).</li>
+    <li><b>Lost slots</b>: the material name the model file still holds is looked up in the avatar's folder and linked. With none found, a new one is made (with the texture of that name, if any).</li>
+    <li><b>Pick only for unknown ones</b>: the lilToon / Poiyomi choice shows only when a shader can't be told or isn't installed, or a slot's material isn't found. It starts on the one most of the avatar uses.</li>
+    <li><b>Fix the avatar itself now</b>: unlike everything else, this button fixes the avatar in the scene, not the upload copies. Save the scene to keep it; Ctrl+Z undoes it.</li>
+  </ul>
+  <p class="note tip"><b>Your files don't change</b>Broken material files stay as they are; the fixed ones are saved as copies in <code>Assets/Easy Material Generated/&lt;avatar name&gt;/Fixed</code>. If a Poiyomi material is broken because Poiyomi isn't installed, installing Poiyomi brings it back as it was (the bar says so too).</p>
+</section>
+
+<section id="en-queue">
+  <h2>Render queue clean-up</h2>
+  <p>Clothes that show through or hair and face effects that vanish in some worlds usually come from materials drawn in a mixed-up order (render queue), or from overlapping a world's transparent effects (water, glass, fog, usually 3000). The Options tab puts the whole avatar's draw order right at upload.</p>
+  <figure><div class="shot"><img src="img/queue_en.png" alt="Render queue clean-up" width="856" height="520" loading="lazy"></div><figcaption>Hair that may show through, found: "Fixed at upload", then each material's kind, reason and queue (before → after).</figcaption></figure>
+  <ul>
+    <li>Even before you turn it on, materials that may show through are listed with the reason (can show through fog, water and similar effects / can show through transparent parts / can be hidden by the sky).</li>
+    <li>It is on from the start. While on, <span class="ui">Fixed at upload</span> lists the materials it fixes and why; other materials may move too so that no two parts swap places (each row says why).</li>
+    <li><span class="ui">Tidy them at upload (recommended)</span>: opaque 2000 → cutout 2450 → transparent that writes depth from 2460 (keeping their order) → transparent without depth (lenses, effects) from 3000.</li>
+    <li>Kept as they are: materials using stencils, lilToon's special shaders (fake shadow, overlay, fur, gem, refraction), and opaque and cutout parts already safe.</li>
+    <li>Materials put on by colour toggles (MA Material Setter, Material Swap, material swaps in animations) follow the same rule. Any shader.</li>
+    <li>Start queues and more are under <span class="ui">Advanced</span>.</li>
+  </ul>
+</section>
+
+<section id="en-light">
+  <h2>Lighting menu</h2>
+  <p>When a world's lights make your avatar too bright or too dark, radial sliders in the Expression menu let you fix it yourself in game.</p>
+  <figure><div class="shot"><img src="img/light_en.png" alt="Lighting menu settings" width="856" height="600" loading="lazy"></div><figcaption>Leave the menu name empty and it takes the window language's name (Lighting).</figcaption></figure>
+  <ul>
+    <li><span class="ui">Add the menu at upload</span>, <span class="ui">Menu name</span>, <span class="ui">Menu icon</span>.</li>
+    <li><b>Brightness</b>: 50% is as it is now. 0% is fully black (only emission still glows); 100% is the brightest (as bright as its own colours even in dark worlds, up to twice that in bright ones).</li>
+    <li><b>Ignore world light colour</b>: 0% is as it is now. Raise it and red or blue lights stop tinting you; only their brightness comes through.</li>
+    <li><b>Ignore lighting (unlit)</b>: 0% is as it is now. At 100% no world light reaches you and your textures show their own colours (shading and depth go).</li>
+    <li>The sliders start at the look you have now, so adding the menu changes nothing by itself. Each material's own values are the starting point.</li>
+    <li><span class="ui">Others see it too (synced)</span>: on, 8 bits per slider (24 bits for three); off, 0 bits and only you see it. <span class="ui">Remember the values</span> keeps them when you change worlds.</li>
+    <li>Works on lilToon and Poiyomi (locked Poiyomi too). Try it in the Scene view with the <span class="ui">Try it in the Scene view</span> sliders below (they don't affect the upload).</li>
+  </ul>
+  <h3>Menu location</h3>
+  <figure><div class="shot"><img src="img/picker_en.png" alt="Choosing the menu location" width="460" height="640" loading="lazy"></div><figcaption>A round menu that looks like the in-game one; the slot with the mint rim is Lighting.</figcaption></figure>
+  <ul>
+    <li><span class="ui">Choose the location</span> opens the round menu. Open a submenu and press <span class="ui">Put it in this menu</span>. Pick the slot by dragging the entry onto another slot, or with ◀ ▶.</li>
+    <li>In another menu, this object gets an MA Menu Installer and the menu goes there at upload. <span class="ui">Back to the top</span> undoes it. <span class="ui">Pick from MA's list</span> opens Modular Avatar's own picker.</li>
+    <li>On avatars with Easy Ikiiki, its menu shows in the same window.</li>
+  </ul>
+</section>
+
+<section id="en-ao">
+  <h2>AO maps (contact shadows)</h2>
+  <p>Easy Material works out from the avatar's shape where light hardly reaches (between cloth folds, under the arms, under the hair) and makes a map per material that darkens those places (AO). It's on the Options tab.</p>
+  <div class="pair">
+    <figure><img src="img/ao_off.png" alt="Without AO" width="520" height="760" loading="lazy"><figcaption>Without AO</figcaption></figure>
+    <figure><img src="img/ao_on.png" alt="With AO" width="520" height="760" loading="lazy"><figcaption>With AO (multiply colour, strength 1, reach 0.25 m)</figcaption></figure>
+  </div>
+  <figure><div class="shot"><img src="img/ao_en.png" alt="AO map settings" width="856" height="815" loading="lazy"></div><figcaption>Pick the materials, then set each map's strength and style.</figcaption></figure>
+  <ol class="steps">
+    <li>Click the <span class="ui">Materials to make AO for</span>. Only switched-on (visible) objects count, so keep the clothes you wear switched on.</li>
+    <li>Choose the <span class="ui">Reach (m)</span>, <span class="ui">Leave the face out</span> (so bangs and side hair don't darken the face all round), and <span class="ui">Fast</span> / <span class="ui">Normal</span> / <span class="ui">Fine</span>.</li>
+    <li>Press <span class="ui">Make AO for the picked materials</span>. The maps are saved in <code>Assets/Easy Material Generated/&lt;avatar name&gt;/AO</code> and applied straight away.</li>
+  </ol>
+  <ul>
+    <li>Under <span class="ui">AO maps made</span>: on/off per material, <span class="ui">Strength</span>, style, <span class="ui">Remake</span>, <span class="ui">Remove</span>.</li>
+    <li>Styles: <span class="ui">Multiply colour</span> (shows whatever the shadow colour; recommended) / <span class="ui">Shadow border (cel)</span> / <span class="ui">Soft shading</span>. The last two darken through the shadow colour, so a pale shadow colour hardly shows them.</li>
+    <li>For lilToon materials. "Multiply colour" uses a free lilToon colour layer (3rd or 2nd); a material using both gets the "Shadow border" way.</li>
+    <li>Maps are saved with Streaming Mip Maps on, as VRChat needs.</li>
+  </ul>
+</section>
+
+<section id="en-how">
+  <h2>How it works</h2>
+  <ul>
+    <li><b>Non-destructive</b>: the settings live on the Easy_Material object in your avatar. At upload NDMF makes copies of the materials and puts the values on them; the settings and the object are left out of the uploaded avatar. Your material files are never changed.</li>
+    <li><b>Order</b>: it runs after Modular Avatar merges the outfits and before tools such as Avatar Optimizer merge materials.</li>
+    <li><b>When values overlap</b>: group settings → sync (a lower rule wins) → edits to one material (win over everything).</li>
+    <li>The Scene view preview uses the same maths. Materials swapped in by animations (MA Material Setter...) get the same copies.</li>
+    <li>Locked Poiyomi materials: only the copy is unlocked for editing, and Poiyomi locks it again at upload.</li>
+  </ul>
+</section>
+
+<section id="en-faq">
+  <h2>FAQ</h2>
+  <details><summary>The Scene view doesn't change</summary><p>Check that <span class="ui">Scene view preview</span> at the top of the window is on (an orange bar shows while it's off). Nothing shows while NDMF's previews are switched off.</p></details>
+  <details><summary>I want to go back</summary><p>Use <span class="ui">Reset</span> on an item, <span class="ui">Put all back</span> on a material, <span class="ui">Undo</span> / <span class="ui">Undo all</span> for syncs, or Ctrl+Z. To stop using it altogether, delete the Easy_Material object.</p></details>
+  <details><summary>Another avatar uses the same material</summary><p>Changes go only on this avatar's upload copies, so other avatars stay as they are.</p></details>
+  <details><summary>The upload fails with "Streaming Mip Maps"</summary><p>AO maps Easy Material makes get it turned on when saved and at upload. For other textures, press <span class="ui">Auto Fix</span> in the VRChat SDK.</p></details>
+  <details><summary>Nothing changed after an update</summary><p>Check the version beside the window title (e.g. v1.0.0). If it hasn't changed, delete the <code>Assets/Eukkbi_Soft/Easy_Material</code> folder and import again. The settings on your avatar stay.</p></details>
+  <details><summary>How do I remove it?</summary><p>Delete Easy_Material from your avatar. AO maps you made stay in <code>Assets/Easy Material Generated</code>; delete them if you don't need them.</p></details>
+  <details><summary>What about other shaders?</summary><p>Editing, sync and AO work on lilToon and Poiyomi materials (AO on lilToon only). The render queue clean-up works with any shader.</p></details>
+  <details><summary>Quest / Android?</summary><p>It's for PC. Quest / Android haven't been checked.</p></details>
+</section>
+
+<section id="en-info">
+  <h2>Notes and contact</h2>
+  <ul><li>One per avatar.</li><li>Not a look preset or a one-click "cel / realistic" button: it matches materials to one material in your avatar.</li><li>Not an optimizer (no material merging, atlasing or polygon reduction).</li><li>The author is not responsible for any trouble caused by using this product.</li><li>Terms of use: <a href="../terms/">Easy Material terms of use</a></li></ul>
+  <h3>If something doesn't work (send diagnostics)</h3>
+  <ol class="steps">
+    <li>On the Options tab, under <span class="ui">If something goes wrong</span>, press <span class="ui">View and send diagnostics</span>.</li>
+    <li>Read what will be sent in the window that opens, tick the consent box and send. Nothing is sent until you do, and never on its own.</li>
+    <li>Tell us the reference number you get, in a BOOTH message or on Discord (eukkbi_soft).</li>
+  </ol>
+  <p>The sending is done by the bundled <a href="https://eukkbi.booth.pm/items/9093824">Eukkbi_Soft Avatar Diagnostics</a> tool (<code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>; deleted it? <span class="ui">Get Avatar Diagnostics (BOOTH)</span>, free); Easy Material itself has no network code. Rather not send it? Use <span class="ui">Copy only</span> and paste the text in your message.</p>
+  <h3>Update history</h3><ul><li>v1.0.0 Released</li></ul>
+  <h3>Contact</h3>
+  <div class="contact"><span>BOOTH message / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="Copied">Copy</button></div>
+</section>
+
+    </article>
+  </main>
+</div>
+
+<footer class="foot">© Easy Material · Eukkbi_Soft</footer>
+
+<script>
+  (function () {
+    var LANGS = ["ja", "ko", "en"];
+    var KEY = "sn-manual-lang";
+
+    function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function store(lang) { try { localStorage.setItem(KEY, lang); } catch (e) { /* private window */ } }
+
+    // #ko / #ja / #en (or a section such as #ko-install) picks the language, then a saved choice, then the browser's.
+    function initial() {
+      var hash = location.hash.replace("#", "");
+      var fromHash = hash.split("-")[0];
+      if (LANGS.indexOf(fromHash) >= 0) return fromHash;
+      var saved = stored();
+      if (LANGS.indexOf(saved) >= 0) return saved;
+      var nav = (navigator.language || "").toLowerCase().slice(0, 2);
+      return LANGS.indexOf(nav) >= 0 ? nav : "en";
+    }
+
+    function apply(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-lang]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-lang") !== lang;
+      });
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.getAttribute("data-set-lang") === lang));
+      });
+    }
+
+    document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var lang = button.getAttribute("data-set-lang");
+        apply(lang);
+        store(lang);
+        window.scrollTo({ top: 0 });
+      });
+    });
+
+    document.querySelectorAll(".copy").forEach(function (button) {
+      var label = button.textContent;
+      button.addEventListener("click", function () {
+        var text = button.getAttribute("data-copy");
+        var done = function () {
+          button.textContent = button.getAttribute("data-done");
+          setTimeout(function () { button.textContent = label; }, 1600);
+        };
+        var select = function () {
+          var id = button.parentNode.querySelector(".id");
+          var range = document.createRange();
+          range.selectNodeContents(id);
+          var selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, select);
+        } else {
+          select();
+        }
+      });
+    });
+
+    apply(initial());
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.scrollIntoView) target.scrollIntoView();
+  })();
+</script>
+</body>
+</html>
