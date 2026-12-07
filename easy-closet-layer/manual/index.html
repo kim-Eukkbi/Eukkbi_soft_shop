@@ -387,7 +387,7 @@
   <ul>
     <li><span class="ui">Scene プレビュー</span>：アップロードの結果を Scene ビューに表示します（今オンの服が基準）。</li>
     <li><span class="ui">下の服を押し込む</span>・<span class="ui">完全に覆われた所を消す</span>：押し込みと、完全に隠れた部分の削除をそれぞれオン・オフします。</li>
-    <li><span class="ui">覆う距離</span>：上の服が下の服に勝つ距離（既定 120000 ≒ 1 m で約 1.4 cm）。大きくすると深い突き抜けも隠れますが、腕の前の袖のように本当に手前にある下の服まで、触れた所が隠れることがあります。</li>
+    <li><span class="ui">上の服が勝つ距離</span>：画面で上の服と下の服が重なって見える所で、二つの間がこの距離より近ければ上の服が見えます（既定 3 cm、カメラから 1 m のとき）。大きくすると深い突き抜けも隠れますが、腕の前の袖のように本当に手前にある下の服まで、触れた所が隠れることがあります。</li>
     <li><span class="ui">重なりとみなす距離</span>：この距離の中にある 2 着を重なりとみなします（既定 1 cm）。これより外に突き出た所は押し込まず、消しても穴が見えない所だけ消します。</li>
     <li><span class="ui">再計算</span>：服を替えたり合わせ直したりしたあとに押します。服の形を読み直します。</li>
   </ul>
@@ -426,7 +426,7 @@
     <li>表示された受付番号を、BOOTH のメッセージか Discord（eukkbi_soft）でお知らせください。</li>
   </ol>
   <p>送信は同梱の <a href="https://eukkbi.booth.pm/items/9093824">Eukkbi_Soft アバター診断ツール</a>（<code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>）が行います（消してしまったときは <span class="ui">Avatar Diagnostics を入手（BOOTH）</span> から無料で入れ直せます）。イージークローゼットレイヤー自体には通信機能がありません。送信したくない場合は <span class="ui">コピーだけ</span> で内容をコピーし、メッセージに貼り付けて送ってください。</p>
-  <h3>更新履歴</h3><ul><li>v1.0.1 色変えツールなどがアップロード時に付けた服の色が、白いまま残ることがある不具合を直しました。</li><li>v1.0.0 公開</li></ul>
+  <h3>更新履歴</h3><ul><li>v1.1.0 重なりの整理を新しい方式に作り直しました。下の服は上の服の中へなめらかに押し込まれ（破れにくくなりました）、どの方向からも見えない所だけを消します。揺れもの（PhysBone）が揺れたときも考えます。上の服が勝つ距離（既定 3 cm）の中では、ペイントツールのレイヤーのように上の服が見えます。服ごとの「重なり整理から外す」（⊘）と投げ縄消しゴム（✎）を追加し、かばん・ポーチ・本・アクセサリーなどは自動で整理から外すようにしました。合わないときは BOOTH から v1.0.1 を入手し、上書きでインポートしてください（1 つのプロジェクトにはどちらか一方だけ入ります）。</li><li>v1.0.1 色変えツールなどがアップロード時に付けた服の色が、白いまま残ることがある不具合を直しました。</li><li>v1.0.0 公開</li></ul>
   <h3>お問い合わせ</h3>
   <div class="contact"><span>BOOTH のメッセージ / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="コピーしました">コピー</button></div>
 </section>
@@ -541,7 +541,7 @@
   <ul>
     <li><span class="ui">Scene 미리보기</span>: 업로드 결과를 Scene 뷰에 보여 줘요(지금 켜진 옷 기준).</li>
     <li><span class="ui">아래 옷 밀어 넣기</span>·<span class="ui">완전히 덮인 곳 지우기</span>: 밀어 넣기와, 완전히 숨은 부분 지우기를 각각 켜고 꺼요.</li>
-    <li><span class="ui">덮는 거리</span>: 위 옷이 아래 옷을 이기는 거리예요(기본 120000 ≒ 1 m에서 약 1.4 cm). 크게 하면 깊게 뚫고 나온 것도 숨지만, 팔 앞의 소매처럼 실제로 앞에 있는 아래 옷도 닿은 곳이 가려질 수 있어요.</li>
+    <li><span class="ui">위 옷이 이기는 거리</span>: 화면에서 위 옷과 아래 옷이 겹쳐 보일 때, 둘 사이가 이 거리보다 가까우면 위 옷이 보여요(기본 3 cm, 카메라에서 1 m일 때). 크게 하면 깊게 뚫고 나온 것도 숨지만, 팔 앞의 소매처럼 실제로 앞에 있는 아래 옷도 닿은 곳이 가려질 수 있어요.</li>
     <li><span class="ui">겹침으로 볼 거리</span>: 이 거리 안에 있는 두 옷을 겹친 것으로 봐요(기본 1 cm). 이보다 밖으로 튀어나온 곳은 밀어 넣지 않고, 지워도 구멍이 보이지 않는 곳만 지워요.</li>
     <li><span class="ui">다시 계산</span>: 옷을 바꾸거나 다시 맞춘 뒤 눌러요. 옷 모양을 다시 읽어요.</li>
   </ul>
@@ -580,7 +580,7 @@
     <li>나온 접수 번호를 BOOTH 메시지나 Discord(eukkbi_soft)로 알려 주세요.</li>
   </ol>
   <p>전송은 함께 들어 있는 <a href="https://eukkbi.booth.pm/items/9093824">Eukkbi_Soft 아바타 진단 도구</a>(<code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>)가 맡아요(지웠다면 <span class="ui">Avatar Diagnostics 받기 (BOOTH)</span>에서 무료로 다시 받을 수 있어요). 이지 옷장 레이어 자체에는 통신 기능이 없어요. 보내기 싫으면 <span class="ui">복사만 하기</span>로 내용을 복사해서 메시지에 붙여 보내 주세요.</p>
-  <h3>업데이트 이력</h3><ul><li>v1.0.1 다른 도구(색 변경 도구 등)가 업로드 때 입힌 옷 색이 하얗게 남을 수 있던 문제를 고쳤어요.</li><li>v1.0.0 공개</li></ul>
+  <h3>업데이트 이력</h3><ul><li>v1.1.0 겹침 정리를 새 방식으로 다시 만들었어요. 아래 옷은 위 옷 안으로 매끄럽게 밀려 들어가고(찢어짐이 줄었어요), 어느 방향에서도 안 보이는 곳만 지워요. 흔들리는 옷(PhysBone)이 흔들릴 때도 따져요. 위 옷이 이기는 거리(기본 3 cm) 안에서는 그림 툴의 레이어처럼 위 옷이 보여요. 옷마다 「겹침 정리에서 빼기」(⊘)와 올가미 지우개(✎)를 더했고, 가방·파우치·책·액세서리 등은 자동으로 정리에서 빼요. 맞지 않으면 BOOTH에서 v1.0.1을 받아 덮어서 임포트해 주세요(한 프로젝트에는 둘 중 하나만 들어가요).</li><li>v1.0.1 다른 도구(색 변경 도구 등)가 업로드 때 입힌 옷 색이 하얗게 남을 수 있던 문제를 고쳤어요.</li><li>v1.0.0 공개</li></ul>
   <h3>문의</h3>
   <div class="contact"><span>BOOTH 메시지 / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="복사했어요">복사</button></div>
 </section>
@@ -695,7 +695,7 @@
   <ul>
     <li><span class="ui">Scene preview</span>: shows the upload result in the Scene view, for the garments that are on now.</li>
     <li><span class="ui">Tuck lower garments</span> and <span class="ui">Cut wholly hidden parts</span>: switch the tuck and the cut of wholly hidden parts on or off.</li>
-    <li><span class="ui">Cover distance</span>: how far an upper garment wins over a lower one (default 120000, about 1.4 cm at 1 m). Larger hides deeper pokes, but a lower garment that is really in front, like a sleeve before the arm, can be hidden where they touch.</li>
+    <li><span class="ui">Upper-wins distance</span>: where an upper and a lower garment are seen at the same spot, the upper one shows when they are closer than this (default 3 cm, at 1 m from the camera). Larger hides deeper pokes, but a lower garment that is really in front, like a sleeve before the arm, can be hidden where they touch.</li>
     <li><span class="ui">Overlap distance</span>: two garments closer than this count as overlapping (default 1 cm). Parts poking out further are not tucked; they are cut only where that leaves no visible hole.</li>
     <li><span class="ui">Recompute</span>: press it after changing or refitting garments; their shapes are read again.</li>
   </ul>
@@ -734,7 +734,7 @@
     <li>Tell us the reference number you get, by BOOTH message or on Discord (eukkbi_soft).</li>
   </ol>
   <p>The bundled <a href="https://eukkbi.booth.pm/items/9093824">Eukkbi_Soft Avatar Diagnostics</a> (<code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>) does the sending (if you deleted it, <span class="ui">Get Avatar Diagnostics (BOOTH)</span> gets it again for free). Easy Closet Layer itself has no network code. If you'd rather not send it, use <span class="ui">Copy only</span> and paste the text into a message.</p>
-  <h3>Update history</h3><ul><li>v1.0.1 Fixed garments staying white when another tool (a recolour tool, for example) colours them at upload.</li><li>v1.0.0 Released</li></ul>
+  <h3>Update history</h3><ul><li>v1.1.0 Rebuilt the layering. Lower garments are now drawn smoothly inside upper ones (far fewer tears), only parts unseen from every direction are cut, and swaying (PhysBone) parts are taken into account. Within the upper-wins distance (3 cm by default) the upper garment shows, like layers in an image editor. Added per-garment Leave out of layering (⊘) and a lasso eraser (✎); bags, pouches, books and accessories are left out automatically. If it doesn't suit your avatar, get v1.0.1 from BOOTH and import it over (a project holds only one of the two).</li><li>v1.0.1 Fixed garments staying white when another tool (a recolour tool, for example) colours them at upload.</li><li>v1.0.0 Released</li></ul>
   <h3>Contact</h3>
   <div class="contact"><span>BOOTH message / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="Copied">Copy</button></div>
 </section>
