@@ -1,0 +1,187 @@
+/* Eukkbi_Soft web pages (shop home, manuals, terms), 2026-12-08. The look of the BOOTH shop and the list thumbnails
+   (series.css): a dark floor, the product wordmarks, one colour per product. Dark is the default; the reader can switch
+   to the light reading theme with the button in the bar (site.js keeps the choice). The bar stays dark in both.
+
+   Use in a page:
+     <link rel="stylesheet" href=".../site.css"> <link rel="stylesheet" href=".../wordmark.css">
+     <script src=".../site.js"></script>              (in <head>: sets the theme before the first paint)
+     <html style="--accent: #7457e0; --accent-ink-d: #a08cff; --accent-ink-l: #5b3fd0">  (product colour)
+   On the site the files are in /assets/ (build-site.ps1 copies them); sources link Shared/booth/brand/ directly.
+
+   Rules (same as the BOOTH images): no tinted page backgrounds, no gradients or glows, no uppercase tracked labels,
+   no pill badges for facts, no emoji. The product colour marks numbers, the current item, "after" labels and links. */
+
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap");
+
+:root {
+  --accent: #8a8d94;
+  --accent-ink-d: #b4b6bc;
+  --accent-ink-l: #55585f;
+  --bar: #141417;
+  /* dark (default) */
+  --bg: #141417; --surface: #1d1d21; --surface-2: #24242a;
+  --ink: #ececef; --ink-2: #a3a3ab; --ink-3: #75757d;
+  --line: rgba(255, 255, 255, 0.08); --code: rgba(255, 255, 255, 0.07);
+  --accent-ink: var(--accent-ink-d);
+  --btn-bg: #f2f2f4; --btn-ink: #141417;
+  color-scheme: dark;
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+:root[data-theme="light"] {
+  --bg: #f5f4f1; --surface: #ffffff; --surface-2: #efeee9;
+  --ink: #1d1e22; --ink-2: #55585f; --ink-3: #8a8c92;
+  --line: rgba(29, 30, 34, 0.09); --code: rgba(29, 30, 34, 0.06);
+  --accent-ink: var(--accent-ink-l);
+  --btn-bg: #1d1e22; --btn-ink: #ffffff;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased;
+}
+html[lang="ko"] body { font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; }
+html[lang="ja"] body { line-break: strict; }
+[hidden] { display: none !important; }
+img { max-width: 100%; height: auto; }
+a { color: var(--accent-ink); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; border-radius: 4px; }
+b, strong { font-weight: 700; }
+code, kbd { font-family: ui-monospace, Consolas, "SF Mono", monospace; font-size: 0.88em; background: var(--code); padding: 0.1em 0.4em; border-radius: 4px; }
+
+/* wordmarks on the web: Bahnschrift where installed (Windows), Barlow Condensed elsewhere */
+:root .wm { font-family: "Bahnschrift", "Barlow Condensed", "Noto Sans JP", sans-serif; color: var(--ink); }
+
+/* ---- the bar: dark on every page and in both themes ---- */
+.site-bar {
+  position: sticky; top: 0; z-index: 10; background: var(--bar); color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex; align-items: center; gap: 16px; min-height: 64px;
+  padding: 0 max(24px, env(safe-area-inset-right, 0px)) 0 max(24px, env(safe-area-inset-left, 0px));
+}
+.site-bar a { color: inherit; text-decoration: none; }
+.site-bar .wm { color: #fff; font-size: 28px; }
+.site-bar .kind { font-size: 14px; color: rgba(255, 255, 255, 0.55); padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, 0.16); line-height: 18px; }
+.site-bar .end { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+.langs { display: flex; gap: 16px; }
+.langs button {
+  font: inherit; font-size: 14px; color: rgba(255, 255, 255, 0.55); background: none; border: 0; padding: 6px 0 4px; cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+.langs button:hover { color: #fff; }
+.langs button[aria-pressed="true"] { color: #fff; border-bottom-color: var(--accent); }
+.theme-toggle {
+  width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; cursor: pointer;
+  background: none; border: 1px solid rgba(255, 255, 255, 0.16); color: rgba(255, 255, 255, 0.75);
+}
+.theme-toggle:hover { color: #fff; border-color: rgba(255, 255, 255, 0.32); }
+.theme-toggle svg { width: 16px; height: 16px; }
+.theme-toggle .sun { display: none; }
+:root[data-theme="light"] .theme-toggle .sun { display: block; }
+:root[data-theme="light"] .theme-toggle .moon { display: none; }
+.site-bar .shopname { font-family: "Bahnschrift", "Barlow Condensed", sans-serif; font-size: 15px; color: rgba(255, 255, 255, 0.55); }
+.site-bar .shopname:hover { color: #fff; }
+@media (max-width: 640px) {
+  .site-bar { flex-wrap: wrap; padding-block: 10px; gap: 10px 16px; }
+  .site-bar .kind, .site-bar .shopname { display: none; }
+}
+
+/* shop name with the three-colour underscore (header_v2, shop icon) */
+.shop-mark { font-family: "Bahnschrift", "Barlow Condensed", sans-serif; font-weight: 600; font-size: 22px; display: inline-flex; align-items: flex-end; color: #fff; }
+.shop-mark .us { display: inline-flex; width: 0.9em; height: 0.18em; margin: 0 0.06em 0.14em; }
+.shop-mark .us i { flex: 1; }
+
+/* ---- document pages: table of contents + one column ---- */
+.doc { display: grid; grid-template-columns: 200px minmax(0, 760px); gap: 64px; max-width: 1100px; margin: 0 auto; padding: 48px 24px 96px; }
+.toc { position: sticky; top: 96px; align-self: start; font-size: 14px; line-height: 1.6; }
+.toc .h { font-size: 13px; color: var(--ink-3); margin-bottom: 8px; }
+.toc a { display: block; padding: 6px 0 6px 12px; color: var(--ink-2); text-decoration: none; border-left: 2px solid transparent; margin-left: -14px; }
+.toc a:hover { color: var(--ink); }
+.toc a[aria-current="true"] { color: var(--ink); border-left-color: var(--accent); }
+@media (max-width: 900px) {
+  /* narrow screens: the table of contents becomes one row that scrolls sideways, sticky under the bar */
+  .doc { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 0; }
+  .toc { position: sticky; top: 64px; z-index: 5; display: flex; gap: 20px; overflow-x: auto; white-space: nowrap;
+    margin: 0 -24px; padding: 0 24px; background: var(--bg); border-bottom: 1px solid var(--line); scrollbar-width: none; }
+  .toc::-webkit-scrollbar { display: none; }
+  .toc .h { display: none; }
+  .toc a { margin: 0; padding: 12px 0 10px; border-left: 0; border-bottom: 2px solid transparent; }
+  .toc a[aria-current="true"] { border-bottom-color: var(--accent); }
+  .doc > main, .doc > article { padding-top: 24px; }
+}
+
+.doc h1 { font-size: 40px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+.doc .sub { margin: 16px 0 0; font-size: 18px; color: var(--ink-2); }
+.doc .req { margin: 20px 0 0; font-size: 14px; color: var(--ink-3); }
+.doc .req span + span::before { content: "·"; margin: 0 8px; }
+.doc h2 { font-size: 24px; font-weight: 700; line-height: 1.4; margin: 64px 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); scroll-margin-top: 88px; }
+.doc h3 { font-size: 18px; font-weight: 700; margin: 36px 0 12px; scroll-margin-top: 88px; }
+.doc p { margin: 12px 0; }
+.doc ul, .doc ol { padding-left: 1.3em; margin: 12px 0; }
+.doc li { margin: 6px 0; }
+.doc li::marker { color: var(--ink-3); }
+@media (max-width: 640px) { .doc h1 { font-size: 30px; } .doc .sub { font-size: 16px; } }
+
+/* quick start: three steps in one quiet box */
+.quick { margin-top: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px 24px; }
+.quick > div { font-size: 15px; line-height: 1.6; }
+.quick .n, .steps .n { display: block; font-family: "Bahnschrift", "Barlow Condensed", sans-serif; font-weight: 600; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.quick .n { font-size: 15px; margin-bottom: 4px; }
+
+/* numbered steps: a plain list with hairlines */
+ol.steps { list-style: none; padding: 0; margin: 8px 0; }
+ol.steps > li { display: grid; grid-template-columns: 32px minmax(0, 1fr); padding: 14px 0; margin: 0; border-bottom: 1px solid var(--line); }
+ol.steps .n { font-size: 16px; line-height: 1.75; }
+
+/* a note in the text: one accent hairline, no tinted box */
+.note { margin: 20px 0; padding: 2px 0 2px 16px; border-left: 2px solid var(--accent); color: var(--ink-2); }
+.note.warn { border-left-color: #e0363c; }
+.note > b:first-child { color: var(--ink); margin-right: 6px; }
+
+/* pictures: real captures and results in dark frames */
+.shot { margin: 24px 0; }
+.shot img { display: block; width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0; }
+.pair figure { margin: 0; }
+.pair .frame { position: relative; border-radius: 12px; overflow: hidden; background: #1f2024; }
+.pair img { display: block; width: 100%; }
+.pair .lab { position: absolute; top: 12px; left: 12px; font-size: 13px; font-weight: 700; line-height: 1.4; padding: 3px 10px; border-radius: 6px; background: rgba(255, 255, 255, 0.92); color: #1d1e22; }
+.pair .lab.after { background: var(--accent); color: #fff; }
+figcaption, .cap { margin-top: 8px; font-size: 13px; color: var(--ink-3); line-height: 1.6; }
+@media (max-width: 640px) { .pair { grid-template-columns: 1fr; } }
+
+/* tables */
+.doc table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.doc th { font-weight: 500; color: var(--ink-2); font-size: 14px; }
+
+/* FAQ */
+details { border-bottom: 1px solid var(--line); }
+details summary { cursor: pointer; padding: 14px 0; font-weight: 500; list-style: none; display: flex; gap: 12px; }
+details summary::-webkit-details-marker { display: none; }
+details summary::before { content: "+"; font-family: "Bahnschrift", "Barlow Condensed", sans-serif; color: var(--accent-ink); width: 16px; flex: none; }
+details[open] summary::before { content: "−"; }
+details > :not(summary) { margin-left: 28px; }
+
+/* terms: article numbers, can / cannot lists without colour cards */
+.article { display: flex; gap: 12px; align-items: baseline; }
+.article .no { font-size: 14px; font-weight: 500; color: var(--accent-ink); flex: none; font-variant-numeric: tabular-nums; }
+.can-cannot { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; margin: 16px 0; }
+.can-cannot h4 { margin: 0 0 8px; font-size: 15px; font-weight: 700; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.can-cannot ul { list-style: none; padding: 0; margin: 0; }
+.can-cannot li { padding: 6px 0 6px 20px; position: relative; }
+.can-cannot li::before { position: absolute; left: 0; font-family: "Bahnschrift", "Barlow Condensed", sans-serif; }
+.can-cannot .can li::before { content: "○"; color: var(--accent-ink); }
+.can-cannot .cannot li::before { content: "×"; color: var(--ink-3); }
+.meta-line { font-size: 13px; color: var(--ink-3); }
+.meta-line span + span::before { content: "·"; margin: 0 8px; }
+@media (max-width: 640px) { .can-cannot { grid-template-columns: 1fr; gap: 20px; } }
+
+/* buttons: one primary (off-white on dark, ink on light), the rest are text links */
+.btn { display: inline-block; font-size: 14px; font-weight: 700; text-decoration: none; padding: 8px 16px; border-radius: 8px; background: var(--btn-bg); color: var(--btn-ink); }
+.btn:hover { opacity: 0.9; }
+
+.site-foot { border-top: 1px solid var(--line); color: var(--ink-3); font-size: 13px; padding: 24px; text-align: center; }

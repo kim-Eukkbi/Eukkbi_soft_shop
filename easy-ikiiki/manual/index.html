@@ -10,245 +10,63 @@
   img { max-width: 100%; }
 </style>
 <title>Easy Ikiiki Manual</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Jua&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/wordmark.css">
+<script src="../../assets/site.js"></script>
 <style>
-  /* Layout: sticky header with the language switch; a table of contents beside one reading column (~720px);
-     Unity screenshots framed like editor windows. Colours follow the product's mint and sky icons. */
-  :root {
-    --bg: #f4fbf8;
-    --surface: #ffffff;
-    --surface-2: #e9f7f2;
-    --ink: #243433;
-    --muted: #5f7472;
-    --line: #d3ebe2;
-    --accent: #1f9f7f;
-    --accent-ink: #ffffff;
-    --accent-soft: #d4f3e8;
-    --lav: #3f7fd6;
-    --lav-soft: #e1edff;
-    --tip: #e6f6ef;
-    --tip-ink: #1d6a51;
-    --warn: #fff2dc;
-    --warn-ink: #855510;
-    --frame: #2b2830;
+  /* Easy Ikiiki manual in the shop's web look (Shared/booth/brand/site.css, 2026-12-08): dark by default, light with
+     the button in the bar. Only what site.css does not cover is here. build-site.ps1 wraps this file in <html>/<head>
+     (everything up to the end of this <style> is the head) and points the brand links at /assets/. */
+  :root { --accent: #2b9a7c; --accent-ink-d: #4fc7a4; --accent-ink-l: #1f7a61; }
 
-    --font-display: "M PLUS Rounded 1c", "Noto Sans JP", "Hiragino Maru Gothic ProN", sans-serif;
-    --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-    --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  /* Japanese lines break between phrases, not inside a word (Edge / Chrome 119+) */
+  html[lang="ja"] .doc main { word-break: auto-phrase; }
+  .doc .toc ol { list-style: none; padding: 0; margin: 0; }
+  .doc .toc li { margin: 0; }
+  .doc main > article > section:first-child h1 { margin-top: 0; }
+  .doc .hero p:last-of-type { margin-top: 20px; }
 
-    --header-h: 60px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #111917; --surface: #18221f; --surface-2: #1f2c28; --ink: #e6f3ef; --muted: #a2b8b2; --line: #2b3a35;
-      --accent: #7fe0c4; --accent-ink: #0f2a22; --accent-soft: #1d3a32; --lav: #9cc3ff; --lav-soft: #1f2b3d;
-      --tip: #16302a; --tip-ink: #9fe0c8; --warn: #33270f; --warn-ink: #f2c879; --frame: #0d0a0f;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #111917; --surface: #18221f; --surface-2: #1f2c28; --ink: #e6f3ef; --muted: #a2b8b2; --line: #2b3a35;
-    --accent: #7fe0c4; --accent-ink: #0f2a22; --accent-soft: #1d3a32; --lav: #9cc3ff; --lav-soft: #1f2b3d;
-    --tip: #16302a; --tip-ink: #9fe0c8; --warn: #33270f; --warn-ink: #f2c879; --frame: #0d0a0f;
-    color-scheme: dark;
-  }
-  html[lang="ko"] {
-    --font-display: "Jua", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
-    --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  }
-  html[lang="en"] { --font-body: "Noto Sans JP", "Segoe UI", system-ui, sans-serif; }
+  /* inspector labels quoted in the text */
+  .ui { font-weight: 500; color: var(--ink); background: var(--code); padding: 0.05em 0.4em; border-radius: 4px; white-space: nowrap; }
 
-  /* Other languages stay hidden even where a rule below sets display. */
-  [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.75;
-  }
-  body::before {
-    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10;
-    background: var(--surface);
-  }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  :focus-visible { outline: 3px solid var(--lav); outline-offset: 2px; border-radius: 6px; }
+  .doc figure { margin: 24px 0; }
+  .doc figure .shot { margin: 0; }
+  .shot img { width: auto; max-width: 100%; }
 
-  /* ---- Header ---- */
-  .bar {
-    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .bar-inner {
-    max-width: 1120px; margin: 0 auto; min-height: var(--header-h);
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-    display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 8px;
-  }
-  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-  .brand img { width: 34px; height: 34px; flex: none; }
-  .brand b { font-family: var(--font-display); font-weight: 800; font-size: 18px; line-height: 1.2; }
-  .brand small { display: block; color: var(--muted); font-size: 12px; letter-spacing: 0.04em; }
-  .langs { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: none; }
-  .langs button {
-    font: inherit; font-size: 14px; font-weight: 700; color: var(--muted); background: var(--surface);
-    border: 0; padding: 6px 14px; cursor: pointer;
-  }
-  .langs button + button { border-left: 1px solid var(--line); }
-  .langs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+  /* the two promo videos are square shorts */
+  .video { display: block; width: min(360px, 100%); aspect-ratio: 1 / 1; border: 0; border-radius: 12px; background: #1f2024; margin: 24px 0; }
 
-  /* ---- Page ---- */
-  .wrap {
-    max-width: 1120px; margin: 0 auto;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-    padding-block: 32px 64px;
-    display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px;
-  }
-  @media (min-width: 980px) { .wrap { grid-template-columns: 210px minmax(0, 1fr); gap: 48px; } }
-
-  .toc { min-width: 0; }
-  .toc ol {
-    list-style: none; margin: 0; padding: 0;
-    display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px;
-  }
-  .toc a {
-    display: block; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 500;
-    padding: 4px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
-  }
-  .toc a:hover { border-color: var(--accent); color: var(--accent); }
-  @media (min-width: 980px) {
-    .toc nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--header-h) + 24px); }
-    .toc ol { flex-direction: column; flex-wrap: nowrap; gap: 2px; }
-    .toc a { border: 0; background: none; padding: 6px 10px; border-radius: 8px; }
-    .toc a:hover { background: var(--surface-2); }
-  }
-  .toc .label { font-size: 12px; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 8px; font-weight: 700; }
-
-  main { min-width: 0; max-width: 760px; }
-  article { display: flex; flex-direction: column; gap: 56px; }
-  section { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--header-h) + 16px); display: flex; flex-direction: column; gap: 16px; }
-
-  .hero { gap: 14px; }
-  .eyebrow { color: var(--accent); font-weight: 700; font-size: 14px; letter-spacing: 0.06em; margin: 0; }
-  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.3; }
-  h1 { font-size: clamp(30px, 6vw, 44px); font-weight: 800; }
-  h2 {
-    font-size: 26px; font-weight: 800; padding-bottom: 10px; border-bottom: 2px solid var(--accent-soft);
-    display: flex; align-items: baseline; gap: 10px;
-  }
-  h3 { font-size: 19px; font-weight: 700; margin-top: 8px; }
-  p { margin: 0; }
-  .lead { font-size: 18px; color: var(--muted); }
-  ul, ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
-
-  .facts { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
-  .facts li {
-    font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 999px;
-    background: var(--lav-soft); color: var(--ink);
-  }
-  .facts li b { color: var(--lav); margin-right: 6px; }
-
-  /* Install steps: a real sequence, so numbered. */
-  .steps { list-style: none; padding: 0; counter-reset: step; gap: 12px; }
-  .steps li {
-    counter-increment: step; position: relative; padding: 14px 16px 14px 60px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-  }
-  .steps li::before {
-    content: counter(step); position: absolute; left: 14px; top: 12px;
-    width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--accent); color: var(--accent-ink); font-family: var(--font-display); font-weight: 800;
-  }
-
-  /* Inspector labels quoted in the text. */
-  .ui {
-    font-weight: 700; white-space: nowrap; padding: 0 6px; border-radius: 6px;
-    background: var(--surface-2); border: 1px solid var(--line); font-size: 0.92em;
-  }
-  code { font-family: var(--font-mono); font-size: 0.86em; background: var(--surface-2); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
-
-  .note { padding: 12px 16px; border-radius: 12px; font-size: 15px; }
-  .note.tip { background: var(--tip); color: var(--tip-ink); }
-  .note.warn { background: var(--warn); color: var(--warn-ink); }
-  .quick { padding: 16px 18px; border-radius: 14px; background: var(--tip); color: var(--tip-ink); display: flex; flex-direction: column; gap: 8px; }
-  .quick strong { font-size: 19px; }
-  .quick ol { gap: 4px; }
-  .quick p { font-size: 15px; }
-  .note b { margin-right: 6px; }
-
-  figure { margin: 4px 0; display: flex; flex-direction: column; gap: 8px; }
-  figure img { display: block; max-width: 100%; height: auto; border-radius: 10px; }
-  figure .shot { border: 6px solid var(--frame); border-radius: 14px; background: var(--frame); align-self: flex-start; max-width: 100%; }
-  figure .shot img { border-radius: 6px; }
-  figcaption { font-size: 13px; color: var(--muted); }
-  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: start; }
-  .near { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .near figure { margin: 0; }
-  .near img { aspect-ratio: 9 / 13; object-fit: cover; object-position: 50% 28%; width: 100%; }
-
-  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-  table { border-collapse: collapse; width: 100%; font-size: 14px; }
-  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { background: var(--surface-2); font-weight: 700; white-space: nowrap; }
-  tr:last-child td { border-bottom: 0; }
-  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-  details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 16px; }
-  details + details { margin-top: 8px; }
-  summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
-  details[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 10px; }
-  details > *:last-child { margin-bottom: 14px; }
+  /* the in-game menu icons as they ship */
+  .icons { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+  .icons figure { margin: 0; width: 64px; text-align: center; }
+  .icons img { width: 48px; height: 48px; display: block; margin: 0 auto; }
+  .icons figcaption { margin-top: 4px; }
 
   .contact { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .contact .id { font-family: var(--font-mono); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; user-select: all; }
-  .copy {
-    font: inherit; font-size: 13px; font-weight: 700; border: 1px solid var(--accent); color: var(--accent);
-    background: var(--surface); border-radius: 999px; padding: 4px 12px; cursor: pointer;
-  }
-
-  .foot {
-    text-align: center; color: var(--muted); font-size: 13px; padding-block: 24px 40px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-    border-top: 1px solid var(--line);
-  }
-  .icons { display: flex; flex-wrap: wrap; gap: 12px; }
-  .icons figure { margin: 0; align-items: center; width: 72px; text-align: center; }
-  .icons img { width: 56px; height: 56px; }
-  /* The YouTube Short is portrait. */
-  .video { display: block; width: min(320px, 100%); aspect-ratio: 9 / 16; border: 0; border-radius: 14px; background: var(--frame); }
+  .contact .id { font-family: ui-monospace, Consolas, monospace; background: var(--code); border-radius: 6px; padding: 2px 10px; user-select: all; }
+  .copy { font: inherit; font-size: 13px; color: var(--ink-2); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 2px 10px; cursor: pointer; }
+  .copy:hover { color: var(--ink); }
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="bar-inner">
-    <div class="brand">
-      <img src="img/logo.png" alt="" width="34" height="34">
-      <div>
-        <b>Easy Ikiiki</b>
-        <small data-lang="ja">マニュアル · Eukkbi_Soft</small>
-        <small data-lang="ko" hidden>설명서 · Eukkbi_Soft</small>
-        <small data-lang="en" hidden>Manual · Eukkbi_Soft</small>
-      </div>
-    </div>
+<header class="site-bar">
+  <div data-wm="ikiiki" data-style="a"></div>
+  <span class="kind" data-lang="ja">マニュアル</span><span class="kind" data-lang="ko" hidden>설명서</span><span class="kind" data-lang="en" hidden>Manual</span>
+  <div class="end">
     <div class="langs" role="group" aria-label="Language">
       <button type="button" id="lang-ja" data-set-lang="ja" aria-pressed="true">日本語</button>
       <button type="button" id="lang-ko" data-set-lang="ko" aria-pressed="false">한국어</button>
       <button type="button" id="lang-en" data-set-lang="en" aria-pressed="false">English</button>
     </div>
+    <button data-theme-toggle></button>
+    <a class="shopname" href="../../">Eukkbi_Soft</a>
   </div>
 </header>
 
-<div class="wrap">
+<div class="doc">
   <aside class="toc">
     <nav data-lang="ja" aria-label="目次">
-      <p class="label">目次</p>
+      <div class="h">目次</div>
       <ol>
         <li><a href="#ja-install">導入</a></li>
         <li><a href="#ja-parts">パーツ</a></li>
@@ -267,7 +85,7 @@
       </ol>
     </nav>
     <nav data-lang="ko" aria-label="목차" hidden>
-      <p class="label">목차</p>
+      <div class="h">목차</div>
       <ol>
         <li><a href="#ko-install">설치</a></li>
         <li><a href="#ko-parts">부위</a></li>
@@ -286,7 +104,7 @@
       </ol>
     </nav>
     <nav data-lang="en" aria-label="CONTENTS" hidden>
-      <p class="label">CONTENTS</p>
+      <div class="h">CONTENTS</div>
       <ol>
         <li><a href="#en-install">Install</a></li>
         <li><a href="#en-parts">Parts</a></li>
@@ -309,11 +127,10 @@
     <article data-lang="ja">
 
 <section class="hero" id="ja-top">
-  <p class="eyebrow">EASY IKIIKI · イージーいきいき</p>
   <h1>入れるだけで、アバターが呼吸しはじめる。</h1>
-  <p class="lead">胸からふわっと呼吸し、視線・まばたき・眉や口角・耳・しっぽ・翼がランダムに動く待機モーションのギミックです。</p>
-  <ul class="facts"><li><b>Unity</b>2022.3</li><li><b>VRChat SDK</b>3.10+</li><li><b>Modular Avatar</b>1.18+</li><li><b>NDMF</b>1.14+</li><li><b>Humanoid</b></li></ul>
-  <div class="quick"><strong>3 ステップ</strong><ol><li><code>Easy_Ikiiki_Asset.prefab</code> をアバターの中に入れる</li><li>使いたいパーツのカードを押して <span class="ui">追加</span></li><li>そのままアップロード</li></ol></div>
+  <p class="sub">胸からふわっと呼吸し、視線・まばたき・眉や口角・耳・しっぽ・翼がランダムに動く待機モーションのギミックです。</p>
+  <p class="req"><span>Unity 2022.3</span><span>VRChat SDK 3.10+</span><span>Modular Avatar 1.18+</span><span>NDMF 1.14+</span><span>Humanoid</span></p>
+  <div class="quick"><div><span class="n">01</span><code>Easy_Ikiiki_Asset.prefab</code> をアバターの中に入れる</div><div><span class="n">02</span>使いたいパーツのカードを押して <span class="ui">追加</span></div><div><span class="n">03</span>そのままアップロード</div></div>
   <p><a href="https://eukkbi.booth.pm/items/9150235" target="_blank" rel="noopener">BOOTH の商品ページ</a></p>
   <iframe class="video" src="https://www.youtube-nocookie.com/embed/8O7sZ8P6XmA" title="Easy Ikiiki 紹介動画" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </section>
@@ -321,10 +138,10 @@
 <section id="ja-install">
   <h2>導入</h2>
   <ol class="steps">
-    <li>VCC（VRChat Creator Companion）で <b>Modular Avatar</b> をプロジェクトに追加します（NDMF も一緒に入ります）。</li>
-    <li>unitypackage を Unity にドラッグ＆ドロップしてインポートします。<code>Assets/Eukkbi_Soft/Easy_Ikiiki_Asset</code> ができます。</li>
-    <li><code>Easy_Ikiiki_Asset.prefab</code> を Hierarchy のアバターの中に入れます。場所はアバターの中ならどこでも大丈夫です。</li>
-    <li>インスペクターでパーツを選び、アップロードします。Setup Outfit は不要です。</li>
+    <li><span class="n">1</span><span>VCC（VRChat Creator Companion）で <b>Modular Avatar</b> をプロジェクトに追加します（NDMF も一緒に入ります）。</span></li>
+    <li><span class="n">2</span><span>unitypackage を Unity にドラッグ＆ドロップしてインポートします。<code>Assets/Eukkbi_Soft/Easy_Ikiiki_Asset</code> ができます。</span></li>
+    <li><span class="n">3</span><span><code>Easy_Ikiiki_Asset.prefab</code> を Hierarchy のアバターの中に入れます。場所はアバターの中ならどこでも大丈夫です。</span></li>
+    <li><span class="n">4</span><span>インスペクターでパーツを選び、アップロードします。Setup Outfit は不要です。</span></li>
   </ol>
   <p class="note tip"><b>ヒント</b>右上の <span class="ui">?</span> を押すと、項目ごとの説明が表示されます。言語は右上のメニューで 日本語 / 한국어 / English を切り替えられます。その横の <span class="ui">クラシック</span> / <span class="ui">モダン</span> でインスペクターのテーマを変えられます（設定の内容は同じです。<a href="#ja-theme">テーマ</a> を参照）。</p>
 </section>
@@ -417,7 +234,7 @@
     <li>タブの下に、選んだ部位の名前、アバターで見つかったもの（<span class="ui">シェイプあり</span> など）、<span class="ui">外す</span> / <span class="ui">＋ 追加</span> が並びます。</li>
     <li>機能ごとのカードは、右上のスイッチでオン／オフ、<span class="ui">▶ プレビュー</span> で動きを確認できます。</li>
   </ul>
-  <figure><div class="shot"><img src="img/modern_ja.png" alt="モダンのインスペクター" width="560" height="847" loading="lazy"></div><figcaption>モダンテーマで表示した「目」の設定。</figcaption></figure>
+  <figure><div class="shot"><img src="img/modern_ja.png" alt="モダンのインスペクター" width="560" height="872" loading="lazy"></div><figcaption>モダンテーマで表示した「目」の設定。</figcaption></figure>
   <h3>ウィンドウも同じテーマ</h3>
   <p><span class="ui">ボーンを見ながら選ぶ</span>・<span class="ui">動くボーンを見ながら選ぶ</span>・<span class="ui">シェイプを見ながら選ぶ</span> のウィンドウも、インスペクターで選んだテーマで開きます。モダンでは、決定の <span class="ui">適用</span> ボタンがミント色になり、Windows 10 / 11 ではウィンドウのタイトルバーも暗くなります。すでに開いているウィンドウは、開き直すと新しいテーマになります。</p>
   <figure><div class="shot"><img src="img/theme_bone_ja.png" alt="ボーンを見ながら選ぶ（モダン）" width="1000" height="640" loading="lazy"></div><figcaption>ボーンを見ながら選ぶ（モダン）</figcaption></figure>
@@ -503,9 +320,9 @@
   </ul>
   <h3>1. アプリの信号を確認する</h3>
   <ol class="steps">
-    <li>心拍アプリの OSC 送信をオンにして、<b>VRChat は閉じておきます</b>（VRChat が開いていると信号を受け取れません）。</li>
-    <li>「メニュー」タブの <span class="ui">モジュール一覧</span> を開き、心拍モジュールの <span class="ui">心拍アプリの信号を確認</span> で <span class="ui">受信開始</span> を押します。</li>
-    <li>アプリが送っているパラメーター名・値・推測した形式が下に並びます。</li>
+    <li><span class="n">1</span><span>心拍アプリの OSC 送信をオンにして、<b>VRChat は閉じておきます</b>（VRChat が開いていると信号を受け取れません）。</span></li>
+    <li><span class="n">2</span><span>「メニュー」タブの <span class="ui">モジュール一覧</span> を開き、心拍モジュールの <span class="ui">心拍アプリの信号を確認</span> で <span class="ui">受信開始</span> を押します。</span></li>
+    <li><span class="n">3</span><span>アプリが送っているパラメーター名・値・推測した形式が下に並びます。</span></li>
   </ol>
   <figure><div class="shot"><img src="img/heart_signal_before_ja.png" alt="心拍アプリの信号を確認" width="560" height="498" loading="lazy"></div><figcaption>まだ設定していない状態。アバターに心拍パラメーターがないので「見つかりません」と出ていて、アプリから届いた「HR」が下に並んでいます。</figcaption></figure>
   <h3>2. 信号に合わせて自動設定</h3>
@@ -569,9 +386,9 @@
   <h3>うまく動かないとき（診断情報を送る）</h3>
   <p>耳・しっぽ・目などが見つからない、動きがおかしいときは、診断情報を送ってください。そのアバターに合わせて修正します。入っているのはアバターのボーン・シェイプ名とこのアセットの検出結果だけで、個人情報は含まれません。</p>
   <ol class="steps">
-    <li>「メニュー」パーツの一番下、<span class="ui">お問い合わせのとき</span> の <span class="ui">診断情報を送信…</span> を押します。</li>
-    <li>開いたウィンドウで送る内容を確認し、同意にチェックして <span class="ui">送信</span> を押します。同意して押したときだけ送信され、自動で送ることはありません。</li>
-    <li>表示された受付番号を、BOOTH のメッセージか Discord（eukkbi_soft）でお知らせください。</li>
+    <li><span class="n">1</span><span>「メニュー」パーツの一番下、<span class="ui">お問い合わせのとき</span> の <span class="ui">診断情報を送信…</span> を押します。</span></li>
+    <li><span class="n">2</span><span>開いたウィンドウで送る内容を確認し、同意にチェックして <span class="ui">送信</span> を押します。同意して押したときだけ送信され、自動で送ることはありません。</span></li>
+    <li><span class="n">3</span><span>表示された受付番号を、BOOTH のメッセージか Discord（eukkbi_soft）でお知らせください。</span></li>
   </ol>
   <p>送信は、同梱の <a href="https://eukkbi.booth.pm/items/9093824">Eukkbi_Soft アバター診断ツール</a>（<code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>）が行います。イージーいきいき自体には通信機能がありません。このフォルダを消してしまった場合は、BOOTH から無料で入れ直せます。</p>
   <p>送信したくない場合は <span class="ui">コピーのみ</span> で内容をコピーし、メッセージに貼り付けて送ってください。</p>
@@ -584,11 +401,10 @@
     <article data-lang="ko" hidden>
 
 <section class="hero" id="ko-top">
-  <p class="eyebrow">EASY IKIIKI · 이지 이키이키</p>
   <h1>넣기만 하면, 아바타가 숨을 쉬기 시작해요.</h1>
-  <p class="lead">가슴부터 부드럽게 숨쉬고, 시선·깜빡임·눈썹과 입꼬리·귀·꼬리·날개가 랜덤으로 움직이는 대기 모션 기믹이에요.</p>
-  <ul class="facts"><li><b>Unity</b>2022.3</li><li><b>VRChat SDK</b>3.10+</li><li><b>Modular Avatar</b>1.18+</li><li><b>NDMF</b>1.14+</li><li><b>Humanoid</b></li></ul>
-  <div class="quick"><strong>3단계</strong><ol><li><code>Easy_Ikiiki_Asset.prefab</code>을 아바타 안에 넣기</li><li>원하는 부위의 카드에서 <span class="ui">추가</span></li><li>그대로 업로드</li></ol></div>
+  <p class="sub">가슴부터 부드럽게 숨쉬고, 시선·깜빡임·눈썹과 입꼬리·귀·꼬리·날개가 랜덤으로 움직이는 대기 모션 기믹이에요.</p>
+  <p class="req"><span>Unity 2022.3</span><span>VRChat SDK 3.10+</span><span>Modular Avatar 1.18+</span><span>NDMF 1.14+</span><span>Humanoid</span></p>
+  <div class="quick"><div><span class="n">01</span><code>Easy_Ikiiki_Asset.prefab</code>을 아바타 안에 넣기</div><div><span class="n">02</span>원하는 부위의 카드에서 <span class="ui">추가</span></div><div><span class="n">03</span>그대로 업로드</div></div>
   <p><a href="https://eukkbi.booth.pm/items/9150235" target="_blank" rel="noopener">BOOTH 상품 페이지</a></p>
   <iframe class="video" src="https://www.youtube-nocookie.com/embed/8O7sZ8P6XmA" title="Easy Ikiiki 소개 영상" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </section>
@@ -596,10 +412,10 @@
 <section id="ko-install">
   <h2>설치</h2>
   <ol class="steps">
-    <li>VCC(VRChat Creator Companion)로 프로젝트에 <b>Modular Avatar</b>를 추가해요 (NDMF도 같이 들어가요).</li>
-    <li>unitypackage를 Unity에 끌어다 놓아 임포트해요. <code>Assets/Eukkbi_Soft/Easy_Ikiiki_Asset</code>이 생겨요.</li>
-    <li><code>Easy_Ikiiki_Asset.prefab</code>을 Hierarchy의 아바타 안에 넣어요. 아바타 안이면 어디든 괜찮아요.</li>
-    <li>인스펙터에서 부위를 고르고 업로드해요. Setup Outfit은 필요 없어요.</li>
+    <li><span class="n">1</span><span>VCC(VRChat Creator Companion)로 프로젝트에 <b>Modular Avatar</b>를 추가해요 (NDMF도 같이 들어가요).</span></li>
+    <li><span class="n">2</span><span>unitypackage를 Unity에 끌어다 놓아 임포트해요. <code>Assets/Eukkbi_Soft/Easy_Ikiiki_Asset</code>이 생겨요.</span></li>
+    <li><span class="n">3</span><span><code>Easy_Ikiiki_Asset.prefab</code>을 Hierarchy의 아바타 안에 넣어요. 아바타 안이면 어디든 괜찮아요.</span></li>
+    <li><span class="n">4</span><span>인스펙터에서 부위를 고르고 업로드해요. Setup Outfit은 필요 없어요.</span></li>
   </ol>
   <p class="note tip"><b>팁</b>오른쪽 위 <span class="ui">?</span>를 누르면 항목마다 설명이 나와요. 언어는 오른쪽 위 메뉴에서 日本語 / 한국어 / English로 바꿀 수 있어요. 그 옆 <span class="ui">클래식</span> / <span class="ui">모던</span>으로 인스펙터 테마를 바꿀 수 있어요 (설정 내용은 같아요. <a href="#ko-theme">테마</a> 참고).</p>
 </section>
@@ -692,7 +508,7 @@
     <li>탭 아래에 고른 부위의 이름, 아바타에서 찾은 것(<span class="ui">셰이프 있음</span> 등), <span class="ui">제거</span> / <span class="ui">+ 추가</span>가 나와요.</li>
     <li>기능마다 카드가 있고, 오른쪽 위 스위치로 켜고 끄며, <span class="ui">▶ 미리보기</span>로 움직임을 확인해요.</li>
   </ul>
-  <figure><div class="shot"><img src="img/modern_ko.png" alt="모던 인스펙터" width="560" height="847" loading="lazy"></div><figcaption>모던 테마로 본 "눈" 설정.</figcaption></figure>
+  <figure><div class="shot"><img src="img/modern_ko.png" alt="모던 인스펙터" width="560" height="872" loading="lazy"></div><figcaption>모던 테마로 본 "눈" 설정.</figcaption></figure>
   <h3>창도 같은 테마</h3>
   <p><span class="ui">본 보면서 고르기</span>·<span class="ui">움직이는 본 보면서 고르기</span>·<span class="ui">셰이프 보면서 고르기</span> 창도 인스펙터에서 고른 테마로 열려요. 모던에서는 <span class="ui">적용</span> 버튼이 민트색이 되고, Windows 10 / 11에서는 창 제목줄도 어두워져요. 이미 열려 있는 창은 다시 열면 새 테마가 돼요.</p>
   <figure><div class="shot"><img src="img/theme_bone_ko.png" alt="본 보면서 고르기 (모던)" width="1000" height="640" loading="lazy"></div><figcaption>본 보면서 고르기 (모던)</figcaption></figure>
@@ -778,9 +594,9 @@
   </ul>
   <h3>1. 앱 신호 확인하기</h3>
   <ol class="steps">
-    <li>심박 앱의 OSC 보내기를 켜고, <b>VRChat은 꺼 둬요</b> (VRChat이 켜져 있으면 신호를 받을 수 없어요).</li>
-    <li>"메뉴" 탭의 <span class="ui">모듈 목록</span>을 열고, 심박 모듈의 <span class="ui">심박 앱 신호 확인</span>에서 <span class="ui">받기 시작</span>을 눌러요.</li>
-    <li>앱이 보내는 파라미터 이름, 값, 추측한 형식이 아래에 나와요.</li>
+    <li><span class="n">1</span><span>심박 앱의 OSC 보내기를 켜고, <b>VRChat은 꺼 둬요</b> (VRChat이 켜져 있으면 신호를 받을 수 없어요).</span></li>
+    <li><span class="n">2</span><span>"메뉴" 탭의 <span class="ui">모듈 목록</span>을 열고, 심박 모듈의 <span class="ui">심박 앱 신호 확인</span>에서 <span class="ui">받기 시작</span>을 눌러요.</span></li>
+    <li><span class="n">3</span><span>앱이 보내는 파라미터 이름, 값, 추측한 형식이 아래에 나와요.</span></li>
   </ol>
   <figure><div class="shot"><img src="img/heart_signal_before_ko.png" alt="심박 앱 신호 확인" width="560" height="498" loading="lazy"></div><figcaption>아직 설정하지 않은 상태. 아바타에 심박 파라미터가 없어서 "못 찾음"이 뜨고, 앱에서 받은 "HR"이 아래에 나와 있어요.</figcaption></figure>
   <h3>2. 신호에 맞춰 자동 설정</h3>
@@ -844,9 +660,9 @@
   <h3>잘 안 될 때 (진단 정보 보내기)</h3>
   <p>귀·꼬리·눈 등을 못 찾거나 움직임이 이상하면 진단 정보를 보내 주세요. 그 아바타에 맞게 고쳐 드릴게요. 아바타의 본·셰이프 이름과 이 에셋이 찾은 결과만 들어 있고, 개인 정보는 들어가지 않아요.</p>
   <ol class="steps">
-    <li>"메뉴" 부위 맨 아래 <span class="ui">문의할 때</span>의 <span class="ui">진단 정보 보내기…</span>를 눌러요.</li>
-    <li>열린 창에서 보낼 내용을 확인하고, 동의에 체크한 뒤 <span class="ui">보내기</span>를 눌러요. 동의하고 눌렀을 때만 보내지고, 저절로 보내지는 일은 없어요.</li>
-    <li>나온 접수 번호를 BOOTH 메시지나 Discord(eukkbi_soft)로 알려 주세요.</li>
+    <li><span class="n">1</span><span>"메뉴" 부위 맨 아래 <span class="ui">문의할 때</span>의 <span class="ui">진단 정보 보내기…</span>를 눌러요.</span></li>
+    <li><span class="n">2</span><span>열린 창에서 보낼 내용을 확인하고, 동의에 체크한 뒤 <span class="ui">보내기</span>를 눌러요. 동의하고 눌렀을 때만 보내지고, 저절로 보내지는 일은 없어요.</span></li>
+    <li><span class="n">3</span><span>나온 접수 번호를 BOOTH 메시지나 Discord(eukkbi_soft)로 알려 주세요.</span></li>
   </ol>
   <p>보내기는 함께 들어 있는 <a href="https://eukkbi.booth.pm/items/9093824">Eukkbi_Soft 아바타 진단 도구</a>(<code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>)가 맡아요. 이지 이키이키 자체에는 통신 기능이 없어요. 이 폴더를 지웠다면 BOOTH에서 무료로 다시 받을 수 있어요.</p>
   <p>보내기 싫으면 <span class="ui">복사만 하기</span>로 내용을 복사해서 메시지에 붙여 넣어 주세요.</p>
@@ -859,11 +675,10 @@
     <article data-lang="en" hidden>
 
 <section class="hero" id="en-top">
-  <p class="eyebrow">EASY IKIIKI</p>
   <h1>Drop it in, and your avatar starts to breathe.</h1>
-  <p class="lead">An idle-motion gimmick: soft breathing from the chest, with gaze, blinks, brows and mouth, ears, tail and wings moving at random.</p>
-  <ul class="facts"><li><b>Unity</b>2022.3</li><li><b>VRChat SDK</b>3.10+</li><li><b>Modular Avatar</b>1.18+</li><li><b>NDMF</b>1.14+</li><li><b>Humanoid</b></li></ul>
-  <div class="quick"><strong>3 steps</strong><ol><li>Put <code>Easy_Ikiiki_Asset.prefab</code> in your avatar</li><li>Press <span class="ui">Add</span> on the cards of the parts you want</li><li>Upload</li></ol></div>
+  <p class="sub">An idle-motion gimmick: soft breathing from the chest, with gaze, blinks, brows and mouth, ears, tail and wings moving at random.</p>
+  <p class="req"><span>Unity 2022.3</span><span>VRChat SDK 3.10+</span><span>Modular Avatar 1.18+</span><span>NDMF 1.14+</span><span>Humanoid</span></p>
+  <div class="quick"><div><span class="n">01</span>Put <code>Easy_Ikiiki_Asset.prefab</code> in your avatar</div><div><span class="n">02</span>Press <span class="ui">Add</span> on the cards of the parts you want</div><div><span class="n">03</span>Upload</div></div>
   <p><a href="https://eukkbi.booth.pm/items/9150235" target="_blank" rel="noopener">Product page on BOOTH</a></p>
   <iframe class="video" src="https://www.youtube-nocookie.com/embed/8O7sZ8P6XmA" title="Easy Ikiiki video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </section>
@@ -871,10 +686,10 @@
 <section id="en-install">
   <h2>Install</h2>
   <ol class="steps">
-    <li>Add <b>Modular Avatar</b> to the project with VCC (VRChat Creator Companion); NDMF comes with it.</li>
-    <li>Drag the unitypackage into Unity to import it. You get <code>Assets/Eukkbi_Soft/Easy_Ikiiki_Asset</code>.</li>
-    <li>Put <code>Easy_Ikiiki_Asset.prefab</code> inside your avatar in the Hierarchy. Anywhere inside the avatar works.</li>
-    <li>Choose parts in the inspector and upload. No Setup Outfit needed.</li>
+    <li><span class="n">1</span><span>Add <b>Modular Avatar</b> to the project with VCC (VRChat Creator Companion); NDMF comes with it.</span></li>
+    <li><span class="n">2</span><span>Drag the unitypackage into Unity to import it. You get <code>Assets/Eukkbi_Soft/Easy_Ikiiki_Asset</code>.</span></li>
+    <li><span class="n">3</span><span>Put <code>Easy_Ikiiki_Asset.prefab</code> inside your avatar in the Hierarchy. Anywhere inside the avatar works.</span></li>
+    <li><span class="n">4</span><span>Choose parts in the inspector and upload. No Setup Outfit needed.</span></li>
   </ol>
   <p class="note tip"><b>Tip</b>Press <span class="ui">?</span> at the top right for a note on every setting. The menu next to it switches the inspector between 日本語 / 한국어 / English, and <span class="ui">Classic</span> / <span class="ui">Modern</span> beside it changes the inspector's theme (the settings are the same; see <a href="#en-theme">Theme</a>).</p>
 </section>
@@ -967,7 +782,7 @@
     <li>Under the tabs: the picked part's name, what was found on the avatar (<span class="ui">shapes found</span> and so on), and <span class="ui">Remove</span> / <span class="ui">+ Add</span>.</li>
     <li>Each feature is a card: the switch at its top right turns it on and off, and <span class="ui">▶ Preview</span> shows it moving.</li>
   </ul>
-  <figure><div class="shot"><img src="img/modern_en.png" alt="The Modern inspector" width="560" height="847" loading="lazy"></div><figcaption>The Eyes settings in the Modern theme.</figcaption></figure>
+  <figure><div class="shot"><img src="img/modern_en.png" alt="The Modern inspector" width="560" height="872" loading="lazy"></div><figcaption>The Eyes settings in the Modern theme.</figcaption></figure>
   <h3>Matching windows</h3>
   <p>The <span class="ui">Pick bones by eye</span>, <span class="ui">Pick moving bones by eye</span> and <span class="ui">Pick shapes by eye</span> windows open in the theme picked in the inspector. In Modern the <span class="ui">Apply</span> button turns mint, and on Windows 10 / 11 the window's title bar turns dark too. A window that is already open takes the new theme when opened again.</p>
   <figure><div class="shot"><img src="img/theme_bone_en.png" alt="Pick bones by eye (Modern)" width="1000" height="640" loading="lazy"></div><figcaption>Pick bones by eye (Modern)</figcaption></figure>
@@ -993,9 +808,9 @@
     <li><span class="ui">Per-feature toggles</span>: off leaves only the overall ON/OFF, using 1 synced bit.</li>
     <li><span class="ui">Synced parameters</span>: shows the bits used (up to 7).</li>
   </ul>
-  <h3>Where the menu goes (Install To)</h3>
-  <p>By default it goes at the top level of the Expression menu, as its last entry. To put it somewhere else, press <span class="ui">Select Menu</span> under <span class="ui">Install To</span> in the Menu part.</p>
-  <figure><div class="shot"><img src="img/menu_target_en.png" alt="Install To" width="560" height="262" loading="lazy"></div><figcaption>Install To in the Menu part; where it goes now is written under it.</figcaption></figure>
+  <h3>Where the menu goes (Install to)</h3>
+  <p>By default it goes at the top level of the Expression menu, as its last entry. To put it somewhere else, press <span class="ui">Select menu</span> under <span class="ui">Install to</span> in the Menu part.</p>
+  <figure><div class="shot"><img src="img/menu_target_en.png" alt="Install to" width="560" height="262" loading="lazy"></div><figcaption>Install to in the Menu part; where it goes now is written under it.</figcaption></figure>
   <p>A window that looks just like the in-game menu opens. The top slot is <span class="ui">Back</span>, and the entries go clockwise from it.</p>
   <ul>
     <li>Click a submenu to go in. Menus made with MA (Modular Avatar) and other gimmicks' menus show as they will in game.</li>
@@ -1053,9 +868,9 @@
   </ul>
   <h3>1. Check the app's signal</h3>
   <ol class="steps">
-    <li>Turn on OSC output in the heart-rate app and <b>close VRChat</b> (the signal can't be received while VRChat is open).</li>
-    <li>On the Menu tab, open <span class="ui">Module list</span> and, under the heart-rate module's <span class="ui">Check the heart-rate app's signal</span>, press <span class="ui">Start</span>.</li>
-    <li>The parameter names the app sends, their values and the guessed format are listed below.</li>
+    <li><span class="n">1</span><span>Turn on OSC output in the heart-rate app and <b>close VRChat</b> (the signal can't be received while VRChat is open).</span></li>
+    <li><span class="n">2</span><span>On the Menu tab, open <span class="ui">Module list</span> and, under the heart-rate module's <span class="ui">Check the heart-rate app's signal</span>, press <span class="ui">Start</span>.</span></li>
+    <li><span class="n">3</span><span>The parameter names the app sends, their values and the guessed format are listed below.</span></li>
   </ol>
   <figure><div class="shot"><img src="img/heart_signal_before_en.png" alt="Check the heart-rate app's signal" width="560" height="498" loading="lazy"></div><figcaption>Before setting it up: the avatar has no heart-rate parameter ("none found"), and the app's "HR" is listed below.</figcaption></figure>
   <h3>2. Set up from the signal</h3>
@@ -1119,9 +934,9 @@
   <h3>If something doesn't work (sending diagnostics)</h3>
   <p>If the ears, tail, eyes or anything else are not found or move oddly, send us the diagnostics and we'll fit it to your avatar. They hold only the avatar's bone and shape names and what this asset found; no personal information.</p>
   <ol class="steps">
-    <li>At the bottom of the Menu part, under <span class="ui">Asking for help</span>, press <span class="ui">Send diagnostics…</span>.</li>
-    <li>Read what will be sent in the window that opens, tick the consent box and press <span class="ui">Send</span>. Nothing is sent until you do, and never on its own.</li>
-    <li>Tell us the reference number you get, in a BOOTH message or on Discord (eukkbi_soft).</li>
+    <li><span class="n">1</span><span>At the bottom of the Menu part, under <span class="ui">Asking for help</span>, press <span class="ui">Send diagnostics…</span>.</span></li>
+    <li><span class="n">2</span><span>Read what will be sent in the window that opens, tick the consent box and press <span class="ui">Send</span>. Nothing is sent until you do, and never on its own.</span></li>
+    <li><span class="n">3</span><span>Tell us the reference number you get, in a BOOTH message or on Discord (eukkbi_soft).</span></li>
   </ol>
   <p>The sending is done by the bundled <a href="https://eukkbi.booth.pm/items/9093824">Eukkbi_Soft Avatar Diagnostics</a> tool (<code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>); Easy Ikiiki itself has no network code. Deleted that folder? Get it again for free on BOOTH.</p>
   <p>Rather not send it? Use <span class="ui">Copy only</span> and paste the text in your message.</p>
@@ -1134,8 +949,9 @@
   </main>
 </div>
 
-<footer class="foot">© Easy Ikiiki · Eukkbi_Soft</footer>
+<footer class="site-foot">© Easy Ikiiki · Eukkbi_Soft</footer>
 
+<script src="../../assets/wordmark.js"></script>
 <script>
   (function () {
     var LANGS = ["ja", "ko", "en"];
@@ -1197,6 +1013,16 @@
         }
       });
     });
+
+    // table of contents: the section being read is marked (site.css styles a[aria-current])
+    var links = document.querySelectorAll(".toc a[href^='#']");
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+      });
+    }, { rootMargin: "-80px 0px -70% 0px" });
+    document.querySelectorAll("article section[id]").forEach(function (sec) { seen.observe(sec); });
 
     apply(initial());
     var target = location.hash && document.getElementById(location.hash.slice(1));

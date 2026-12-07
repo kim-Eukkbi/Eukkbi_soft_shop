@@ -5,206 +5,159 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eukkbi_Soft</title>
 <link rel="icon" href="assets/shop_icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=M+PLUS+Rounded+1c:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/wordmark.css">
+<script src="assets/site.js"></script>
 <style>
-  /* Layout: the shop's front page. A short header with the language switch, one line about the shop, then a card
-     per product linking to its manual and terms. Same pink and lavender as the product pages. */
-  :root {
-    --bg: #fff8fb; --surface: #ffffff; --surface-2: #fff0f6; --ink: #33242e; --muted: #76606c; --line: #f1dbe5;
-    --accent: #d9467d; --accent-ink: #ffffff; --lav: #6f55df; --lav-soft: #ece6ff;
-    --font-display: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif;
-    --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #17121a; --surface: #211a24; --surface-2: #2a2030; --ink: #f5e9f0; --muted: #bba7b3; --line: #3a2d3c;
-      --accent: #ff8fb8; --accent-ink: #2a1420; --lav: #b9a6ff; --lav-soft: #2c2540;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #17121a; --surface: #211a24; --surface-2: #2a2030; --ink: #f5e9f0; --muted: #bba7b3; --line: #3a2d3c;
-    --accent: #ff8fb8; --accent-ink: #2a1420; --lav: #b9a6ff; --lav-soft: #2c2540;
-    color-scheme: dark;
-  }
-  html[lang="ko"] {
-    --font-display: "Jua", "Noto Sans KR", sans-serif;
-    --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  }
-  [hidden] { display: none !important; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.7; }
-  a { color: var(--accent); }
-  :focus-visible { outline: 3px solid var(--lav); outline-offset: 2px; border-radius: 6px; }
+  /* The shop's front page (2026-12-08), in the look of the BOOTH shop: the dark floor, the slogan of the shop header,
+     the products on sale as their list thumbnails and wordmarks. Shared styles: assets/site.css (Shared/booth/brand).
+     Easy Material and Simple Nade are off sale; their manuals and terms stay reachable for buyers at the bottom. */
+  .home { max-width: 1040px; margin: 0 auto; padding: 0 24px 80px; }
+  .hero { padding: 72px 0 56px; }
+  .hero h1 { margin: 0; font-size: 48px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+  .hero p { margin: 16px 0 0; color: var(--ink-2); font-size: 17px; max-width: 60ch; }
+  .hero .since { font-family: "Bahnschrift", "Barlow Condensed", sans-serif; color: var(--ink-3); font-size: 15px; margin-top: 20px; }
 
-  .page {
-    max-width: 880px; margin: 0 auto; padding-block: 24px 56px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-    display: flex; flex-direction: column; gap: 40px;
+  .label { font-size: 14px; color: var(--ink-3); margin: 0 0 16px; }
+  .product { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: center; padding: 28px 0; border-top: 1px solid var(--line); }
+  .product:last-of-type { border-bottom: 1px solid var(--line); }
+  .product .thumb { display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  .product .thumb img { display: block; width: 100%; }
+  .product .wm { font-size: 52px; }
+  .product .desc { margin: 14px 0 18px; color: var(--ink-2); max-width: 52ch; }
+  .product .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font-size: 15px; }
+  .product .free { display: inline-block; margin-left: 10px; vertical-align: middle; font-size: 13px; font-weight: 700; color: #fff; background: #e0363c; padding: 1px 8px; border-radius: 4px; }
+  @media (max-width: 720px) {
+    .hero h1 { font-size: 32px; }
+    .product { grid-template-columns: 1fr; gap: 20px; }
+    .product .thumb { max-width: 320px; }
+    .product .wm { font-size: 40px; }
   }
-  .top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .shop { display: flex; align-items: center; gap: 14px; flex: 1; min-width: 0; }
-  .shop img { width: 56px; height: 56px; border-radius: 16px; flex: none; }
-  .shop h1 { font-family: var(--font-display); font-weight: 800; font-size: 26px; margin: 0; line-height: 1.2; }
-  .shop p { margin: 0; color: var(--muted); font-size: 14px; }
-  .langs { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; flex: none; }
-  .langs button { font: inherit; font-size: 14px; font-weight: 700; color: var(--muted); background: var(--surface); border: 0; padding: 6px 14px; cursor: pointer; }
-  .langs button + button { border-left: 1px solid var(--line); }
-  .langs button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 
-  .intro { font-size: 18px; margin: 0; max-width: 62ch; }
-  h2 { font-family: var(--font-display); font-size: 20px; margin: 0 0 14px; color: var(--muted); letter-spacing: 0.04em; }
+  .ended { margin-top: 56px; font-size: 14px; color: var(--ink-3); }
+  .ended ul { list-style: none; padding: 0; margin: 8px 0 0; }
+  .ended li { padding: 4px 0; }
+  .ended li a { color: var(--ink-2); margin-left: 16px; }
 
-  .product {
-    display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 20px; align-items: center;
-    background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px;
-  }
-  .product img { width: 112px; height: 112px; }
-  .product h3 { font-family: var(--font-display); font-size: 22px; margin: 0; line-height: 1.3; }
-  .product .sub { color: var(--muted); font-size: 13px; margin: 2px 0 8px; }
-  .product p { margin: 0 0 14px; }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; }
-  .links a {
-    text-decoration: none; font-weight: 700; font-size: 14px; padding: 7px 16px; border-radius: 999px;
-    border: 1px solid var(--accent); color: var(--accent);
-  }
-  .links a.primary { background: var(--accent); color: var(--accent-ink); }
-  .links .soon { font-weight: 700; font-size: 14px; padding: 7px 16px; border-radius: 999px; border: 1px dashed var(--line); color: var(--muted); }
-  @media (max-width: 520px) { .product { grid-template-columns: 1fr; } .product img { width: 88px; height: 88px; } }
-
-  .contact { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .contact .id { font-family: ui-monospace, Consolas, monospace; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 2px 10px; user-select: all; }
-  .copy { font: inherit; font-size: 13px; font-weight: 700; border: 1px solid var(--accent); color: var(--accent); background: var(--surface); border-radius: 999px; padding: 3px 12px; cursor: pointer; }
-  footer { color: var(--muted); font-size: 13px; text-align: center; }
+  .contact { margin-top: 56px; }
+  .contact p { color: var(--ink-2); margin: 0 0 12px; }
+  .contact .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .contact .id { font-family: ui-monospace, Consolas, monospace; background: var(--code); border-radius: 6px; padding: 2px 10px; user-select: all; }
+  .copy { font: inherit; font-size: 13px; color: var(--ink-2); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 2px 10px; cursor: pointer; }
+  .copy:hover { color: var(--ink); }
 </style>
 </head>
 <body>
-<div class="page">
-  <header class="top">
-    <div class="shop">
-      <img src="assets/shop_icon.png" alt="" width="56" height="56">
-      <div>
-        <h1>Eukkbi_Soft</h1>
-        <p data-lang="ja">VRChat 向け Unity ツール・ギミック専門ショップ</p>
-        <p data-lang="ko" hidden>VRChat 유니티 툴 전문 숍</p>
-        <p data-lang="en" hidden>Unity tools &amp; gimmicks for VRChat</p>
-      </div>
-    </div>
+<header class="site-bar">
+  <a href="./" class="shop-mark">Eukkbi<span class="us"><i style="background:#7457e0"></i><i style="background:#2b9a7c"></i><i style="background:#8a8d94"></i></span>Soft</a>
+  <div class="end">
     <div class="langs" role="group" aria-label="Language">
-      <button type="button" id="lang-ja" data-set-lang="ja" aria-pressed="true">日本語</button>
-      <button type="button" id="lang-ko" data-set-lang="ko" aria-pressed="false">한국어</button>
-      <button type="button" id="lang-en" data-set-lang="en" aria-pressed="false">English</button>
+      <button type="button" data-set-lang="ja" aria-pressed="true">日本語</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">English</button>
     </div>
-  </header>
+    <button data-theme-toggle></button>
+  </div>
+</header>
 
-  <p class="intro" data-lang="ja">「入れるだけで使える」をテーマに、アバターを壊さずに導入できる Modular Avatar 対応のツールを作っています。</p>
-  <p class="intro" data-lang="ko" hidden>"넣기만 하면 바로 쓰는" 툴을 목표로, 아바타를 망가뜨리지 않고 설치할 수 있는 Modular Avatar 대응 툴을 만들고 있어요.</p>
-  <p class="intro" data-lang="en" hidden>Tools you just drop in: Modular Avatar based, and they never edit your avatar directly.</p>
-
-  <section>
-    <h2 data-lang="ja">商品</h2>
-    <h2 data-lang="ko" hidden>상품</h2>
-    <h2 data-lang="en" hidden>Products</h2>
-    <div class="product">
-      <img src="assets/simple_nade_asset.png" alt="" width="112" height="112">
-      <div>
-        <h3>Simple Nade Asset</h3>
-        <p class="sub">シンプルなでアセット · v1.2.1</p>
-        <p data-lang="ja">なでると表情が変わる「なでなで」リアクションギミック。手が近づくほど表情がじわっと変わる近接ウェイトにも対応。</p>
-        <p data-lang="ko" hidden>쓰다듬으면 표정이 바뀌는 쓰다듬기 반응 기믹. 손이 가까워질수록 표정이 스르르 바뀌는 근접 가중치도 지원해요.</p>
-        <p data-lang="en" hidden>A head-pat reaction gimmick that changes your face, with a proximity weight that eases it in as the hand comes closer.</p>
-        <div class="links">
-          <a class="primary" data-lang="ja" href="https://eukkbi.booth.pm/items/9077299" target="_blank" rel="noopener">BOOTHで購入</a>
-          <a class="primary" data-lang="ko" href="https://eukkbi.booth.pm/items/9077299" target="_blank" rel="noopener" hidden>BOOTH에서 구매</a>
-          <a class="primary" data-lang="en" href="https://eukkbi.booth.pm/items/9077299" target="_blank" rel="noopener" hidden>Buy on BOOTH</a>
-          <a data-lang="ja" href="simple-nade-asset/manual/#ja">マニュアル</a>
-          <a data-lang="ko" href="simple-nade-asset/manual/#ko" hidden>설명서</a>
-          <a data-lang="en" href="simple-nade-asset/manual/#en" hidden>Manual</a>
-          <a data-lang="ja" href="simple-nade-asset/terms/">利用規約</a>
-          <a data-lang="ko" href="simple-nade-asset/terms/" hidden>이용 약관</a>
-          <a data-lang="en" href="simple-nade-asset/terms/" hidden>Terms of use</a>
-        </div>
-      </div>
-    </div>
-    <div class="product">
-      <img src="assets/easy_ikiiki.png" alt="" width="112" height="112">
-      <div>
-        <h3>Easy Ikiiki</h3>
-        <p class="sub">イージーいきいき · v1.5.3</p>
-        <p data-lang="ja">入れるだけで、アバターが呼吸しはじめる待機モーションギミック。視線・まばたき・耳・しっぽ・羽もランダムに動きます。</p>
-        <p data-lang="ko" hidden>넣기만 하면 아바타가 숨을 쉬기 시작하는 대기 모션 기믹. 시선·깜빡임·귀·꼬리·날개도 랜덤으로 움직여요.</p>
-        <p data-lang="en" hidden>An idle-motion gimmick that makes your avatar breathe, with gaze, blinks, ears, tail and wings moving at random.</p>
-        <div class="links">
-          <a class="primary" data-lang="ja" href="https://eukkbi.booth.pm/items/9150235" target="_blank" rel="noopener">BOOTHで購入</a>
-          <a class="primary" data-lang="ko" href="https://eukkbi.booth.pm/items/9150235" target="_blank" rel="noopener" hidden>BOOTH에서 구매</a>
-          <a class="primary" data-lang="en" href="https://eukkbi.booth.pm/items/9150235" target="_blank" rel="noopener" hidden>Buy on BOOTH</a>
-          <a data-lang="ja" href="easy-ikiiki/manual/#ja">マニュアル</a>
-          <a data-lang="ko" href="easy-ikiiki/manual/#ko" hidden>설명서</a>
-          <a data-lang="en" href="easy-ikiiki/manual/#en" hidden>Manual</a>
-          <a data-lang="ja" href="easy-ikiiki/terms/">利用規約</a>
-          <a data-lang="ko" href="easy-ikiiki/terms/" hidden>이용 약관</a>
-          <a data-lang="en" href="easy-ikiiki/terms/" hidden>Terms of use</a>
-        </div>
-      </div>
-    </div>
-    <div class="product">
-      <img src="assets/easy_material.png" alt="" width="112" height="112">
-      <div>
-        <h3>Easy Material</h3>
-        <p class="sub">イージーマテリアル · v1.0.0</p>
-        <p data-lang="ja">顔と体でちがう影や質感を、基準のマテリアル1つでそろえるマテリアルツール。アバターのマテリアルを1つの窓で直せて、lilToon・Poiyomi の全項目に解説つき。壊れたマテリアルもボタン1つで直せます。</p>
-        <p data-lang="ko" hidden>얼굴과 몸이 다른 그림자·질감을 기준 머티리얼 하나로 맞추는 머티리얼 툴. 아바타 머티리얼을 한 창에서 고치고, lilToon·Poiyomi 모든 항목에 설명이 있어요. 깨진 머티리얼도 버튼 하나로 고쳐요.</p>
-        <p data-lang="en" hidden>Match the shading and finish of face, body and outfit to one reference material. Every material of your avatar in one window, every lilToon and Poiyomi item explained, and broken materials fixed in one click.</p>
-        <div class="links">
-          <a class="primary" data-lang="ja" href="https://eukkbi.booth.pm/items/9252891" target="_blank" rel="noopener">BOOTHで購入</a>
-          <a class="primary" data-lang="ko" href="https://eukkbi.booth.pm/items/9252891" target="_blank" rel="noopener" hidden>BOOTH에서 구매</a>
-          <a class="primary" data-lang="en" href="https://eukkbi.booth.pm/items/9252891" target="_blank" rel="noopener" hidden>Buy on BOOTH</a>
-          <a data-lang="ja" href="easy-material/manual/#ja">マニュアル</a>
-          <a data-lang="ko" href="easy-material/manual/#ko" hidden>설명서</a>
-          <a data-lang="en" href="easy-material/manual/#en" hidden>Manual</a>
-          <a data-lang="ja" href="easy-material/terms/">利用規約</a>
-          <a data-lang="ko" href="easy-material/terms/" hidden>이용 약관</a>
-          <a data-lang="en" href="easy-material/terms/" hidden>Terms of use</a>
-        </div>
-      </div>
-    </div>
-    <div class="product">
-      <img src="assets/easy_closet_layer.png" alt="" width="112" height="112">
-      <div>
-        <h3>Easy Closet Layer</h3>
-        <p class="sub">イージークローゼットレイヤー · v1.0.0</p>
-        <p data-lang="ja">重ね着した服の突き抜けを、レイヤーの順番で解決するツール。服をレイヤーのように並べるだけで、下の服がはみ出す所をアップロード時に自動で隠します。ゲーム内のプリセット着替えメニューも作れます。</p>
-        <p data-lang="ko" hidden>겹쳐 입은 옷이 뚫고 나오는 걸 레이어 순서로 해결하는 툴. 옷을 레이어처럼 정리하기만 하면, 아래 옷이 삐져나오는 곳을 업로드할 때 자동으로 숨겨요. 게임 안 프리셋 갈아입기 메뉴도 만들 수 있어요.</p>
-        <p data-lang="en" hidden>Fix layered outfits poking through by putting garments in layers: whatever pokes out from below is hidden at upload. It also makes an in-game preset menu to change outfits.</p>
-        <div class="links">
-          <a class="primary" data-lang="ja" href="https://eukkbi.booth.pm/items/9284192" target="_blank" rel="noopener">BOOTHで購入</a>
-          <a class="primary" data-lang="ko" href="https://eukkbi.booth.pm/items/9284192" target="_blank" rel="noopener" hidden>BOOTH에서 구매</a>
-          <a class="primary" data-lang="en" href="https://eukkbi.booth.pm/items/9284192" target="_blank" rel="noopener" hidden>Buy on BOOTH</a>
-          <a data-lang="ja" href="easy-closet-layer/manual/#ja">マニュアル</a>
-          <a data-lang="ko" href="easy-closet-layer/manual/#ko" hidden>설명서</a>
-          <a data-lang="en" href="easy-closet-layer/manual/#en" hidden>Manual</a>
-          <a data-lang="ja" href="easy-closet-layer/terms/">利用規約</a>
-          <a data-lang="ko" href="easy-closet-layer/terms/" hidden>이용 약관</a>
-          <a data-lang="en" href="easy-closet-layer/terms/" hidden>Terms of use</a>
-        </div>
-      </div>
-    </div>
+<main class="home">
+  <section class="hero">
+    <h1 data-lang="ja">VRChatの「不便」を、<br>ギミックにして届けます</h1>
+    <h1 data-lang="ko" hidden>VRChat의 '불편함'을<br>기믹으로 만들어 드려요</h1>
+    <h1 data-lang="en" hidden>We turn the small pains of VRChat<br>into tools and gimmicks</h1>
+    <p data-lang="ja">Modular Avatar で入れるだけで動く、VRChat アバター向けの Unity ツールを作っています。アバターのファイルは書き換えません。</p>
+    <p data-lang="ko" hidden>Modular Avatar로 넣기만 하면 동작하는 VRChat 아바타용 Unity 툴을 만들고 있어요. 아바타 파일은 바꾸지 않아요.</p>
+    <p data-lang="en" hidden>Unity tools for VRChat avatars that work once dropped in, built on Modular Avatar. Your avatar's files stay as they are.</p>
+    <div class="since">VRChat since 2018.8.19</div>
   </section>
 
   <section>
-    <h2 data-lang="ja">お問い合わせ</h2>
-    <h2 data-lang="ko" hidden>문의</h2>
-    <h2 data-lang="en" hidden>Contact</h2>
+    <h2 class="label" data-lang="ja">販売中の商品</h2>
+    <h2 class="label" data-lang="ko" hidden>판매 중인 상품</h2>
+    <h2 class="label" data-lang="en" hidden>On sale</h2>
+
+    <article class="product">
+      <a class="thumb" href="https://eukkbi.booth.pm/items/9284192" target="_blank" rel="noopener">
+        <img data-lang="ja" src="assets/thumb_closet_ja.webp" alt="Easy Closet Layer" width="560" height="560">
+        <img data-lang="ko" src="assets/thumb_closet_ko.webp" alt="Easy Closet Layer" width="560" height="560" hidden>
+        <img data-lang="en" src="assets/thumb_closet_en.webp" alt="Easy Closet Layer" width="560" height="560" hidden>
+      </a>
+      <div>
+        <div data-wm="closet"></div>
+        <p class="desc" data-lang="ja">重ね着した服の突き抜けを、レイヤーの順番で解決します。下の服がはみ出す所はアップロード時に自動で隠れ、ゲーム内のプリセット着替えメニューも作れます。</p>
+        <p class="desc" data-lang="ko" hidden>겹쳐 입은 옷이 뚫고 나오는 걸 레이어 순서로 해결해요. 아래 옷이 삐져나오는 곳은 업로드할 때 자동으로 숨기고, 게임 안 프리셋 갈아입기 메뉴도 만들 수 있어요.</p>
+        <p class="desc" data-lang="en" hidden>Fixes layered outfits poking through by putting garments in layers. What pokes out from below is hidden at upload, and it can build an in-game preset menu to change outfits.</p>
+        <div class="links">
+          <a class="btn" href="https://eukkbi.booth.pm/items/9284192" target="_blank" rel="noopener"><span data-lang="ja">BOOTHで見る</span><span data-lang="ko" hidden>BOOTH에서 보기</span><span data-lang="en" hidden>View on BOOTH</span></a>
+          <a data-lang="ja" href="easy-closet-layer/manual/#ja">マニュアル</a><a data-lang="ko" href="easy-closet-layer/manual/#ko" hidden>설명서</a><a data-lang="en" href="easy-closet-layer/manual/#en" hidden>Manual</a>
+          <a data-lang="ja" href="easy-closet-layer/terms/">利用規約</a><a data-lang="ko" href="easy-closet-layer/terms/" hidden>이용 약관</a><a data-lang="en" href="easy-closet-layer/terms/" hidden>Terms of use</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="product">
+      <a class="thumb" href="https://eukkbi.booth.pm/items/9150235" target="_blank" rel="noopener">
+        <img data-lang="ja" src="assets/thumb_ikiiki_ja.webp" alt="Easy Ikiiki" width="560" height="560">
+        <img data-lang="ko" src="assets/thumb_ikiiki_ko.webp" alt="Easy Ikiiki" width="560" height="560" hidden>
+        <img data-lang="en" src="assets/thumb_ikiiki_en.webp" alt="Easy Ikiiki" width="560" height="560" hidden>
+      </a>
+      <div>
+        <div data-wm="ikiiki"></div>
+        <p class="desc" data-lang="ja">入れるだけで、アバターが呼吸しはじめる待機モーションギミック。視線・まばたき・耳・しっぽ・羽もランダムに動きます。</p>
+        <p class="desc" data-lang="ko" hidden>넣기만 하면 아바타가 숨을 쉬기 시작하는 대기 모션 기믹. 시선·깜빡임·귀·꼬리·날개도 랜덤으로 움직여요.</p>
+        <p class="desc" data-lang="en" hidden>An idle-motion gimmick that makes your avatar breathe, with gaze, blinks, ears, tail and wings moving at random.</p>
+        <div class="links">
+          <a class="btn" href="https://eukkbi.booth.pm/items/9150235" target="_blank" rel="noopener"><span data-lang="ja">BOOTHで見る</span><span data-lang="ko" hidden>BOOTH에서 보기</span><span data-lang="en" hidden>View on BOOTH</span></a>
+          <a data-lang="ja" href="easy-ikiiki/manual/#ja">マニュアル</a><a data-lang="ko" href="easy-ikiiki/manual/#ko" hidden>설명서</a><a data-lang="en" href="easy-ikiiki/manual/#en" hidden>Manual</a>
+          <a data-lang="ja" href="easy-ikiiki/terms/">利用規約</a><a data-lang="ko" href="easy-ikiiki/terms/" hidden>이용 약관</a><a data-lang="en" href="easy-ikiiki/terms/" hidden>Terms of use</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="product">
+      <a class="thumb" href="https://eukkbi.booth.pm/items/9093824" target="_blank" rel="noopener">
+        <img data-lang="ja" src="assets/thumb_diagnostics_ja.webp" alt="Avatar Diagnostics" width="560" height="560">
+        <img data-lang="ko" src="assets/thumb_diagnostics_ko.webp" alt="Avatar Diagnostics" width="560" height="560" hidden>
+        <img data-lang="en" src="assets/thumb_diagnostics_en.webp" alt="Avatar Diagnostics" width="560" height="560" hidden>
+      </a>
+      <div>
+        <div data-wm="diagnostics"></div>
+        <p class="desc" data-lang="ja">うまく動かないときに、アバターの構成をコピーして送るだけの診断ツールです。どの商品にも同梱しています。<span class="free">無料</span></p>
+        <p class="desc" data-lang="ko" hidden>잘 안 될 때 아바타 구성을 복사해서 보내기만 하면 되는 진단 툴이에요. 모든 상품에 함께 들어 있어요.<span class="free">무료</span></p>
+        <p class="desc" data-lang="en" hidden>When something does not work, copy your avatar's setup and send it. It comes with every product.<span class="free">Free</span></p>
+        <div class="links">
+          <a class="btn" href="https://eukkbi.booth.pm/items/9093824" target="_blank" rel="noopener"><span data-lang="ja">BOOTHで見る</span><span data-lang="ko" hidden>BOOTH에서 보기</span><span data-lang="en" hidden>View on BOOTH</span></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="ended">
+    <div data-lang="ja">販売を終了した商品（ご購入済みの方へ）</div>
+    <div data-lang="ko" hidden>판매를 마친 상품 (이미 구매하신 분께)</div>
+    <div data-lang="en" hidden>No longer on sale (for buyers)</div>
+    <ul>
+      <li>Easy Material
+        <a data-lang="ja" href="easy-material/manual/#ja">マニュアル</a><a data-lang="ko" href="easy-material/manual/#ko" hidden>설명서</a><a data-lang="en" href="easy-material/manual/#en" hidden>Manual</a>
+        <a data-lang="ja" href="easy-material/terms/">利用規約</a><a data-lang="ko" href="easy-material/terms/" hidden>이용 약관</a><a data-lang="en" href="easy-material/terms/" hidden>Terms of use</a></li>
+      <li>Simple Nade Asset
+        <a data-lang="ja" href="simple-nade-asset/manual/#ja">マニュアル</a><a data-lang="ko" href="simple-nade-asset/manual/#ko" hidden>설명서</a><a data-lang="en" href="simple-nade-asset/manual/#en" hidden>Manual</a>
+        <a data-lang="ja" href="simple-nade-asset/terms/">利用規約</a><a data-lang="ko" href="simple-nade-asset/terms/" hidden>이용 약관</a><a data-lang="en" href="simple-nade-asset/terms/" hidden>Terms of use</a></li>
+    </ul>
+  </section>
+
+  <section class="contact">
+    <h2 class="label" data-lang="ja">お問い合わせ</h2>
+    <h2 class="label" data-lang="ko" hidden>문의</h2>
+    <h2 class="label" data-lang="en" hidden>Contact</h2>
     <p data-lang="ja">BOOTH のメッセージ、または Discord へどうぞ。日本語・한국어・English で対応します。</p>
     <p data-lang="ko" hidden>BOOTH 메시지나 Discord로 연락해 주세요. 日本語・한국어・English로 답해 드려요.</p>
     <p data-lang="en" hidden>Reach us through BOOTH messages or Discord, in Japanese, Korean or English.</p>
-    <div class="contact">Discord <span class="id">eukkbi_soft</span><button type="button" class="copy" id="copy-discord" data-copy="eukkbi_soft">Copy</button></div>
+    <div class="row">Discord <span class="id">eukkbi_soft</span><button type="button" class="copy" id="copy-discord">Copy</button></div>
   </section>
+</main>
 
-  <footer>© Eukkbi_Soft</footer>
-</div>
+<footer class="site-foot">© Eukkbi_Soft</footer>
 
 <script>
   (function () {
@@ -242,5 +195,6 @@
     apply(initial());
   })();
 </script>
+<script src="assets/wordmark.js"></script>
 </body>
 </html>

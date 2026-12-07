@@ -1,0 +1,35 @@
+/* Eukkbi_Soft product wordmarks (draft, see wordmark.js). Sizes are in em of the element's font-size. */
+.wm { font-family: "Bahnschrift", "Noto Sans JP", sans-serif; color: #fff; line-height: 1; white-space: nowrap; }
+.wm-a { font-weight: 600; font-stretch: 87.5%; letter-spacing: -0.02em; }
+.wm-a .wm-pre { font-weight: 300; margin-right: 0.18em; }
+.wm-b { font-weight: 700; font-stretch: 75%; letter-spacing: -0.01em; display: inline-flex; flex-direction: column; }
+.wm-b .wm-pre { font-size: 0.34em; font-weight: 400; font-stretch: 100%; letter-spacing: 0.01em; margin: 0 0 0.12em 0.06em; opacity: .85; }
+.wm-main { position: relative; display: inline-block; }
+
+/* i with its own dot */
+.wm-i { position: relative; display: inline-block; }
+.wm-dot { position: absolute; left: 50%; font-style: normal; background: var(--wm); }
+.wm-c, .wm-s, .wm-m, .wm-l { border-radius: 50%; }
+.wm-c { width: .15em; height: .15em; top: .06em; margin-left: -.075em; }
+.wm-s { width: .12em; height: .12em; top: .08em; margin-left: -.06em; }
+.wm-m { width: .17em; height: .17em; top: .045em; margin-left: -.085em; }
+.wm-l { width: .23em; height: .23em; top: .0em; margin-left: -.115em; }
+.wm-drop { width: .2em; height: .2em; top: .01em; margin-left: -.1em; border-radius: 50% 0 50% 50%; transform: rotate(-45deg); }
+.wm-check { width: .3em; height: .3em; top: -.06em; margin-left: -.1em; background: none; }
+.wm-check::before { content: ""; position: absolute; left: .02em; top: .02em; width: .1em; height: .2em;
+  border: solid var(--wm); border-width: 0 .065em .065em 0; transform: rotate(40deg); }
+
+/* stacked word (Closet Layer) */
+.wm-layers { position: relative; display: inline-block; }
+.wm-l0 { position: relative; }
+.wm-l1, .wm-l2 { position: absolute; left: 0; top: 0; color: var(--wm); }
+.wm-l1 { transform: translate(.045em, .055em); opacity: .9; }
+.wm-l2 { transform: translate(.09em, .11em); opacity: .45; }
+
+/* patting stroke (Nade) */
+.wm-arc { position: absolute; left: -.04em; right: -.06em; top: -.2em; width: calc(100% + .1em); height: .26em; overflow: visible; }
+.wm-arc path { fill: none; stroke: var(--wm); stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.wm-b .wm-main { align-self: flex-start; }
+/* B with the patting stroke: room for the stroke between the prefix and the name */
+.wm-b.wm-arcd .wm-pre { margin-bottom: .8em; }
+.wm-b.wm-arcd .wm-arc { top: -.17em; }
