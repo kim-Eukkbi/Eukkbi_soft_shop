@@ -33,3 +33,16 @@
 /* B with the patting stroke: room for the stroke between the prefix and the name */
 .wm-b.wm-arcd .wm-pre { margin-bottom: .8em; }
 .wm-b.wm-arcd .wm-arc { top: -.17em; }
+
+/* stockinged letters (Tights Maker): from the top of the 1em line box, the letter colour down to .40em, a light edge,
+   the welt band, a light edge, then sheer grey with a diamond net. --wm-ink is the letter colour (white on the dark
+   floor; site.css sets it to the ink colour in the light theme). Padding keeps the fill under descenders. */
+.wm-stk {
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  padding-bottom: .22em; margin-bottom: -.22em;
+  background-image:
+    linear-gradient(to bottom, var(--wm-ink, #fff) 0 .40em, #cfc9d1 .40em .418em, #4b454e .418em .505em, #cfc9d1 .505em .523em, transparent .523em),
+    repeating-linear-gradient(45deg, #2f2a30 0 .016em, transparent .016em .064em),
+    repeating-linear-gradient(-45deg, #2f2a30 0 .016em, transparent .016em .064em),
+    linear-gradient(#9b949e, #9b949e);
+}
