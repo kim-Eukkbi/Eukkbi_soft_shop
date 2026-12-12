@@ -60,7 +60,7 @@
     <nav data-lang="ko" aria-label="목차" hidden>
       <div class="h">목차</div>
         <a href="#ko-install">설치</a>
-        <a href="#ko-what">무엇을 하는 도구인가</a>
+        <a href="#ko-what">어떤 도구인가요</a>
         <a href="#ko-layers">레이어 설정 탭</a>
         <a href="#ko-menu">인게임 메뉴 탭</a>
         <a href="#ko-options">옵션 탭</a>
@@ -208,10 +208,10 @@
 
 <section id="ja-faq">
   <h2>よくある質問</h2>
-  <details><summary>まだ下の服が見える所がある</summary><p>順番（上の枠ほど外側）を確かめてください。服の行に <span class="ui">カバー不可</span> が出ていれば、その服のマテリアルを lilToon か Poiyomi にするとカバーが効きます。服を合わせ直したあとは <span class="ui">再計算</span> を押してください。少しだけ突き抜けるときは <span class="ui">覆う距離</span> を上げてみてください。</p></details>
+  <details><summary>まだ下の服が見える所がある</summary><p>順番（上の枠ほど外側）を確かめてください。服の行に <span class="ui">カバー不可</span> が出ていれば、その服のマテリアルを lilToon か Poiyomi にするとカバーが効きます。服を合わせ直したあとは <span class="ui">再計算</span> を押してください。少しだけ突き抜けるときは、オプションタブの <span class="ui">上の服が勝つ距離</span> を上げてみてください。</p></details>
   <details><summary>アバターの元の服トグルが効かなくなった</summary><p>仕様です。レイヤーに入れた服はゲーム内メニューのスイッチがオン・オフします。元のトグルを使いたい服は ✕ でレイヤーから外してください。</p></details>
   <details><summary>服を読み込んでも入らない服がある</summary><p><span class="ui">服を読み込む</span> は今オンの服だけを入れます。オンにして読み込み直すか、Hierarchy から枠へドラッグしてください。</p></details>
-  <details><summary>スカートの揺れる部分はどうなりますか</summary><p>下の服が揺れて上の服の中に入り込んでも、覆う距離までは上の服が見えます。スカートが持ち上がったときは、下の服が見えるのが正しい状態です。</p></details>
+  <details><summary>スカートの揺れる部分はどうなりますか</summary><p>下の服が揺れて上の服の中に入り込んでも、<span class="ui">上の服が勝つ距離</span> までは上の服が見えます。スカートが持ち上がったときは、下の服が見えるのが正しい状態です。</p></details>
   <details><summary>体が服を突き抜けるのも直りますか</summary><p>いいえ。このツールは服どうしの重なりだけを扱います。体はいちばん下の「背景」で、変更しません。</p></details>
   <details><summary>Quest / Android でも使えますか</summary><p>このバージョンは PC 向けアップロード専用です。</p></details>
   <details><summary>アップデートしたのに変わらない</summary><p>インスペクターのタイトル横のバージョン（例：v1.2.7）を確かめてください。変わっていないときは、<code>Assets/Eukkbi_Soft/Easy_Closet_Layer</code> フォルダを削除してから、もう一度インポートしてください。アバターの設定はそのまま残ります。</p></details>
@@ -220,7 +220,7 @@
 
 <section id="ja-info">
   <h2>注意事項・お問い合わせ</h2>
-  <ul><li>1 つのアバターに 1 つまで使えます（2 つ以上あると、Hierarchy でいちばん上のものだけ使います）。</li><li>覆う距離より深く突き抜けるものや、本当に上の服より手前にある下の服は隠せません。</li><li>形が大きくちがう服（広がったスカートの上の細いシャツなど）は、小さな欠片が残ることがあります。</li><li>自動の並べ替えは服の形から推測します。ちがったらドラッグで直してください。</li><li>PC 向けアップロード専用です。VRChat の中での見え方は、ワールドの明かりや鏡でも確かめてください。</li><li>本商品の使用によって生じたトラブルについて、作者は責任を負いかねます。</li><li>利用規約：<a href="../terms/">Easy Closet Layer 利用規約</a></li></ul>
+  <ul><li>1 つのアバターに 1 つまで使えます（2 つ以上あると、Hierarchy でいちばん上のものだけ使います）。</li><li>「上の服が勝つ距離」より深く突き抜けるものや、本当に上の服より手前にある下の服は隠せません。</li><li>形が大きくちがう服（広がったスカートの上の細いシャツなど）は、小さな欠片が残ることがあります。</li><li>自動の並べ替えは服の形から推測します。ちがったらドラッグで直してください。</li><li>PC 向けアップロード専用です。VRChat の中での見え方は、ワールドの明かりや鏡でも確かめてください。</li><li>本商品の使用によって生じたトラブルについて、作者は責任を負いかねます。</li><li>利用規約：<a href="../terms/">Easy Closet Layer 利用規約</a></li></ul>
   <h3>うまく動かないとき（診断情報を送る）</h3>
   <ol class="steps">
     <li><span class="n">1</span><span>「オプション」タブの <span class="ui">困ったとき</span> で <span class="ui">診断情報を見る・送る</span> を押します。</span></li>
@@ -237,14 +237,14 @@
     <article data-lang="ko" hidden>
 
 <section id="ko-top">
-  <h1>겹쳐 입은 옷의 뚫림을, 레이어 순서만으로.</h1>
-  <p class="sub">MA로 입힌 옷을 포토샵 레이어처럼 위아래로 정리하는 도구예요. 아래 옷이 위 옷을 뚫고 보이는 곳을 업로드할 때 자동으로 숨겨요. 게임 안에서 위 옷을 끄면 아래 옷이 원래대로 돌아와요. 옷과 머티리얼 파일은 바꾸지 않아요.</p>
+  <h1>겹쳐 입은 옷이 뚫고 나올 때, 레이어 순서만 정하면 돼요.</h1>
+  <p class="sub">MA로 입힌 옷을 포토샵 레이어처럼 위아래로 정리하는 도구예요. 아래 옷이 위 옷을 뚫고 나온 곳은 업로드할 때 자동으로 가려져요. 게임 안에서 위 옷을 끄면 아래 옷이 원래대로 돌아와요. 옷과 머티리얼 파일은 건드리지 않아요.</p>
   <p class="req"><span>Unity 2022.3</span><span>VRChat SDK 3.10+</span><span>Modular Avatar 1.18.7+</span><span>NDMF 1.14+</span><span>PC 전용</span><span>lilToon / Poiyomi</span></p>
   <div class="quick" role="group" aria-label="3단계"><div><span class="n">01</span>아바타를 고르고 <b>Tools › Eukkbi_Soft › Easy Closet Layer</b></div><div><span class="n">02</span><span class="ui">레이어 설정</span> 탭에서 위아래 순서 확인</div><div><span class="n">03</span>그대로 업로드</div></div>
   <p><a href="https://eukkbi.booth.pm/items/9284192" target="_blank" rel="noopener">BOOTH 상품 페이지</a></p>
   <div class="pair">
-    <figure><div class="frame"><img src="img/main_before.png" alt="적용 전" width="480" height="760" loading="lazy"><span class="lab">적용 전</span></div><figcaption>아래에 입은 타이츠가 팬티를 뚫고 나와서 팬티가 조각조각만 보여요.</figcaption></figure>
-    <figure><div class="frame"><img src="img/main_after.png" alt="적용 후" width="480" height="760" loading="lazy"><span class="lab after">적용 후</span></div><figcaption>팬티를 위 레이어에 둔 것뿐이에요(시나노, 업로드와 같은 빌드).</figcaption></figure>
+    <figure><div class="frame"><img src="img/main_before.png" alt="적용 전" width="480" height="760" loading="lazy"><span class="lab">적용 전</span></div><figcaption>안에 입은 타이츠가 뚫고 나와서 팬티가 군데군데만 보여요.</figcaption></figure>
+    <figure><div class="frame"><img src="img/main_after.png" alt="적용 후" width="480" height="760" loading="lazy"><span class="lab after">적용 후</span></div><figcaption>팬티를 위 레이어로 올리기만 했어요(시나노, 업로드할 때와 같은 빌드).</figcaption></figure>
   </div>
 </section>
 
@@ -252,28 +252,28 @@
   <h2>설치</h2>
   <ol class="steps">
     <li><span class="n">1</span><span>VCC(VRChat Creator Companion)로 <b>Modular Avatar</b> 1.18.7 이상을 프로젝트에 추가해요(NDMF도 함께 들어가요).</span></li>
-    <li><span class="n">2</span><span>unitypackage를 Unity에 끌어다 놓아 임포트해요. <code>Assets/Eukkbi_Soft/Easy_Closet_Layer</code>와 문의용 <code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>가 생겨요.</span></li>
+    <li><span class="n">2</span><span>unitypackage를 Unity에 끌어다 놓고 임포트해요. <code>Assets/Eukkbi_Soft/Easy_Closet_Layer</code>와 문의용 <code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>가 생겨요.</span></li>
     <li><span class="n">3</span><span>Hierarchy에서 아바타를 고르고 메뉴의 <b>Tools › Eukkbi_Soft › Easy Closet Layer</b>를 눌러요. 아바타 안에 <code>Easy Closet Layer</code> 오브젝트가 생기고, 입은 옷을 찾아 몸에 가까운 순서로 레이어를 나눠 넣어요.</span></li>
-    <li><span class="n">4</span><span>그 오브젝트의 인스펙터에서 순서를 확인하고 평소처럼 업로드해요. 저장 버튼은 없고, 바꾼 설정은 바로 업로드에 반영돼요.</span></li>
+    <li><span class="n">4</span><span>그 오브젝트의 인스펙터에서 순서를 확인하고 평소처럼 업로드해요. 저장 버튼은 따로 없어요. 바꾼 설정이 그대로 업로드에 반영돼요.</span></li>
   </ol>
   <p class="note"><b>팁</b><code>Easy_Closet_Layer.prefab</code>을 아바타 안에 끌어다 놓아도 돼요. 그때는 인스펙터의 <span class="ui">옷 불러오기</span>를 눌러 주세요. 언어는 인스펙터 제목 오른쪽에서 한국어 / 日本語 / English로 바꿔요.</p>
 </section>
 
 <section id="ko-what">
-  <h2>무엇을 하는 도구인가</h2>
-  <p>위 레이어의 옷이 아래 레이어의 옷을 이겨요. 겹치는 곳에서는 아래 세 가지를 함께 써서 위 옷을 보여 줘요.</p>
+  <h2>어떤 도구인가요</h2>
+  <p>위 레이어의 옷이 아래 레이어의 옷보다 앞에 보여요. 겹치는 곳은 다음 세 가지 방법을 함께 써서 정리해요.</p>
   <ul>
-    <li><b>덮개</b>: 아래 옷이 위 옷을 조금 뚫고 나오거나 흔들려 들어와도, 위 옷을 위에 다시 그려요(lilToon·Poiyomi 머티리얼).</li>
+    <li><b>덮개</b>: 아래 옷이 조금 뚫고 나오거나 흔들리다 겹쳐도 위 옷을 그 위에 다시 그려요(lilToon·Poiyomi 머티리얼).</li>
     <li><b>밀어 넣기</b>: 아래 옷의 겹친 부분을 위 옷 밑으로 살짝 넣어요.</li>
-    <li><b>지우기</b>: 위 옷 밑에 완전히 숨은 부분과, 위 옷 밖으로 많이 튀어나온 부분 중 지워도 구멍이 보이지 않는 곳만 지워요. 보이는 가장자리는 지우지 않고 밀어 넣어요.</li>
+    <li><b>지우기</b>: 위 옷 밑에 완전히 숨은 부분이나 밖으로 많이 튀어나온 부분을 지워요. 지웠을 때 구멍이 보일 곳은 건드리지 않고, 눈에 보이는 가장자리는 지우는 대신 밀어 넣어요.</li>
   </ul>
-  <p>모두 위 옷이 켜져 있는 동안만 적용돼요. 게임 안에서 위 옷을 끄면 아래 옷이 원래대로 돌아와요.</p>
+  <p>세 가지 모두 위 옷이 켜져 있을 때만 적용돼요. 게임 안에서 위 옷을 끄면 아래 옷이 원래대로 돌아와요.</p>
   <div class="pair">
     <figure><div class="frame"><img src="img/manuka_tie_before.png" alt="전" width="530" height="384" loading="lazy"><span class="lab">전</span></div><figcaption>앞치마 안으로 접혀 들어간 넥타이(마누카)</figcaption></figure>
-    <figure><div class="frame"><img src="img/manuka_tie_after.png" alt="후" width="530" height="384" loading="lazy"><span class="lab after">후</span></div><figcaption>넥타이를 위 레이어로. 제작자가 접어 둔 셰이프도 되돌려요.</figcaption></figure>
+    <figure><div class="frame"><img src="img/manuka_tie_after.png" alt="후" width="530" height="384" loading="lazy"><span class="lab after">후</span></div><figcaption>넥타이를 위 레이어로 올렸어요. 제작자가 접어 둔 셰이프도 되돌려요.</figcaption></figure>
     <figure><div class="frame"><img src="img/kipfel_pants_before.png" alt="전" width="530" height="384" loading="lazy"><span class="lab">전</span></div><figcaption>오버올 위에 입은 반바지(킵펠)</figcaption></figure>
-    <figure><div class="frame"><img src="img/kipfel_pants_after.png" alt="후" width="530" height="384" loading="lazy"><span class="lab after">후</span></div><figcaption>다른 상품끼리 겹쳐 입어도 그대로 돼요.</figcaption></figure>
-    <figure><div class="frame"><img src="img/choco_shirt_before.png" alt="전" width="530" height="384" loading="lazy"><span class="lab">전</span></div><figcaption>원래 셔츠 위에 긴 셔츠(쇼콜라)*</figcaption></figure>
+    <figure><div class="frame"><img src="img/kipfel_pants_after.png" alt="후" width="530" height="384" loading="lazy"><span class="lab after">후</span></div><figcaption>서로 다른 상품의 옷을 겹쳐 입어도 돼요.</figcaption></figure>
+    <figure><div class="frame"><img src="img/choco_shirt_before.png" alt="전" width="530" height="384" loading="lazy"><span class="lab">전</span></div><figcaption>원래 입고 있던 셔츠 위에 긴소매 셔츠(쇼콜라)*</figcaption></figure>
     <figure><div class="frame"><img src="img/choco_shirt_after.png" alt="후" width="530" height="384" loading="lazy"><span class="lab after">후</span></div><figcaption>삐져나온 소매도 사라져요.*</figcaption></figure>
     <figure><div class="frame"><img src="img/choco_legs_before.png" alt="전" width="530" height="384" loading="lazy"><span class="lab">전</span></div><figcaption>양말 위에 레그워머(쇼콜라)*</figcaption></figure>
     <figure><div class="frame"><img src="img/choco_legs_after.png" alt="후" width="530" height="384" loading="lazy"><span class="lab after">후</span></div><figcaption>*</figcaption></figure>
@@ -283,47 +283,47 @@
 
 <section id="ko-layers">
   <h2>레이어 설정 탭</h2>
-  <figure><div class="shot"><img src="img/insp_layers_ko.png" alt="레이어 설정 탭" width="480" height="1015" loading="lazy"></div><figcaption>위 칸일수록 바깥에 입은 옷이에요. 맨 아래는 몸(배경)이고 옮길 수 없어요.</figcaption></figure>
+  <figure><div class="shot"><img src="img/insp_layers_ko.png" alt="레이어 설정 탭" width="480" height="1015" loading="lazy"></div><figcaption>위 칸에 있을수록 바깥에 입은 옷이에요. 맨 아래 칸은 몸(배경)이라 옮길 수 없어요.</figcaption></figure>
   <ul>
     <li><b>순서</b>: 옷 줄을 끌어서 원하는 레이어 칸에 넣어요. Hierarchy에서 옷을 끌어 와도 돼요.</li>
     <li><span class="ui">레이어 추가</span>: 맨 위에 빈 칸을 더해요. 옷을 이 버튼에 끌어 놓으면 새 칸에 바로 들어가요.</li>
     <li><b>같은 칸의 옷끼리는 서로 덮지 않아요.</b> 부츠와 원피스처럼 겹치지 않는 옷은 같은 칸에 넣어도 돼요.</li>
-    <li><b>이름</b>: 칸 이름은 게임 안 메뉴의 레이어 페이지에도 그 이름으로 나와요.</li>
-    <li><b>눈 아이콘</b>: 옷(또는 칸 전체)을 씬에서 실제로 켜고 꺼요(Hierarchy 체크와 같아요). 프리셋을 만들 때 옷을 갈아입히는 데 써요.</li>
-    <li><b>▲ ▼ ✕</b>: 칸의 위아래 바꾸기와 지우기. 옷 줄의 ✕는 레이어에서 빼기만 하고 옷은 지우지 않아요.</li><li><b>✎ 브러시</b>: 씬 뷰에서 그 옷을 문질러, 뚫고 나온 곳을 위 옷 밑으로 밀어 넣거나 밖으로 당기거나 원래대로 돌려요. 누르고 있는 동안 조금씩 움직여요. 씬 뷰에서 <kbd>1</kbd> 밀어 넣기·<kbd>2</kbd> 당기기·<kbd>3</kbd> 원래대로, <kbd>[</kbd> <kbd>]</kbd>로 브러시 크기. 반경·강도·표면 간격·대칭은 인스펙터의 브러시 칸에서 바꿔요. 업로드할 때만 적용되고 원본 옷은 그대로예요.</li><li><b>⊘</b>: 그 옷을 겹침 정리에서 빼요(가방·액세서리는 자동으로 빠져요).</li>
-    <li><span class="ui">옷 불러오기</span>: 지금 켜진 옷 중 아직 없는 옷을 알맞은 칸에 넣어요. 꺼진 옷은 넣지 않아요(켜고 다시 불러오거나 칸으로 끌어 놓기).</li>
-    <li><span class="ui">옷 자동 정렬</span>: 옷끼리 덮는 모양을 보고 칸을 다시 나눠요(몸에 가까운 옷이 아래). 칸 이름은 지워져요.</li>
+    <li><b>이름</b>: 칸에 붙인 이름은 게임 안 메뉴의 레이어 페이지에도 그대로 나와요.</li>
+    <li><b>눈 아이콘</b>: 옷(또는 칸 전체)을 씬에서 실제로 켜고 꺼요(Hierarchy 체크와 같아요). 프리셋을 만들 때 이걸로 옷을 갈아입혀요.</li>
+    <li><b>▲ ▼ ✕</b>: 칸을 위아래로 옮기거나 지워요. 옷 줄의 ✕는 레이어에서 빼기만 하고 옷은 지우지 않아요.</li><li><b>✎ 브러시</b>: 씬 뷰에서 그 옷을 문지르면 뚫고 나온 곳을 위 옷 밑으로 밀어 넣거나, 밖으로 당기거나, 원래대로 돌릴 수 있어요. 누르고 있는 동안 조금씩 움직여요. 씬 뷰에서 <kbd>1</kbd>은 밀어 넣기, <kbd>2</kbd>는 당기기, <kbd>3</kbd>은 원래대로예요. 브러시 크기는 <kbd>[</kbd> <kbd>]</kbd>로 바꿔요. 반경·강도·표면 간격·대칭은 인스펙터의 브러시 칸에서 바꿔요. 업로드할 때만 적용되고 원본 옷은 그대로예요.</li><li><b>⊘</b>: 그 옷을 겹침 정리에서 빼요(가방·액세서리는 자동으로 빠져요).</li>
+    <li><span class="ui">옷 불러오기</span>: 지금 켜진 옷 중 아직 없는 옷을 알맞은 칸에 넣어요. 꺼진 옷은 넣지 않으니 켜고 다시 불러오거나 칸으로 끌어다 놓아 주세요.</li>
+    <li><span class="ui">옷 자동 정렬</span>: 어느 옷이 어느 옷을 덮는지 보고 칸을 다시 나눠요(몸에 가까운 옷이 아래로 가요). 칸 이름은 지워져요.</li>
   </ul>
-  <figure><div class="shot"><img src="img/insp_load_ko.png" alt="옷을 더하는 모습" width="480" height="996" loading="lazy"></div><figcaption>타이츠를 아직 넣지 않은 상태. Hierarchy에서 칸으로 끌어 넣어요.</figcaption></figure>
+  <figure><div class="shot"><img src="img/insp_load_ko.png" alt="옷을 더하는 모습" width="480" height="996" loading="lazy"></div><figcaption>타이츠를 아직 넣지 않은 상태예요. Hierarchy에서 칸으로 끌어다 넣어요.</figcaption></figure>
   <h3>옷 줄에 붙는 표시</h3>
   <ul>
     <li><span class="ui">덮개 안 됨</span>: 이 옷의 셰이더로는 덮개를 쓸 수 없어요(Standard 등). 밀어 넣기와 지우기만 돼요. lilToon이나 Poiyomi 머티리얼로 바꾸면 덮개도 돼요.</li>
-    <li><span class="ui">원래 토글 있음</span>: 아바타에 이 옷의 토글이 원래 있어요. 레이어에 넣은 옷은 게임 안 메뉴의 스위치가 켜고 끄고, 원래 토글로는 바뀌지 않아요. 원래 토글을 쓰려면 ✕로 레이어에서 빼 주세요.</li>
+    <li><span class="ui">원래 토글 있음</span>: 아바타에 이 옷을 켜고 끄는 토글이 이미 있어요. 레이어에 넣은 옷은 게임 안 메뉴의 스위치로 켜고 끄게 되고, 원래 토글은 먹지 않아요. 원래 토글을 쓰려면 ✕로 레이어에서 빼 주세요.</li>
     <li><span class="ui">아바타 밖</span>: 고른 아바타 안에 없는 옷이에요.</li>
   </ul>
 </section>
 
 <section id="ko-menu">
   <h2>인게임 메뉴 탭</h2>
-  <figure><div class="shot"><img src="img/menu_full_ko.png" alt="인게임 메뉴 탭" width="480" height="1432" loading="lazy"></div><figcaption>프리셋 3개 예. 아래는 메뉴 구성, 위치, 동기화 비트예요.</figcaption></figure>
+  <figure><div class="shot"><img src="img/menu_full_ko.png" alt="인게임 메뉴 탭" width="480" height="1432" loading="lazy"></div><figcaption>프리셋을 3개 만든 모습이에요. 그 아래에 메뉴 구성과 위치, 동기화 비트가 나와요.</figcaption></figure>
   <h3>프리셋 (한 번에 갈아입기)</h3>
   <ol class="steps">
     <li><span class="n">1</span><span><span class="ui">레이어 설정</span> 탭의 눈 아이콘으로 옷을 입혀 봐요.</span></li>
     <li><span class="n">2</span><span><span class="ui">지금 모습을 프리셋으로 저장</span>을 누르고 이름을 붙여요.</span></li>
-    <li><span class="n">3</span><span>게임 안 메뉴의 "프리셋"에서 누르면 그 모습으로 한 번에 갈아입어요.</span></li>
+    <li><span class="n">3</span><span>게임 안 메뉴의 "프리셋"에서 고르면 그 모습으로 한 번에 갈아입어요.</span></li>
   </ol>
   <ul>
     <li><span class="ui">입혀 보기</span>: 프리셋 모습을 씬의 아바타에 입혀요.</li>
     <li><span class="ui">지금 모습으로 바꾸기</span>: 지금 켜진 옷으로 프리셋을 덮어써요.</li>
-    <li><span class="ui">처음 모습으로</span>: 아바타를 불러왔을 때의 모습을 이 프리셋으로 해요. 아무것도 고르지 않으면 업로드할 때 켜져 있던 옷이에요.</li>
+    <li><span class="ui">처음 모습으로</span>: 아바타가 이 프리셋을 입은 모습으로 시작해요. 아무것도 고르지 않으면 업로드할 때 켜져 있던 옷을 입고 시작해요.</li>
   </ul>
   <h3>메뉴 구성</h3>
   <ul>
-    <li><span class="ui">게임 안 메뉴 만들기</span>: 끄면 메뉴를 만들지 않고, 옷은 업로드할 때 모습 그대로예요(겹침 정리는 그대로 돼요).</li>
-    <li><span class="ui">메뉴 이름</span>: 비워 두면 "옷장 레이어"(인스펙터 언어)예요. <span class="ui">메뉴 아이콘</span>은 <span class="ui">옷 사진</span>(옷·레이어·프리셋마다 그 옷을 찍은 그림), <span class="ui">기본 아이콘</span>(함께 들어 있는 아이콘), <span class="ui">없음</span> 중에서 골라요. 아무것도 안 입은 프리셋처럼 사진이 없는 곳은 기본 아이콘이 들어가요.</li>
+    <li><span class="ui">게임 안 메뉴 만들기</span>: 끄면 메뉴를 만들지 않아요. 옷은 업로드할 때 모습 그대로고, 겹침 정리는 똑같이 적용돼요.</li>
+    <li><span class="ui">메뉴 이름</span>: 비워 두면 인스펙터 언어에 맞춰 "옷장 레이어"가 들어가요. <span class="ui">메뉴 아이콘</span>은 <span class="ui">옷 사진</span>(옷·레이어·프리셋마다 옷을 찍은 사진), <span class="ui">기본 아이콘</span>(함께 들어 있는 아이콘), <span class="ui">없음</span> 중에서 골라요. 아무것도 안 입은 프리셋처럼 사진이 없는 곳은 기본 아이콘이 들어가요.</li>
     <li><span class="ui">'레이어 켜고 끄기' 페이지 넣기</span>: 레이어를 통째로 켜고 끄는 페이지예요. 레이어를 끄면 그 안의 옷은 각자 스위치와 상관없이 모두 꺼져요.</li>
-    <li><span class="ui">'옷 하나씩' 페이지 넣기</span>: 옷을 한 벌씩 켜고 끄는 페이지(레이어마다)예요. 꺼도 옷 스위치는 남아서 프리셋은 그대로 갈아입혀요.</li>
-    <li><span class="ui">게임 메뉴처럼 보기</span>: 게임 안 라디얼 메뉴와 같은 모양으로 메뉴를 열어요. 누르면 씬의 옷이 실제로 바뀌어요(Ctrl+Z로 되돌리기).</li>
+    <li><span class="ui">'옷 하나씩' 페이지 넣기</span>: 옷을 하나씩 켜고 끄는 페이지예요(레이어마다 생겨요). 이 페이지를 빼도 옷 스위치는 남아서 프리셋으로 갈아입는 건 그대로 돼요.</li>
+    <li><span class="ui">게임 메뉴처럼 보기</span>: 게임 안 라디얼 메뉴와 같은 모양으로 메뉴를 열어요. 누르면 씬의 옷이 실제로 바뀌어요(Ctrl+Z로 되돌릴 수 있어요).</li>
   </ul>
   <div class="pair">
     <figure><div class="frame"><img src="img/radial_presets_ko.png" alt="게임 안 메뉴 미리보기" width="520" height="720" loading="lazy"></div><figcaption>"프리셋" 페이지. 누르면 씬에서 갈아입어요.</figcaption></figure>
@@ -331,7 +331,7 @@
   </div>
   <h3>메뉴 위치와 동기화 비트</h3>
   <ul>
-    <li><span class="ui">위치 고르기</span>: 게임 안과 같은 모양의 창에서 하위 메뉴로 들어가 넣을 곳과 칸을 골라요(MA로 만든 메뉴도 나와요). 다른 칸으로 끌어다 놓거나 ◀ ▶로 칸을 바꿔요. MA Menu Installer 화면에서 고를 수도 있어요(<span class="ui">MA 목록으로 고르기</span>).</li>
+    <li><span class="ui">위치 고르기</span>: 게임 메뉴와 똑같이 생긴 창에서 하위 메뉴로 들어가 넣을 메뉴와 칸을 골라요(MA로 만든 메뉴도 나와요). 다른 칸으로 끌어다 놓거나 ◀ ▶로 칸을 바꿔요. MA Menu Installer 화면에서 고를 수도 있어요(<span class="ui">MA 목록으로 고르기</span>).</li>
     <li><b>동기화 비트</b>: 옷 한 벌마다 1비트, '레이어 켜고 끄기' 페이지를 넣으면 레이어 하나마다 1비트를 더 써요. 프리셋은 옷 스위치를 바꿀 뿐이라 비트를 쓰지 않아요. 아바타 전체 256비트 중 얼마를 쓰는지 보여 줘요.</li>
   </ul>
 </section>
@@ -341,8 +341,8 @@
   <figure><div class="shot"><img src="img/options_ko.png" alt="옵션 탭" width="480" height="852" loading="lazy"></div><figcaption>보통은 기본값 그대로 두면 돼요.</figcaption></figure>
   <ul>
     <li><span class="ui">Scene 미리보기</span>: 업로드 결과를 Scene 뷰에 보여 줘요(지금 켜진 옷 기준).</li>
-    <li><span class="ui">아래 옷 밀어 넣기</span>·<span class="ui">완전히 덮인 곳 지우기</span>: 밀어 넣기와, 완전히 숨은 부분 지우기를 각각 켜고 꺼요.</li>
-    <li><span class="ui">위 옷이 이기는 거리</span>: 화면에서 위 옷과 아래 옷이 겹쳐 보일 때, 둘 사이가 이 거리보다 가까우면 위 옷이 보여요(기본 3 cm, 카메라에서 1 m일 때). 크게 하면 깊게 뚫고 나온 것도 숨지만, 팔 앞의 소매처럼 실제로 앞에 있는 아래 옷도 닿은 곳이 가려질 수 있어요.</li>
+    <li><span class="ui">아래 옷 밀어 넣기</span>·<span class="ui">완전히 덮인 곳 지우기</span>: 밀어 넣기와 완전히 숨은 부분 지우기를 따로 켜고 끌 수 있어요.</li>
+    <li><span class="ui">위 옷이 이기는 거리</span>: 화면에서 위 옷과 아래 옷이 겹쳐 보일 때, 둘 사이가 이 거리보다 가까우면 위 옷이 보여요(기본 3 cm, 카메라에서 1 m일 때). 값을 키우면 깊이 뚫고 나온 곳까지 가려지지만, 팔 앞에 있는 소매처럼 정말로 앞에 있는 아래 옷도 닿은 부분이 가려질 수 있어요.</li>
     <li><span class="ui">겹침으로 볼 거리</span>: 이 거리 안에 있는 두 옷을 겹친 것으로 봐요(기본 1 cm). 이보다 밖으로 튀어나온 곳은 밀어 넣지 않고, 지워도 구멍이 보이지 않는 곳만 지워요.</li>
     <li><span class="ui">다시 계산</span>: 옷을 바꾸거나 다시 맞춘 뒤 눌러요. 옷 모양을 다시 읽어요.</li>
   </ul>
@@ -352,36 +352,36 @@
   <h2>동작 방식</h2>
   <ul>
     <li><b>비파괴</b>: 설정은 아바타 안의 Easy Closet Layer 오브젝트에 저장되고, 업로드할 때 NDMF가 복사본에만 적용해요. 옷의 메쉬와 머티리얼 파일은 바꾸지 않아요.</li>
-    <li><b>덮개</b>: 위 옷에 머티리얼 슬롯을 하나 더하고, 아래 옷이 그린 곳 위에만 위 옷을 다시 그려요(스텐실). lilToon과 Poiyomi 머티리얼에서 동작해요. 반투명한 위 옷에는 겹치는 부분만 앞에 그리는 방식을 써요.</li>
-    <li><b>밀어 넣기·지우기</b>: 만든 블렌드셰이프와 MA의 Shape Changer·Mesh Cutter를 써서, 위 옷의 GameObject가 켜져 있는 동안만 적용돼요. MA Object Toggle이나 Menu Item, 옷의 토글 애니메이션도 그대로 따라가요.</li>
+    <li><b>덮개</b>: 위 옷에 머티리얼 슬롯을 하나 더하고, 아래 옷이 그려진 곳에만 위 옷을 다시 그려요(스텐실). lilToon과 Poiyomi 머티리얼에서 동작해요. 반투명한 위 옷에는 겹치는 부분만 앞에 그리는 방식을 써요.</li>
+    <li><b>밀어 넣기·지우기</b>: 자동으로 만든 블렌드셰이프와 MA의 Shape Changer·Mesh Cutter를 써요. 위 옷의 GameObject가 켜져 있는 동안만 적용돼요. MA Object Toggle이나 Menu Item, 옷의 토글 애니메이션도 그대로 따라가요.</li>
     <li><b>메뉴</b>: 프리셋과 스위치는 MA Menu Item·Object Toggle과 동기화 파라미터로 만들어요.</li>
-    <li>판정은 씬에서 메쉬가 실제로 놓인 자리로 하기 때문에 MA Merge Armature, 피팅 도구, 손으로 입힌 옷에서도 동작해요.</li>
+    <li>겹쳤는지는 씬에서 메쉬가 실제로 놓인 자리를 보고 정해요. 그래서 MA Merge Armature로 입힌 옷이든, 피팅 도구나 손으로 입힌 옷이든 똑같이 동작해요.</li>
   </ul>
 </section>
 
 <section id="ko-faq">
   <h2>자주 묻는 질문</h2>
-  <details><summary>아직 아래 옷이 보이는 곳이 있어요</summary><p>순서(위 칸일수록 바깥)를 확인해 주세요. 옷 줄에 <span class="ui">덮개 안 됨</span>이 보이면 그 옷의 머티리얼을 lilToon이나 Poiyomi로 바꾸면 덮개가 동작해요. 옷을 다시 맞춘 뒤에는 <span class="ui">다시 계산</span>을 눌러 주세요. 조금만 뚫고 나올 때는 <span class="ui">덮는 거리</span>를 올려 보세요.</p></details>
-  <details><summary>아바타의 원래 옷 토글이 안 먹어요</summary><p>원래 그렇게 동작해요. 레이어에 넣은 옷은 게임 안 메뉴의 스위치가 켜고 꺼요. 원래 토글을 쓰려면 ✕로 레이어에서 빼 주세요.</p></details>
-  <details><summary>옷 불러오기를 눌러도 안 들어오는 옷이 있어요</summary><p><span class="ui">옷 불러오기</span>는 지금 켜진 옷만 넣어요. 켜고 다시 불러오거나 Hierarchy에서 칸으로 끌어 놓아 주세요.</p></details>
-  <details><summary>치마처럼 흔들리는 부분은요?</summary><p>아래 옷이 흔들려 위 옷 안으로 들어와도 덮는 거리까지는 위 옷이 보여요. 치마가 들렸을 때 아래 옷이 보이는 것은 정상이에요.</p></details>
-  <details><summary>몸이 옷을 뚫는 것도 고쳐지나요?</summary><p>아니요. 이 도구는 옷끼리의 겹침만 다뤄요. 몸은 맨 아래 "배경"이고 바꾸지 않아요.</p></details>
-  <details><summary>Quest / Android에서도 쓸 수 있나요?</summary><p>이번 버전은 PC 업로드 전용이에요.</p></details>
+  <details><summary>아직 아래 옷이 보이는 곳이 있어요</summary><p>순서(위 칸일수록 바깥)를 확인해 주세요. 옷 줄에 <span class="ui">덮개 안 됨</span>이 보이면 그 옷의 머티리얼을 lilToon이나 Poiyomi로 바꿔 주세요. 그러면 덮개도 돼요. 옷을 다시 맞춘 뒤에는 <span class="ui">다시 계산</span>을 눌러 주세요. 조금만 뚫고 나올 때는 옵션 탭의 <span class="ui">위 옷이 이기는 거리</span>를 늘려 보세요.</p></details>
+  <details><summary>아바타의 원래 옷 토글이 안 먹어요</summary><p>원래 그렇게 동작해요. 레이어에 넣은 옷은 게임 안 메뉴의 스위치로 켜고 꺼요. 원래 토글을 쓰려면 ✕로 레이어에서 빼 주세요.</p></details>
+  <details><summary>옷 불러오기를 눌러도 안 들어오는 옷이 있어요</summary><p><span class="ui">옷 불러오기</span>는 지금 켜진 옷만 넣어요. 켜고 다시 불러오거나 Hierarchy에서 칸으로 끌어다 놓아 주세요.</p></details>
+  <details><summary>치마처럼 흔들리는 부분은요?</summary><p>아래 옷이 흔들리다 위 옷과 겹쳐도 <span class="ui">위 옷이 이기는 거리</span> 안에서는 위 옷이 보여요. 치마가 들렸을 때 아래 옷이 보이는 건 정상이에요.</p></details>
+  <details><summary>몸이 옷을 뚫는 것도 고쳐지나요?</summary><p>아니요. 옷끼리 겹치는 문제만 다뤄요. 몸은 맨 아래 "배경"으로 두고 건드리지 않아요.</p></details>
+  <details><summary>Quest / Android에서도 쓸 수 있나요?</summary><p>아니요. 지금 버전은 PC 업로드에서만 쓸 수 있어요.</p></details>
   <details><summary>업데이트했는데 그대로예요</summary><p>인스펙터 제목 옆의 버전(예: v1.2.7)을 확인해 주세요. 그대로면 <code>Assets/Eukkbi_Soft/Easy_Closet_Layer</code> 폴더를 지우고 다시 임포트해 주세요. 아바타에 해 둔 설정은 그대로 남아요.</p></details>
-  <details><summary>빼고 싶어요</summary><p>아바타 안의 Easy Closet Layer 오브젝트를 지우기만 하면 돼요. 옷과 머티리얼은 바꾸지 않았으니 원래대로예요.</p></details>
+  <details><summary>빼고 싶어요</summary><p>아바타 안의 Easy Closet Layer 오브젝트를 지우기만 하면 돼요. 옷과 머티리얼을 바꾼 적이 없어서 원래 모습으로 돌아가요.</p></details>
 </section>
 
 <section id="ko-info">
   <h2>주의사항·문의</h2>
-  <ul><li>아바타 하나에 하나만 쓸 수 있어요(둘 이상이면 Hierarchy에서 가장 위의 것만 써요).</li><li>덮는 거리보다 깊게 뚫고 나온 것이나, 실제로 위 옷보다 앞에 있는 아래 옷은 숨기지 못해요.</li><li>모양이 크게 다른 옷(넓게 퍼진 치마 위의 가는 셔츠 등)은 작은 조각이 남을 수 있어요.</li><li>자동 정렬은 옷 모양으로 추측해요. 다르면 끌어서 고쳐 주세요.</li><li>PC 업로드 전용이에요. VRChat 안에서의 모습은 월드의 조명과 거울에서도 확인해 주세요.</li><li>이 상품을 사용해 생긴 문제에 대해 제작자는 책임지지 않습니다.</li><li>이용 약관: <a href="../terms/">Easy Closet Layer 이용 약관</a></li></ul>
+  <ul><li>아바타 하나에 하나만 쓸 수 있어요(둘 이상이면 Hierarchy에서 가장 위의 것만 써요).</li><li>"위 옷이 이기는 거리"보다 깊이 뚫고 나온 곳이나, 실제로 위 옷보다 앞에 있는 아래 옷은 가리지 못해요.</li><li>모양이 많이 다른 옷(넓게 퍼진 치마 위에 겹친 딱 붙는 셔츠 등)은 작은 조각이 남아 보일 수 있어요.</li><li>자동 정렬은 옷 모양을 보고 짐작한 순서예요. 틀렸으면 끌어서 바꿔 주세요.</li><li>PC 업로드 전용이에요. VRChat에 들어가서 월드 조명과 거울로도 확인해 주세요.</li><li>이 상품을 사용해 생긴 문제에 대해 제작자는 책임지지 않습니다.</li><li>이용 약관: <a href="../terms/">Easy Closet Layer 이용 약관</a></li></ul>
   <h3>잘 안 될 때 (진단 정보 보내기)</h3>
   <ol class="steps">
     <li><span class="n">1</span><span>"옵션" 탭의 <span class="ui">문제가 생겼을 때</span>에서 <span class="ui">진단 정보 보기·보내기</span>를 눌러요.</span></li>
-    <li><span class="n">2</span><span>열린 창에서 보낼 내용을 확인하고 동의에 체크한 뒤 보내요. 동의하고 눌렀을 때만 전송되고, 저절로 보내지는 않아요.</span></li>
+    <li><span class="n">2</span><span>열린 창에서 보낼 내용을 확인하고 동의에 체크한 뒤 보내요. 동의하고 눌러야만 전송되고, 저절로 보내는 일은 없어요.</span></li>
     <li><span class="n">3</span><span>나온 접수 번호를 BOOTH 메시지나 Discord(eukkbi_soft)로 알려 주세요.</span></li>
   </ol>
   <p>전송은 함께 들어 있는 <a href="https://eukkbi.booth.pm/items/9093824">Eukkbi_Soft 아바타 진단 도구</a>(<code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>)가 맡아요(지웠다면 <span class="ui">Avatar Diagnostics 받기 (BOOTH)</span>에서 무료로 다시 받을 수 있어요). 이지 옷장 레이어 자체에는 통신 기능이 없어요. 보내기 싫으면 <span class="ui">복사만 하기</span>로 내용을 복사해서 메시지에 붙여 보내 주세요.</p>
-  <h3>업데이트 이력</h3><ul><li>v1.2.7 そめわけ(Somewake) 같은 도구로 머리 가닥에 칠한 색이 업로드하면 사라지기도 하던 문제를 고쳤어요. 소매 끝 단추가 떠 보이거나 손목이 소매를 뚫던 곳도 고쳤어요.</li><li>v1.2.6 처음 열 때 컴퓨터 언어(한국어·일본어·영어)에 맞춰 나와요(전에는 늘 한국어였어요).</li><li>v1.2.5 스크립트가 컴파일될 때마다 Scene 미리보기가 옷 겹침을 처음부터 다시 계산해서 기다려야 하던 것을 고쳤어요. 한 번 계산한 결과를 프로젝트의 Library 폴더에 남겨 두고 써요(옷이나 체형, 설정을 바꾸면 전처럼 다시 계산해요).</li><li>v1.2.4 함께 들어 있는 아바타 진단 도구 화면을 숍 디자인에 맞춰 새로 만들고 언어를 바꿀 수 있게 했어요. Modular Avatar나 NDMF가 불러와지지 않았을 때, 스크립트 컴파일 오류, 아바타의 Missing Script를 어떻게 하면 되는지와 함께 알려 줘요.</li><li>v1.2.3 인스펙터 제목을 숍에서 쓰는 로고로 바꿨어요(모양만 바뀐 작은 업데이트예요).</li><li>v1.2.2 비치는 스타킹이나 타이츠를 아래 레이어에 넣었을 때 위의 양말이나 신발 위로 검게 튀어나올 수 있던 문제를 고쳤어요. 옷을 불러올 때 자동 순서에서 타이츠·스타킹이라는 이름의 옷은 속옷 바로 위(다른 옷 아래)에 놓아요.</li><li>v1.2.1 메뉴 아이콘을 「옷 사진·기본 아이콘·없음」 중에서 고를 수 있게 했어요(기본 아이콘을 함께 넣었고, 아무것도 안 입은 프리셋처럼 사진이 없는 곳에도 들어가요). 컴포넌트 아이콘을 새로 바꿨어요.</li><li>v1.2.0 올가미 지우개를 밀어 넣기·당기기·원래대로 브러시(✎)로 바꿨어요. 씬 뷰에서 옷을 문지르면 뚫고 나온 곳을 위 옷 밑으로 매끄럽게 밀어 넣거나 밖으로 당길 수 있어요(<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>로 모드, <kbd>[</kbd> <kbd>]</kbd>로 크기). v1.1.0 올가미로 지운 곳은 그대로 쓰여요. 인스펙터 모양을 숍 디자인에 맞췄어요.</li><li>v1.1.0 겹침 정리를 새 방식으로 다시 만들었어요. 아래 옷은 위 옷 안으로 매끄럽게 밀려 들어가고(찢어짐이 줄었어요), 어느 방향에서도 안 보이는 곳만 지워요. 흔들리는 옷(PhysBone)이 흔들릴 때도 따져요. 위 옷이 이기는 거리(기본 3 cm) 안에서는 그림 툴의 레이어처럼 위 옷이 보여요. 옷마다 「겹침 정리에서 빼기」(⊘)와 올가미 지우개(✎)를 더했고, 가방·파우치·책·액세서리 등은 자동으로 정리에서 빼요.</li><li>v1.0.1 다른 도구(색 변경 도구 등)가 업로드 때 입힌 옷 색이 하얗게 남을 수 있던 문제를 고쳤어요.</li><li>v1.0.0 공개</li></ul>
+  <h3>업데이트 이력</h3><ul><li>v1.2.7 そめわけ(Somewake) 같은 도구로 머리 가닥에 칠한 색이 업로드하면 사라지기도 하던 문제를 고쳤어요. 소매 끝 단추가 떠 보이거나 손목이 소매를 뚫던 곳도 고쳤어요.</li><li>v1.2.6 처음 열 때 컴퓨터 언어(한국어·일본어·영어)에 맞춰 나와요(전에는 늘 한국어였어요).</li><li>v1.2.5 스크립트가 컴파일될 때마다 Scene 미리보기가 옷 겹침을 처음부터 다시 계산하느라 기다려야 했던 문제를 고쳤어요. 이제 한 번 계산한 결과를 프로젝트의 Library 폴더에 남겨 두고 써요(옷이나 체형, 설정을 바꾸면 전처럼 다시 계산해요).</li><li>v1.2.4 함께 들어 있는 아바타 진단 도구 화면을 숍 디자인에 맞춰 새로 만들고 언어를 바꿀 수 있게 했어요. Modular Avatar나 NDMF를 불러오지 못했거나, 스크립트 컴파일 오류나 아바타의 Missing Script가 있으면 해결 방법과 함께 알려 줘요.</li><li>v1.2.3 인스펙터 제목을 숍에서 쓰는 로고로 바꿨어요(모양만 바뀐 작은 업데이트예요).</li><li>v1.2.2 비치는 스타킹이나 타이츠를 아래 레이어에 넣었을 때 위에 신은 양말이나 신발 위로 까맣게 삐져나오기도 하던 문제를 고쳤어요. 옷을 불러올 때 자동 순서에서 타이츠·스타킹이라는 이름의 옷은 속옷 바로 위(다른 옷 아래)에 놓아요.</li><li>v1.2.1 메뉴 아이콘을 "옷 사진·기본 아이콘·없음" 중에서 고를 수 있게 했어요(기본 아이콘을 함께 넣었고, 아무것도 안 입은 프리셋처럼 사진이 없는 곳에도 들어가요). 컴포넌트 아이콘을 새로 바꿨어요.</li><li>v1.2.0 올가미 지우개를 밀어 넣기·당기기·원래대로 브러시(✎)로 바꿨어요. 씬 뷰에서 옷을 문지르면 뚫고 나온 곳을 위 옷 밑으로 매끄럽게 밀어 넣거나 밖으로 당길 수 있어요(<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd>로 모드, <kbd>[</kbd> <kbd>]</kbd>로 크기). v1.1.0 올가미로 지운 곳은 그대로 쓰여요. 인스펙터 모양을 숍 디자인에 맞췄어요.</li><li>v1.1.0 겹침 정리를 새 방식으로 다시 만들었어요. 아래 옷은 위 옷 안으로 매끄럽게 밀려 들어가고(찢어짐이 줄었어요), 어느 방향에서도 안 보이는 곳만 지워요. 옷이 흔들릴 때(PhysBone)의 움직임도 계산에 넣어요. 위 옷이 이기는 거리(기본 3 cm) 안에서는 그림 툴의 레이어처럼 위 옷이 보여요. 옷마다 "겹침 정리에서 빼기"(⊘)와 올가미 지우개(✎)를 더했고, 가방·파우치·책·액세서리 등은 자동으로 정리에서 빼요.</li><li>v1.0.1 색 변경 도구 등이 업로드할 때 입힌 옷 색이 하얗게 남기도 하던 문제를 고쳤어요.</li><li>v1.0.0 공개</li></ul>
   <h3>문의</h3>
   <div class="contact"><span>BOOTH 메시지 / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="복사했어요">복사</button></div>
 </section>
@@ -390,14 +390,14 @@
     <article data-lang="en" hidden>
 
 <section id="en-top">
-  <h1>Layered outfits without poke-through, just by their order.</h1>
-  <p class="sub">Stack the garments you put on with MA like image-editor layers. Where a lower garment pokes through an upper one, it is hidden at upload. Turn the upper garment off in game and the one below comes back as it was. Garment and material files never change.</p>
+  <h1>Clothes poking through? Just set their layer order.</h1>
+  <p class="sub">This tool stacks the clothes you added with MA like layers in Photoshop. Wherever a lower garment pokes through an upper one, it gets hidden when you upload. Turn the upper garment off in game and the one below goes back to normal. Your clothing and material files are never changed.</p>
   <p class="req"><span>Unity 2022.3</span><span>VRChat SDK 3.10+</span><span>Modular Avatar 1.18.7+</span><span>NDMF 1.14+</span><span>PC only</span><span>lilToon / Poiyomi</span></p>
   <div class="quick" role="group" aria-label="3 steps"><div><span class="n">01</span>Select the avatar, then <b>Tools › Eukkbi_Soft › Easy Closet Layer</b></div><div><span class="n">02</span>Check the order on the <span class="ui">Layers</span> tab</div><div><span class="n">03</span>Upload as usual</div></div>
   <p><a href="https://eukkbi.booth.pm/items/9284192" target="_blank" rel="noopener">BOOTH item page</a></p>
   <div class="pair">
-    <figure><div class="frame"><img src="img/main_before.png" alt="Before" width="480" height="760" loading="lazy"><span class="lab">Before</span></div><figcaption>the tights worn below poke through the panties, which show only in scraps.</figcaption></figure>
-    <figure><div class="frame"><img src="img/main_after.png" alt="After" width="480" height="760" loading="lazy"><span class="lab after">After</span></div><figcaption>the panties just went on the upper layer (Shinano, the same build as an upload).</figcaption></figure>
+    <figure><div class="frame"><img src="img/main_before.png" alt="Before" width="480" height="760" loading="lazy"><span class="lab">Before</span></div><figcaption>The tights underneath poke through the panties, so only scraps of them show.</figcaption></figure>
+    <figure><div class="frame"><img src="img/main_after.png" alt="After" width="480" height="760" loading="lazy"><span class="lab after">After</span></div><figcaption>All it took was moving the panties to the upper layer (Shinano, same build as an upload).</figcaption></figure>
   </div>
 </section>
 
@@ -405,78 +405,78 @@
   <h2>Install</h2>
   <ol class="steps">
     <li><span class="n">1</span><span>Add <b>Modular Avatar</b> 1.18.7 or later to the project with VCC (VRChat Creator Companion); NDMF comes with it.</span></li>
-    <li><span class="n">2</span><span>Drag the unitypackage into Unity to import it. You get <code>Assets/Eukkbi_Soft/Easy_Closet_Layer</code>, and <code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code> for asking for help.</span></li>
-    <li><span class="n">3</span><span>Select the avatar in the Hierarchy and choose <b>Tools › Eukkbi_Soft › Easy Closet Layer</b>. An <code>Easy Closet Layer</code> object is put inside the avatar, and the garments it wears are sorted into layers from the body out.</span></li>
-    <li><span class="n">4</span><span>Check the order in that object's inspector, then upload as usual. There is no save button: changes apply to the upload as they are.</span></li>
+    <li><span class="n">2</span><span>Drag the unitypackage into Unity to import it. You get <code>Assets/Eukkbi_Soft/Easy_Closet_Layer</code>, plus <code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>, which you use when asking for help.</span></li>
+    <li><span class="n">3</span><span>Select the avatar in the Hierarchy and choose <b>Tools › Eukkbi_Soft › Easy Closet Layer</b>. This puts an <code>Easy Closet Layer</code> object inside the avatar and sorts the clothes it's wearing into layers, starting from the body.</span></li>
+    <li><span class="n">4</span><span>Check the order in that object's inspector, then upload as usual. There's no save button. Whatever you change is used in the next upload.</span></li>
   </ol>
-  <p class="note"><b>Tip</b>You can also drop <code>Easy_Closet_Layer.prefab</code> into the avatar; then press <span class="ui">Load garments</span> in the inspector. The language (한국어 / 日本語 / English) is at the right of the inspector's title.</p>
+  <p class="note"><b>Tip</b>You can also drop <code>Easy_Closet_Layer.prefab</code> into the avatar. If you do, press <span class="ui">Load garments</span> in the inspector. The language (한국어 / 日本語 / English) is at the right of the inspector's title.</p>
 </section>
 
 <section id="en-what">
   <h2>What it does</h2>
-  <p>A garment on an upper layer wins over one on a lower layer. Where they overlap, three things work together to show the upper one:</p>
+  <p>Clothes on a higher layer show over clothes on a lower one. Where they overlap, the tool combines three methods:</p>
   <ul>
-    <li><b>Cover</b>: where the lower garment pokes a little through the upper one, or swings into it, the upper garment is drawn over it again (lilToon and Poiyomi materials).</li>
-    <li><b>Tuck</b>: the overlapping part of the lower garment is moved a little under the upper one.</li>
-    <li><b>Cut</b>: the parts wholly hidden under the upper garment, and the parts poking far out of it, are cut where the cut leaves no visible hole. An edge that shows is never cut, only tucked.</li>
+    <li><b>Cover</b>: if the lower garment pokes through a little or swings into the upper one, the upper garment is drawn again on top (lilToon and Poiyomi materials).</li>
+    <li><b>Tuck</b>: the overlapping part of the lower garment moves slightly under the upper one.</li>
+    <li><b>Cut</b>: parts that are completely hidden under the upper garment, or that stick out of it a lot, are removed where no hole would show. Edges you can see are tucked instead of cut.</li>
   </ul>
-  <p>All three work only while the upper garment is on. Turn it off in game and the garment below comes back as it was.</p>
+  <p>All three only work while the upper garment is on. Turn it off in game and the garment below goes back to normal.</p>
   <div class="pair">
-    <figure><div class="frame"><img src="img/manuka_tie_before.png" alt="Before" width="530" height="384" loading="lazy"><span class="lab">Before</span></div><figcaption>the tie folded into the apron (MANUKA)</figcaption></figure>
-    <figure><div class="frame"><img src="img/manuka_tie_after.png" alt="After" width="530" height="384" loading="lazy"><span class="lab after">After</span></div><figcaption>the tie on an upper layer; the maker's fold shape is undone too.</figcaption></figure>
-    <figure><div class="frame"><img src="img/kipfel_pants_before.png" alt="Before" width="530" height="384" loading="lazy"><span class="lab">Before</span></div><figcaption>shorts over an overall (Kipfel)</figcaption></figure>
-    <figure><div class="frame"><img src="img/kipfel_pants_after.png" alt="After" width="530" height="384" loading="lazy"><span class="lab after">After</span></div><figcaption>garments from different products layer too.</figcaption></figure>
-    <figure><div class="frame"><img src="img/choco_shirt_before.png" alt="Before" width="530" height="384" loading="lazy"><span class="lab">Before</span></div><figcaption>a long shirt over the avatar's own shirt (Chocolat)*</figcaption></figure>
-    <figure><div class="frame"><img src="img/choco_shirt_after.png" alt="After" width="530" height="384" loading="lazy"><span class="lab after">After</span></div><figcaption>the sleeves poking out are gone.*</figcaption></figure>
-    <figure><div class="frame"><img src="img/choco_legs_before.png" alt="Before" width="530" height="384" loading="lazy"><span class="lab">Before</span></div><figcaption>leg warmers over socks (Chocolat)*</figcaption></figure>
+    <figure><div class="frame"><img src="img/manuka_tie_before.png" alt="Before" width="530" height="384" loading="lazy"><span class="lab">Before</span></div><figcaption>The tie is folded into the apron (MANUKA)</figcaption></figure>
+    <figure><div class="frame"><img src="img/manuka_tie_after.png" alt="After" width="530" height="384" loading="lazy"><span class="lab after">After</span></div><figcaption>With the tie on a higher layer, the creator's fold shape is undone too.</figcaption></figure>
+    <figure><div class="frame"><img src="img/kipfel_pants_before.png" alt="Before" width="530" height="384" loading="lazy"><span class="lab">Before</span></div><figcaption>Shorts over overalls (Kipfel)</figcaption></figure>
+    <figure><div class="frame"><img src="img/kipfel_pants_after.png" alt="After" width="530" height="384" loading="lazy"><span class="lab after">After</span></div><figcaption>Clothes from different products can be layered too.</figcaption></figure>
+    <figure><div class="frame"><img src="img/choco_shirt_before.png" alt="Before" width="530" height="384" loading="lazy"><span class="lab">Before</span></div><figcaption>A long-sleeved shirt over the avatar's own shirt (Chocolat)*</figcaption></figure>
+    <figure><div class="frame"><img src="img/choco_shirt_after.png" alt="After" width="530" height="384" loading="lazy"><span class="lab after">After</span></div><figcaption>The sleeves that stuck out are gone.*</figcaption></figure>
+    <figure><div class="frame"><img src="img/choco_legs_before.png" alt="Before" width="530" height="384" loading="lazy"><span class="lab">Before</span></div><figcaption>Leg warmers over socks (Chocolat)*</figcaption></figure>
     <figure><div class="frame"><img src="img/choco_legs_after.png" alt="After" width="530" height="384" loading="lazy"><span class="lab after">After</span></div><figcaption>*</figcaption></figure>
   </div>
-  <p class="note"><b>*</b>The Loose Chic Shirts garments were given lilToon materials for these pictures. With the Standard shader they get no cover, only the tuck and the cut. Models: Shinano, MANUKA, Kipfel, Chocolat. Outfits: Mame Street, Vivid Painter, Loose Chic Shirts.</p>
+  <p class="note"><b>*</b>We switched the Loose Chic Shirts clothes to lilToon for these pictures. With the Standard shader the cover doesn't work, so they can only be tucked and cut. Models: Shinano, MANUKA, Kipfel, Chocolat. Outfits: Mame Street, Vivid Painter, Loose Chic Shirts.</p>
 </section>
 
 <section id="en-layers">
   <h2>Layers tab</h2>
-  <figure><div class="shot"><img src="img/insp_layers_en.png" alt="The Layers tab" width="480" height="1015" loading="lazy"></div><figcaption>A higher box is worn further out. The bottom is the body (background), which stays put.</figcaption></figure>
+  <figure><div class="shot"><img src="img/insp_layers_en.png" alt="The Layers tab" width="480" height="1015" loading="lazy"></div><figcaption>The higher the box, the further out it's worn. The bottom one is the body (background) and can't be moved.</figcaption></figure>
   <ul>
     <li><b>Order</b>: drag a garment's row into the layer box you want. You can also drag garments in from the Hierarchy.</li>
     <li><span class="ui">Add layer</span>: adds an empty box on top. Drop a garment on this button to put it straight into a new box.</li>
-    <li><b>Garments in one box don't cover each other.</b> Garments that never overlap, like boots and a dress, can share a box.</li>
-    <li><b>Names</b>: a box's name is also used on the layer page of the in-game menu.</li>
-    <li><b>Eyes</b>: switch a garment (or a whole box) on and off in the scene itself, like the Hierarchy checkbox. Use them to dress the avatar when making presets.</li>
-    <li><b>▲ ▼ ✕</b>: move a box up or down, or remove it. The ✕ on a garment's row only takes it out of the layers; the garment stays.</li><li><b>✎ Brush</b>: rub the garment in the Scene view to push a poking spot in under the garment above, pull it out, or put it back; spots move little by little while the button is held. In the Scene view <kbd>1</kbd> push in, <kbd>2</kbd> pull out, <kbd>3</kbd> restore, <kbd>[</kbd> <kbd>]</kbd> brush size. Radius, strength, surface gap and symmetry are in the inspector's brush panel. Applied only at upload; the garment itself never changes.</li><li><b>⊘</b>: leaves the garment out of layering (bags and accessories are left out automatically).</li>
-    <li><span class="ui">Load garments</span>: puts the garments that are on and not listed yet into fitting boxes. Garments that are off are left out (switch them on and load again, or drag them in).</li>
-    <li><span class="ui">Sort automatically</span>: sorts the boxes again by how the garments cover each other (the ones nearer the body below). Box names are cleared.</li>
+    <li><b>Clothes in the same box don't cover each other.</b> Clothes that never overlap, like boots and a dress, can share a box.</li>
+    <li><b>Names</b>: the name you give a box also appears on the layer page of the in-game menu.</li>
+    <li><b>Eye icons</b>: turn a garment (or a whole box) on and off in the scene itself, just like the checkbox in the Hierarchy. Use them to change outfits when you make presets.</li>
+    <li><b>▲ ▼ ✕</b>: move a box up or down, or remove it. The ✕ on a garment's row only takes it out of the layers. It doesn't delete the garment.</li><li><b>✎ Brush</b>: rub the garment in the Scene view to push a spot that pokes out back under the garment above, pull it outward, or restore it. It moves a little at a time while you hold the button. In the Scene view, <kbd>1</kbd> pushes in, <kbd>2</kbd> pulls out and <kbd>3</kbd> restores, and <kbd>[</kbd> <kbd>]</kbd> change the brush size. Radius, strength, surface gap and symmetry are in the inspector's brush panel. The strokes are only applied when you upload, so the garment itself never changes.</li><li><b>⊘</b>: leaves the garment out of layering (bags and accessories are left out automatically).</li>
+    <li><span class="ui">Load garments</span>: takes clothes that are on but not listed yet and puts them in a box that fits. Clothes that are off are skipped, so turn them on and load again, or drag them in.</li>
+    <li><span class="ui">Sort automatically</span>: looks at which garments cover which and sorts the boxes again (closest to the body at the bottom). Box names are cleared.</li>
   </ul>
   <figure><div class="shot"><img src="img/insp_load_en.png" alt="Adding a garment" width="480" height="996" loading="lazy"></div><figcaption>The tights aren't in yet: drag them from the Hierarchy into a box.</figcaption></figure>
   <h3>Tags on a garment's row</h3>
   <ul>
-    <li><span class="ui">No cover</span>: this garment's shader can't use the cover (Standard and others), so only the tuck and the cut apply. With lilToon or Poiyomi materials it gets the cover too.</li>
-    <li><span class="ui">Own toggle</span>: the avatar already has a toggle for this garment. Garments in the layers are switched by the in-game menu instead, so the old toggle no longer changes them. Take a garment out of the layers with ✕ to keep its own toggle.</li>
+    <li><span class="ui">No cover</span>: this garment's shader can't use the cover (Standard, for example), so it can only be tucked and cut. Switch it to lilToon or Poiyomi and the cover works too.</li>
+    <li><span class="ui">Own toggle</span>: the avatar already has a toggle for this garment. Once it's in the layers, the in-game menu switches it and the old toggle stops working. To keep the old toggle, take the garment out of the layers with ✕.</li>
     <li><span class="ui">Outside the avatar</span>: the garment is not inside the chosen avatar.</li>
   </ul>
 </section>
 
 <section id="en-menu">
   <h2>In-game menu tab</h2>
-  <figure><div class="shot"><img src="img/menu_full_en.png" alt="The In-game menu tab" width="480" height="1447" loading="lazy"></div><figcaption>Three presets as an example; below them the menu's contents, its place and the synced bits.</figcaption></figure>
-  <h3>Presets (change at once)</h3>
+  <figure><div class="shot"><img src="img/menu_full_en.png" alt="The In-game menu tab" width="480" height="1447" loading="lazy"></div><figcaption>An example with three presets. Below them are the menu's contents, its location and the synced bits.</figcaption></figure>
+  <h3>Presets (change outfits in one go)</h3>
   <ol class="steps">
     <li><span class="n">1</span><span>Dress the avatar with the eyes on the <span class="ui">Layers</span> tab.</span></li>
     <li><span class="n">2</span><span>Press <span class="ui">Save this look as a preset</span> and give it a name.</span></li>
-    <li><span class="n">3</span><span>In game, pick it on the Presets page to change into that look at once.</span></li>
+    <li><span class="n">3</span><span>In game, pick it on the Presets page and you change into that look in one go.</span></li>
   </ol>
   <ul>
-    <li><span class="ui">Put on</span>: dresses the scene's avatar in the preset's look.</li>
-    <li><span class="ui">Update to this look</span>: overwrites the preset with the garments that are on now.</li>
-    <li><span class="ui">Make start look</span>: the avatar starts in this preset's look when it loads. With none chosen, it starts with the garments that were on at upload.</li>
+    <li><span class="ui">Put on</span>: dresses the avatar in your scene in this preset.</li>
+    <li><span class="ui">Update to this look</span>: overwrites the preset with the clothes that are on now.</li>
+    <li><span class="ui">Make start look</span>: your avatar loads in wearing this preset. If none is set, it starts in whatever was on when you uploaded.</li>
   </ul>
-  <h3>What the menu holds</h3>
+  <h3>What's in the menu</h3>
   <ul>
-    <li><span class="ui">Make the in-game menu</span>: off, no menu is made and the garments stay as they were at upload (the layering still works).</li>
-    <li><span class="ui">Menu name</span>: left empty, it is "Closet Layer" (in the inspector's language). <span class="ui">Menu icons</span>: <span class="ui">Garment pictures</span> (a picture of the garments of each garment, layer and preset), <span class="ui">Default icons</span> (the icons that come with the tool) or <span class="ui">None</span>. Where there is no picture, such as a preset with nothing worn, the default icon is used.</li>
-    <li><span class="ui">Add the "Layers on/off" page</span>: a page that switches whole layers. A layer switched off hides all its garments, whatever their own switches say.</li>
-    <li><span class="ui">Add the "Garments one by one" page</span>: a page per layer that switches each garment. Left out, the garments' switches still exist, so the presets still change clothes.</li>
-    <li><span class="ui">See it as in game</span>: opens the menu in a window that looks like the in-game radial menu. Pressing an entry really switches the scene's garments (Ctrl+Z undoes it).</li>
+    <li><span class="ui">Make the in-game menu</span>: turn this off and no menu is made. Clothes stay as they were when you uploaded, and the layering still works.</li>
+    <li><span class="ui">Menu name</span>: if you leave it empty, it becomes "Closet Layer" in the inspector's language. <span class="ui">Menu icons</span>: <span class="ui">Garment pictures</span> (a picture of the clothes for each garment, layer and preset), <span class="ui">Default icons</span> (the icons that come with the tool) or <span class="ui">None</span>. If there's no picture, like a preset with nothing on, the default icon is used.</li>
+    <li><span class="ui">Add the "Layers on/off" page</span>: a page that switches whole layers. When a layer is off, everything in it is off too, whatever the individual switches say.</li>
+    <li><span class="ui">Add the "Garments one by one" page</span>: a page for each layer where you switch clothes one at a time. Presets still work if you leave it out, because the switches themselves stay.</li>
+    <li><span class="ui">See it as in game</span>: opens the menu in a window that looks like the in-game radial menu. Pressing an entry changes the clothes in your scene (Ctrl+Z undoes it).</li>
   </ul>
   <div class="pair">
     <figure><div class="frame"><img src="img/radial_presets_en.png" alt="The in-game menu preview" width="520" height="720" loading="lazy"></div><figcaption>The Presets page: pressing one changes clothes in the scene.</figcaption></figure>
@@ -484,8 +484,8 @@
   </div>
   <h3>Menu location and synced bits</h3>
   <ul>
-    <li><span class="ui">Choose the place</span>: in a window that looks like the in-game menu, go into submenus and pick where the menu goes and its slot (menus made with MA are shown too). Drag the entry to another slot or use ◀ ▶ to move it. You can also pick from MA's Menu Installer list (<span class="ui">Pick from MA's list</span>).</li>
-    <li><b>Synced bits</b>: one bit per garment, plus one per layer when the "Layers on/off" page is in. Presets only set the garments' switches, so they use no bits. The tab shows how much of the avatar's 256 bits is used.</li>
+    <li><span class="ui">Choose the place</span>: this opens a window that looks like the in-game menu. Go into the submenu you want and pick a slot (menus made with MA are shown too). Drag the entry to another slot or use ◀ ▶ to move it. You can also pick from MA's Menu Installer list (<span class="ui">Pick from MA's list</span>).</li>
+    <li><b>Synced bits</b>: one bit per garment, plus one per layer when the "Layers on/off" page is in. Presets only flip those switches, so they use no bits of their own. The tab shows how many of the avatar's 256 bits are used.</li>
   </ul>
 </section>
 
@@ -493,40 +493,40 @@
   <h2>Options tab</h2>
   <figure><div class="shot"><img src="img/options_en.png" alt="The Options tab" width="480" height="912" loading="lazy"></div><figcaption>The defaults are fine for most avatars.</figcaption></figure>
   <ul>
-    <li><span class="ui">Scene preview</span>: shows the upload result in the Scene view, for the garments that are on now.</li>
-    <li><span class="ui">Tuck lower garments</span> and <span class="ui">Cut wholly hidden parts</span>: switch the tuck and the cut of wholly hidden parts on or off.</li>
-    <li><span class="ui">Upper-wins distance</span>: where an upper and a lower garment are seen at the same spot, the upper one shows when they are closer than this (default 3 cm, at 1 m from the camera). Larger hides deeper pokes, but a lower garment that is really in front, like a sleeve before the arm, can be hidden where they touch.</li>
-    <li><span class="ui">Overlap distance</span>: two garments closer than this count as overlapping (default 1 cm). Parts poking out further are not tucked; they are cut only where that leaves no visible hole.</li>
-    <li><span class="ui">Recompute</span>: press it after changing or refitting garments; their shapes are read again.</li>
+    <li><span class="ui">Scene preview</span>: shows what the upload will look like in the Scene view, based on the clothes that are on now.</li>
+    <li><span class="ui">Tuck lower garments</span> and <span class="ui">Cut wholly hidden parts</span>: turn each of these on or off.</li>
+    <li><span class="ui">Upper-wins distance</span>: where two garments overlap on screen, the upper one shows if they are closer than this (default 3 cm, measured 1 m from the camera). A larger value hides parts that poke out further, but it can also hide a lower garment that really is in front, like a sleeve in front of an arm, where the two touch.</li>
+    <li><span class="ui">Overlap distance</span>: two garments closer than this count as overlapping (default 1 cm). Parts that stick out further aren't tucked. They get cut, but only where no hole would show.</li>
+    <li><span class="ui">Recompute</span>: press this after you change or refit clothes, so their shapes are read again.</li>
   </ul>
 </section>
 
 <section id="en-how">
   <h2>How it works</h2>
   <ul>
-    <li><b>Non-destructive</b>: settings live on the Easy Closet Layer object in the avatar, and NDMF applies them to the copy made at upload. Garment meshes and material files never change.</li>
-    <li><b>Cover</b>: an upper garment gets one more material slot, which draws it again only over pixels a lower garment drew (stencil). It works with lilToon and Poiyomi materials. See-through upper garments use the older way instead: only the overlapping part is drawn in front.</li>
-    <li><b>Tuck and cut</b>: generated blendshapes and MA's Shape Changer and Mesh Cutter, active only while the upper garment's GameObject is on. They follow MA Object Toggles, Menu Items and an outfit's own toggle animations.</li>
+    <li><b>Non-destructive</b>: settings are saved on the Easy Closet Layer object inside the avatar, and NDMF applies them only to the copy made when you upload. Clothing meshes and material files are never changed.</li>
+    <li><b>Cover</b>: the upper garment gets one more material slot, which redraws it only where a lower garment was drawn (stencil). It works with lilToon and Poiyomi materials. For see-through upper garments, only the overlapping part is drawn in front instead.</li>
+    <li><b>Tuck and cut</b>: these use generated blendshapes with MA's Shape Changer and Mesh Cutter, and only apply while the upper garment's GameObject is on. They follow MA Object Toggles, Menu Items and an outfit's own toggle animations.</li>
     <li><b>Menu</b>: presets and switches are MA Menu Items and Object Toggles with synced parameters.</li>
-    <li>Overlaps are measured where the meshes really sit in the scene, so MA Merge Armature, fitting tools and hand-dressed garments all work.</li>
+    <li>Overlaps are measured from where the meshes sit in the scene, so it works the same whether you dressed the avatar with MA Merge Armature, a fitting tool or by hand.</li>
   </ul>
 </section>
 
 <section id="en-faq">
   <h2>FAQ</h2>
-  <details><summary>A lower garment still shows in places</summary><p>Check the order (a higher box is worn further out). If the garment's row says <span class="ui">No cover</span>, give it lilToon or Poiyomi materials to get the cover. After refitting garments, press <span class="ui">Recompute</span>. For small pokes, try a larger <span class="ui">Cover distance</span>.</p></details>
-  <details><summary>The avatar's own clothing toggles stopped working</summary><p>That's by design: garments in the layers are switched by the in-game menu. Take a garment out of the layers with ✕ to keep its own toggle.</p></details>
-  <details><summary>Load garments skips a garment</summary><p><span class="ui">Load garments</span> only takes garments that are on. Switch it on and load again, or drag it from the Hierarchy into a box.</p></details>
-  <details><summary>What about swaying parts like skirts?</summary><p>A lower garment that swings into an upper one is hidden up to the cover distance. When a skirt lifts, seeing the garment under it is correct.</p></details>
-  <details><summary>Does it fix the body poking through clothes?</summary><p>No. It handles overlaps between garments only. The body is the background at the bottom and is never changed.</p></details>
-  <details><summary>Quest / Android?</summary><p>This version is for PC uploads only.</p></details>
+  <details><summary>A lower garment still shows in places</summary><p>Check the order (a higher box is worn further out). If the garment's row says <span class="ui">No cover</span>, switch its materials to lilToon or Poiyomi and the cover will work. After refitting clothes, press <span class="ui">Recompute</span>. If it only pokes out a little, try a larger <span class="ui">Upper-wins distance</span> on the Options tab.</p></details>
+  <details><summary>The avatar's own clothing toggles stopped working</summary><p>That's by design. Clothes in the layers are switched from the in-game menu. To keep a garment's own toggle, take it out of the layers with ✕.</p></details>
+  <details><summary>Load garments skips a garment</summary><p><span class="ui">Load garments</span> only picks up clothes that are on. Turn the garment on and load again, or drag it from the Hierarchy into a box.</p></details>
+  <details><summary>What about swaying parts like skirts?</summary><p>If a lower garment swings into an upper one, the upper one still shows within the <span class="ui">Upper-wins distance</span>. When a skirt lifts up, it's normal to see what's under it.</p></details>
+  <details><summary>Does it fix the body poking through clothes?</summary><p>No. It only handles clothes overlapping other clothes. The body is the background at the bottom and is left alone.</p></details>
+  <details><summary>Can I use it on Quest / Android?</summary><p>No. This version only works for PC uploads.</p></details>
   <details><summary>Nothing changed after an update</summary><p>Check the version next to the inspector's title (e.g. v1.2.7). If it didn't change, delete the <code>Assets/Eukkbi_Soft/Easy_Closet_Layer</code> folder and import again. Your avatar's settings stay.</p></details>
-  <details><summary>How do I remove it?</summary><p>Delete the Easy Closet Layer object inside the avatar. Garments and materials were never changed, so everything is as before.</p></details>
+  <details><summary>How do I remove it?</summary><p>Delete the Easy Closet Layer object inside the avatar. Your clothes and materials were never changed, so everything goes back to how it was.</p></details>
 </section>
 
 <section id="en-info">
   <h2>Notes and contact</h2>
-  <ul><li>One per avatar (with more, only the topmost in the Hierarchy is used).</li><li>Pokes deeper than the cover distance, and lower garments really in front of the upper one, can't be hidden.</li><li>Garments of very different shapes (a slim shirt over a flared skirt) can leave small scraps.</li><li>Automatic sorting guesses from the garments' shapes; if it's wrong, drag them where they belong.</li><li>PC uploads only. Check the look in VRChat too, under world lighting and in mirrors.</li><li>The author is not responsible for any trouble caused by using this product.</li><li>Terms of use: <a href="../terms/">Easy Closet Layer terms of use</a></li></ul>
+  <ul><li>One per avatar. If there are more, only the one highest in the Hierarchy is used.</li><li>It can't hide anything that pokes out further than the Upper-wins distance, or a lower garment that really is in front of the upper one.</li><li>Clothes with very different shapes (a slim shirt over a flared skirt, for example) can leave small scraps showing.</li><li>Automatic sorting is a guess based on the shape of the clothes. If it's wrong, drag them where they belong.</li><li>PC uploads only. Check how it looks in VRChat too, in different world lighting and in mirrors.</li><li>The author is not responsible for any trouble caused by using this product.</li><li>Terms of use: <a href="../terms/">Easy Closet Layer terms of use</a></li></ul>
   <h3>If something doesn't work (sending diagnostics)</h3>
   <ol class="steps">
     <li><span class="n">1</span><span>On the Options tab, under <span class="ui">If something goes wrong</span>, press <span class="ui">View and send diagnostics</span>.</span></li>
@@ -534,7 +534,7 @@
     <li><span class="n">3</span><span>Tell us the reference number you get, by BOOTH message or on Discord (eukkbi_soft).</span></li>
   </ol>
   <p>The bundled <a href="https://eukkbi.booth.pm/items/9093824">Eukkbi_Soft Avatar Diagnostics</a> (<code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>) does the sending (if you deleted it, <span class="ui">Get Avatar Diagnostics (BOOTH)</span> gets it again for free). Easy Closet Layer itself has no network code. If you'd rather not send it, use <span class="ui">Copy only</span> and paste the text into a message.</p>
-  <h3>Update history</h3><ul><li>v1.2.7 Colours put on single strands of hair with tools such as Somewake no longer disappear at upload. Cuff buttons no longer float, and wrists no longer poke through the sleeve.</li><li>v1.2.6 The first time you open it, it now uses your computer's language (Japanese, Korean or English) instead of always Korean.</li><li>v1.2.5 The Scene preview no longer works out every garment overlap again after each script compile. Results are kept in the project's Library folder (changing a garment, the body shape or a setting still recalculates, as before).</li><li>v1.2.4 The bundled Avatar Diagnostics window was redesigned in the shop's look, with a language switch. It now warns when Modular Avatar or NDMF did not load, about script compile errors and about missing scripts on the avatar, and says what to do.</li><li>v1.2.3 The inspector title is now the shop's logo (a small look-only update).</li><li>v1.2.2 Fixed see-through stockings and tights in a lower layer poking out in black over the socks or shoes above them. When loading garments, ones named tights or stockings now go right above the underwear (under the other garments).</li><li>v1.2.1 Menu icons can now be garment pictures, default icons or none (default icons included; they also fill spots with no picture, such as a preset with nothing worn). New component icon.</li><li>v1.2.0 Replaced the lasso eraser with a push / pull / restore brush (✎). Rub a garment in the Scene view to push a poking spot smoothly in under the garment above, or pull it out (<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pick the mode, <kbd>[</kbd> <kbd>]</kbd> the size). Spots erased with the v1.1.0 lasso still apply. The inspector now matches the shop's design.</li><li>v1.1.0 Rebuilt the layering. Lower garments are now drawn smoothly inside upper ones (far fewer tears), only parts unseen from every direction are cut, and swaying (PhysBone) parts are taken into account. Within the upper-wins distance (3 cm by default) the upper garment shows, like layers in an image editor. Added per-garment Leave out of layering (⊘) and a lasso eraser (✎); bags, pouches, books and accessories are left out automatically.</li><li>v1.0.1 Fixed garments staying white when another tool (a recolour tool, for example) colours them at upload.</li><li>v1.0.0 Released</li></ul>
+  <h3>Update history</h3><ul><li>v1.2.7 Colours put on single strands of hair with tools such as Somewake no longer disappear at upload. Also fixed cuff buttons that seemed to float and wrists poking through the sleeve.</li><li>v1.2.6 The first time you open it, it now uses your computer's language (Japanese, Korean or English) instead of always Korean.</li><li>v1.2.5 Fixed the wait after every script compile, when the Scene preview measured all the overlaps from scratch. Results are now kept in the project's Library folder (changing a garment, the body shape or a setting still recalculates them, as before).</li><li>v1.2.4 The bundled Avatar Diagnostics window was redesigned in the shop's look, with a language switch. It now tells you what to do when Modular Avatar or NDMF didn't load, scripts don't compile, or the avatar has missing scripts.</li><li>v1.2.3 The inspector title is now the shop's logo (a small update that only changes the look).</li><li>v1.2.2 Fixed sheer stockings and tights on a lower layer sometimes showing in black over the socks or shoes above them. When you load clothes, anything named tights or stockings now goes right above the underwear (under everything else).</li><li>v1.2.1 You can now choose garment pictures, default icons or none for the menu icons (the default icons come with the tool and fill in where there's no picture, such as a preset with nothing on). New component icon.</li><li>v1.2.0 Replaced the lasso eraser with a push / pull / restore brush (✎). Rub a garment in the Scene view to push a spot that pokes out smoothly under the garment above, or pull it out (<kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pick the mode, <kbd>[</kbd> <kbd>]</kbd> the size). Spots erased with the v1.1.0 lasso still apply. The inspector now matches the shop's design.</li><li>v1.1.0 Rebuilt the layering. Lower garments now tuck smoothly inside upper ones (far fewer tears), only parts you can't see from any direction are cut, and swaying (PhysBone) parts are taken into account. Within the upper-wins distance (3 cm by default) the upper garment shows, like layers in an image editor. You can leave single garments out of the layering (⊘), and there's a lasso eraser (✎). Bags, pouches, books and accessories are left out automatically.</li><li>v1.0.1 Fixed clothes sometimes staying white when another tool, such as a recolour tool, colours them at upload.</li><li>v1.0.0 Released</li></ul>
   <h3>Contact</h3>
   <div class="contact"><span>BOOTH message / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="Copied">Copy</button></div>
 </section>
