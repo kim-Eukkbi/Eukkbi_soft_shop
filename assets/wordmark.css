@@ -46,3 +46,13 @@
     repeating-linear-gradient(-45deg, #2f2a30 0 .016em, transparent .016em .064em),
     linear-gradient(#9b949e, #9b949e);
 }
+
+/* leaving soul (Epic Soul Translator): a copy of the word in the product colour behind the letters, still attached at the
+   left end and lifted off at the right */
+.wm-soul { position: relative; display: inline-block; }
+.wm-soul-b { position: relative; }
+.wm-soul-g {
+  position: absolute; left: 0; top: 0; color: var(--wm); transform-origin: 0 82%;
+  transform: translate(.02em, -.03em) rotate(-3.4deg);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, .15) 0, #000 55%); mask-image: linear-gradient(to right, rgba(0, 0, 0, .15) 0, #000 55%);
+}

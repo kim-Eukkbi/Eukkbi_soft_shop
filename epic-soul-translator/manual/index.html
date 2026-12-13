@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="img/logo.png">
+<style>
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { margin: 0; }
+  img { max-width: 100%; }
+</style>
+<title>Epic Soul Translator Manual</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/wordmark.css">
+<script src="../../assets/site.js"></script>
+<style>
+  /* Epic Soul Translator's buyer manual (1.0.0, 2026-12-13), in the shop's web look: Shared/booth/brand/site.css, the
+     product wordmark, one accent. build-site.ps1 wraps this file in the page skeleton (it splits at the end of the
+     first style block) and points the brand links at /assets/, so the product colour is set here on :root. */
+  :root { --accent: #23a3c4; --accent-ink-d: #5fc4dd; --accent-ink-l: #11758f; }
+  .doc section > figure { margin: 24px 0; }
+  .doc .shot img { width: auto; max-width: 100%; }
+  .pair figcaption { margin-top: 8px; }
+  .quick { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .ui { font-weight: 500; color: var(--ink); background: var(--code); padding: 0.05em 0.4em; border-radius: 4px; }
+  .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0; }
+  .contact .id { font-family: ui-monospace, Consolas, "SF Mono", monospace; font-weight: 500; }
+  .contact .copy { font: inherit; font-size: 14px; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; cursor: pointer; }
+  .contact .copy:hover { border-color: var(--ink-3); }
+</style>
+</head>
+<body>
+<header class="site-bar">
+  <div data-wm="soul" data-style="a"></div>
+  <span class="kind"><span data-lang="ja">マニュアル</span><span data-lang="ko" hidden>설명서</span><span data-lang="en" hidden>Manual</span></span>
+  <div class="end">
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ja" aria-pressed="true">日本語</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+    </div>
+    <button data-theme-toggle></button>
+    <a class="shopname" href="../../">Eukkbi_Soft</a>
+  </div>
+</header>
+
+<div class="doc">
+  <aside class="toc">
+    <nav data-lang="ja" aria-label="目次">
+      <div class="h">目次</div>
+      <a href="#ja-install">導入</a>
+      <a href="#ja-play">変身のしかた</a>
+      <a href="#ja-app">OSCアプリ</a>
+      <a href="#ja-settings">設定</a>
+      <a href="#ja-own">自作の動きを入れる</a>
+      <a href="#ja-faq">よくある質問</a>
+      <a href="#ja-info">注意事項・お問い合わせ</a>
+    </nav>
+    <nav data-lang="ko" aria-label="목차" hidden>
+      <div class="h">목차</div>
+      <a href="#ko-install">설치</a>
+      <a href="#ko-play">변신하는 방법</a>
+      <a href="#ko-app">OSC 앱</a>
+      <a href="#ko-settings">설정</a>
+      <a href="#ko-own">직접 만든 동작 넣기</a>
+      <a href="#ko-faq">자주 묻는 질문</a>
+      <a href="#ko-info">주의사항·문의</a>
+    </nav>
+    <nav data-lang="en" aria-label="Contents" hidden>
+      <div class="h">Contents</div>
+      <a href="#en-install">Install</a>
+      <a href="#en-play">Changing in game</a>
+      <a href="#en-app">OSC app</a>
+      <a href="#en-settings">Settings</a>
+      <a href="#en-own">Your own motions</a>
+      <a href="#en-faq">FAQ</a>
+      <a href="#en-info">Notes and contact</a>
+    </nav>
+  </aside>
+  <main>
+    <article data-lang="ja">
+
+<section id="ja-top">
+  <h1>魂が抜けて、<br>目の前のアバターに入る。</h1>
+  <p class="sub">ふだんのアバターともう1体を、ひとつにまとめてアップロードするUnityツールです。ゲーム内メニューを押すと魂が体から抜け、前に現れたもう1体に入ると変身します。付属のOSCアプリを起動しておけば、目の高さもその子に合わせて変わります。</p>
+  <p class="req"><span>Unity 2022.3</span><span>VRChat SDK Avatars 3.10+</span><span>Modular Avatar 1.19+</span><span>PC 専用</span><span>OSCアプリ付属（Windows）</span></p>
+  <div class="quick" role="group" aria-label="使うまでの流れ"><div><span class="n">01</span>アバターを選んで <b>Tools › Eukkbi_Soft › Epic Soul Translator</b></div><div><span class="n">02</span>2体目のアバターを選ぶ</div><div><span class="n">03</span>いつも通りアップロード</div><div><span class="n">04</span>遊ぶときは <b>EpicSoulTranslatorOSC.exe</b> も起動</div></div>
+  <div class="pair">
+    <figure><div class="frame"><img src="img/main_out.png" alt="魂が抜けたところ" width="960" height="960" loading="lazy"></div><figcaption>メニューを押すと魂が抜け、2体目が出てきます（この写真は「帽子から出てくる」）。</figcaption></figure>
+    <figure><div class="frame"><img src="img/main_in.png" alt="2体目に入ったところ" width="960" height="960" loading="lazy"></div><figcaption>入ると変身。残っていた体は光になって消えます。</figcaption></figure>
+  </div>
+  <p class="cap">モデル：キプフェル（もち山金魚）、キプル（だーくみーと）。ポーズと表情は撮影用です。</p>
+</section>
+
+<section id="ja-install">
+  <h2>導入</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span>VCC（VRChat Creator Companion）で <b>Modular Avatar</b> 1.19 以上をプロジェクトに追加します。</span></li>
+    <li><span class="n">2</span><span>zip を展開し、unitypackage を Unity にドラッグしてインポートします。<code>Assets/Eukkbi_Soft/Epic_Soul_Translator</code> と、問い合わせ用の <code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code> ができます。</span></li>
+    <li><span class="n">3</span><span><code>EpicSoulTranslatorOSC.exe</code> は、あとで消したり動かしたりしない場所に置いてください。使い方は <a href="#ja-app">OSCアプリ</a> にあります。</span></li>
+    <li><span class="n">4</span><span>シーンに2体のアバターを置きます。メインのアバターを選んで <b>Tools › Eukkbi_Soft › Epic Soul Translator</b> を押すと、アバターの中に <code>Epic Soul Translator</code> オブジェクトができます。</span></li>
+    <li><span class="n">5</span><span>そのオブジェクトのインスペクターで2体目を選びます。シーンにいるアバターは一覧に出ます。プレハブをドラッグしても入ります。</span></li>
+    <li><span class="n">6</span><span>メインのアバターをいつも通りアップロードします。2体目を別にアップロードする必要はありません。</span></li>
+  </ol>
+  <p>2体目は、シーンで今着ている姿のまま入ります。元のアバターやプレハブには手を加えません。</p>
+  <p class="note"><b>使えるアバター</b>2体とも Humanoid で、VRC Avatar Descriptor が付いている必要があります。自分が利用できるアバターだけを使い、それぞれの利用規約に従ってください。</p>
+</section>
+
+<section id="ja-play">
+  <h2>変身のしかた</h2>
+  <p>先に <a href="#ja-app">OSCアプリ</a> を起動しておきます。前に2mほど空いた場所がやりやすいです。</p>
+  <ol class="steps">
+    <li><span class="n">1</span><span>円形メニューで <b>Expressions › Epic Soul › Epic Soul</b> を押します。2体目のメニューを持ってこないときは <b>Expressions › Epic Soul</b> がそのままスイッチです。</span></li>
+    <li><span class="n">2</span><span>魂が体から抜けて、前に2体目が現れます。元の体は目を閉じたまま、その場に残ります。</span></li>
+    <li><span class="n">3</span><span><b>PC</b> では、前の子のところまで歩いて入ります。<br><b>VR</b> では魂が右手に付き、自分の体は見えなくなります。その手で前の子に触れてください。</span></li>
+    <li><span class="n">4</span><span>画面が水色に包まれ、晴れたら変身は終わっています。</span></li>
+  </ol>
+  <p>歩いたり触れたりせずに入りたいときは、Unityの設定で <span class="ui">自動で入る</span> を選んでアップロードします。魂がひとりでに前の子へ飛んでいき、その子が自分のいる場所まで来て変身が終わります。前に立っている子のほうへ歩く必要がないので、狭い場所でも使えます。</p>
+  <p>戻るときも同じです。メニューをもう一度押すと、今度はメインのアバターが前に現れます。</p>
+  <p>途中でやめたくなったら、メニューをもう一度押すか、残っている元の体に入り直してください。前が壁で届かないときも、一度やめて向きを変えれば大丈夫です。</p>
+</section>
+
+<section id="ja-app">
+  <h2>OSCアプリ</h2>
+  <p>アバターの側からは、自分の目の高さを変えられません。そこで付属のWindowsアプリが、VRChat公式のOSC機能を使って目の高さを合わせます。<b>起動していないと姿だけが変わり、目の高さはそのままです。</b></p>
+  <ol class="steps">
+    <li><span class="n">1</span><span><code>EpicSoulTranslatorOSC.exe</code> をダブルクリックします。署名のないアプリなので、「WindowsによってPCが保護されました」と出ることがあります。そのときは <span class="ui">詳細情報</span> から <span class="ui">実行</span> を押してください。</span></li>
+    <li><span class="n">2</span><span>「VRChatを起動するたびに自動で接続しますか？」に <span class="ui">はい</span> と答えると、次からは自分で起動しなくて済みます。タスクバー右側の「^」の中で待ち、VRChatが始まるとつながります。</span></li>
+    <li><span class="n">3</span><span>VRChatの円形メニューで <b>Options › OSC › Enabled</b> をオンにします。</span></li>
+    <li><span class="n">4</span><span>アプリの画面が「メインのアバター」になったら準備完了です。</span></li>
+  </ol>
+  <div class="pair">
+    <figure><div class="frame"><img src="img/app_main_ja.png" alt="変身する前のアプリの画面" width="960" height="682" loading="lazy"></div><figcaption>つながったところ。</figcaption></figure>
+    <figure><div class="frame"><img src="img/app_second_ja.png" alt="変身したあとのアプリの画面" width="960" height="682" loading="lazy"></div><figcaption>変身中は、前と今の目の高さが出ます。</figcaption></figure>
+  </div>
+  <h3>アプリの表示とやること</h3>
+  <table>
+    <thead><tr><th>表示</th><th>やること</th></tr></thead>
+    <tbody>
+      <tr><td>VRChatを待っています</td><td>VRChatを起動すれば自動でつながります。</td></tr>
+      <tr><td>VRChatに接続しています</td><td>ワールドに入っても変わらなければ、Options › OSC › Enabled をオンにします。</td></tr>
+      <tr><td>接続しました</td><td>今着ているアバターには Epic Soul Translator が入っていません。入っているはずなら Options › OSC › Reset Config を押してください。</td></tr>
+      <tr><td>大きさを変えられないワールドです</td><td>ワールドの設定なので、ここでは姿だけが変わります。</td></tr>
+    </tbody>
+  </table>
+  <p>アプリを起動し忘れていると、インスペクターの上と、アップロードのあとに出る小さなウィンドウでお知らせします。<span class="ui">起動する</span> を押せばそのまま起動できます。</p>
+  <p>アプリの通信はこのPCの中だけで、外には何も送りません。使うのをやめるときや新しい版に入れ替えるときは、自動接続のスイッチをオフにして <span class="ui">終了</span> を押してから、exe を消すか置き換えてください。</p>
+</section>
+
+<section id="ja-settings">
+  <h2>設定</h2>
+  <p>保存ボタンはありません。変えた設定は次のアップロードにそのまま入ります。言語は右上で切り替えられます。変身についての設定は <span class="ui">変身</span> タブ、ゲーム内メニューと問い合わせは <span class="ui">オプション</span> タブにあります。</p>
+  <figure><div class="shot"><img src="img/insp_top_ja.png" alt="2体のアバターと、一緒に持ってくるもの" width="472" height="650" loading="lazy"></div></figure>
+  <h3>一緒に持ってくるもの</h3>
+  <ul>
+    <li><span class="ui">MA で着せた服とギミック</span>　オフにすると、Modular Avatar で着せた服を除いた元の姿だけが入ります。</li>
+    <li><span class="ui">表情・リップシンク・まばたき</span>　変身中は、手の形で出す表情も2体目のものになります。</li>
+    <li><span class="ui">Expression メニュー</span>　2体目のメニューを Epic Soul の中に入れます。使う同期ビットの数が表示されます。</li>
+  </ul>
+  <h3>変身のしかた</h3>
+  <figure><div class="shot"><img src="img/insp_change_ja.png" alt="4つの場面の設定" width="472" height="901" loading="lazy"></div><figcaption>場面を押すと、動きのプレビューと選択肢が開きます。</figcaption></figure>
+  <p>行きと帰りで、魂が抜けるときと相手が現れるときの4つの場面があります。それぞれ動きときらめきを選べます。</p>
+  <ul>
+    <li>魂が抜けるとき：横へぽんっ、頭の上へふわり、ぐるっと一周</li>
+    <li>前に現れるとき：光に包まれて、空から落ちてくる、ぽんっと大きくなる、くるくる回りながら、帽子から出てくる（2体目だけ）</li>
+    <li>きらめき：星、ハート、花びら、泡、なし</li>
+    <li><span class="ui">自分のエフェクト</span> にプレハブを入れると、その場面でオンになります。パーティクルや小物、音を入れられます。</li>
+  </ul>
+  <p>入り方は <span class="ui">触れて入る</span> と <span class="ui">自動で入る</span> の2つから選べます。「自動で入る」では、メニューを押してから変身が終わるまで約2.4秒です（動きによって少し変わります）。<span class="ui">前に立つアバターに入る</span> 自体をオフにすると、メニューを押したその場ですぐ変わります。</p>
+  <h3>体型と目の高さ</h3>
+  <figure><div class="shot"><img src="img/insp_rest_ja.png" alt="体型と目の高さの設定" width="472" height="271" loading="lazy"></div></figure>
+  <ul>
+    <li><span class="ui">2体目の体型に変える</span>　腕や脚、胴の長さも2体目に合わせます。オフにすると、2体目がメインの骨格に合わせて伸び縮みします。</li>
+    <li><span class="ui">指の長さも変える</span>　Constraint を最大20個追加で使います。</li>
+    <li><b>目の高さ</b>　変身で目の高さがどう変わるかと、OSCアプリが起動中かどうかが出ます。</li>
+  </ul>
+  <h3>ゲーム内メニュー（オプションタブ）</h3>
+  <figure><div class="shot"><img src="img/insp_menu_ja.png" alt="オプションタブのゲーム内メニュー" width="472" height="271" loading="lazy"></div></figure>
+  <ul>
+    <li><span class="ui">メニュー名</span>　ゲーム内メニューに出る名前です。</li>
+    <li><span class="ui">メニューの場所</span>　変身メニューを入れる場所です。<span class="ui">場所を選ぶ</span> を押すと、ゲームと同じ円形メニューが開きます。入れたいメニューまで進んで <span class="ui">このメニューに入れる</span> を押してください。何番目に置くかも、ドラッグか ◀ ▶ で変えられます。選ばなければ一番上に入ります。</li>
+    <li><b>同期ビット</b>　アバター全体の256ビットのうち、どれだけ使うかが出ます。</li>
+  </ul>
+</section>
+
+<section id="ja-own">
+  <h2>自作の動きを入れる</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span>変えたい場面を開き、作りたいものに近い動きを選んで <span class="ui">この動きを直して自作する</span> を押します。アバターの横に作業台が出て、Animation ウィンドウが開きます。</span></li>
+    <li><span class="n">2</span><span>Animation ウィンドウの赤い録画ボタンを押し、時間を動かしながら作業台のオブジェクトを動かします。</span></li>
+    <li><span class="n">3</span><span>パーティクルや小物、音は <code>Effect</code> の中に入れます。これも動かせます。</span></li>
+    <li><span class="n">4</span><span>インスペクターで <span class="ui">保存して閉じる</span> を押します。ファイルは <code>Assets/EpicSoul_Animations/</code> に残るので、ほかの場面でも使えます。</span></li>
+  </ol>
+  <table>
+    <thead><tr><th>オブジェクト</th><th>中身</th><th>出てくる場面</th></tr></thead>
+    <tbody>
+      <tr><td><code>Avatar</code></td><td>前に現れるアバター。位置・回転・大きさを動かせます。</td><td>現れるとき</td></tr>
+      <tr><td><code>Avatar/Body</code></td><td>その体。Mesh Renderer をオン・オフできます。</td><td>現れるとき</td></tr>
+      <tr><td><code>Avatar/Light</code></td><td>光でできた体。マテリアルの Low と High で、見える高さを決めます。</td><td>現れるとき</td></tr>
+      <tr><td><code>Soul</code></td><td>抜けた魂。</td><td>抜けるとき</td></tr>
+      <tr><td><code>Left</code></td><td>その場に残る体。</td><td>すべて</td></tr>
+      <tr><td><code>Left/Hat</code></td><td>帽子。「帽子から出てくる」を元にしたとき。</td><td>2体目が現れるとき</td></tr>
+      <tr><td><code>Stars</code></td><td>きらめき。オンにした瞬間にはじけます。</td><td>すべて</td></tr>
+      <tr><td><code>Effect</code></td><td>自分のパーティクル、小物、音。</td><td>すべて</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>オブジェクトの名前は変えないでください。</li>
+    <li><code>Avatar</code> は、最後に元の位置（0, 0, 0）と元の大きさに戻してください。その場所に入るからです。</li>
+    <li>現れる動きが終わるまで中に入れないので、2秒以内がおすすめです。</li>
+    <li>前に立つ体はまるごと動くだけで、手足にポーズは付けられません。</li>
+  </ul>
+</section>
+
+<section id="ja-faq">
+  <h2>よくある質問</h2>
+  <details><summary>姿は変わるのに、目の高さが変わりません。</summary><p>アプリが起動しているか、VRChatの Options › OSC › Enabled がオンかを確かめてください。アバターをアップロードし直したあとなら、Options › OSC › Reset Config も押します。大きさの変更を止めているワールドでは変わりません。</p></details>
+  <details><summary>OSCアプリを使っても大丈夫ですか？</summary><p>VRChatが公式に用意しているOSC機能だけを使います。ゲームのファイルやメモリには触れません。</p></details>
+  <details><summary>変身したら、下を向いても自分の体が見えません。</summary><p>体全体が頭のボーンに付いているアバター（キプルなど）で起きます。VRChatは本人の画面で頭を隠すので、体まで一緒に隠れます。鏡やほかの人からは見えています。</p></details>
+  <details><summary>256ビットを超えてアップロードできません。</summary><p><span class="ui">Expression メニュー</span> をオフにすると、2体目のメニューの分だけ減ります。減る数はインスペクターに出ます。</p></details>
+  <details><summary>前に立つ体が、さっきまで着ていた服と違います。</summary><p>残る体と前に現れる体は、アップロードしたときの姿の写しです。ゲーム内メニューで着替えた服には付いてきません。変身したあとの体は着替えたとおりになります。</p></details>
+  <details><summary>フルトラッキングでも使えますか？</summary><p>フルトラッキングも考えて作っていますが、実機ではまだ試せていません。体型が変わるので、足がずれたら変身後にもう一度キャリブレーションしてください。</p></details>
+  <details><summary>ゲーム内で Epic Soul のメニューが見つかりません。</summary><p>メニューの場所を変えた場合は、選んだメニューの中にあります。メニューが8個でいっぱいのときは、Modular Avatar が作る「More」の中に入ることもあります。</p></details>
+  <details><summary>2体目のギミックは全部動きますか？</summary><p>服、表情、メニューのギミックは持ってきます。2体目の Action レイヤーと Gesture レイヤーは入りません。専用のダンスや座り方はメインのアバターのものになります。</p></details>
+  <details><summary>exe を別のフォルダに動かしたら、自動で起動しなくなりました。</summary><p>動かした先で一度起動してください。もう一度質問が出るので「はい」を選べば直ります。</p></details>
+</section>
+
+<section id="ja-info">
+  <h2>注意事項・お問い合わせ</h2>
+  <ul>
+    <li>アップロードするアバターは2体分の重さになり、パフォーマンスランクも2体分で数えられます。軽いアバターどうしがおすすめです。</li>
+    <li>PC向けアップロード専用です。Quest・Android には対応していません。</li>
+    <li>ゲーム内で試したのは、デスクトップで歩いて入る変身です。VRで手を触れて入る操作と「自動で入る」は、まだUnityの中でしか試せていません。</li>
+    <li>1つのアバターに1つまで使えます。</li>
+    <li>本商品の使用によって生じたトラブルについて、作者は責任を負いかねます。</li>
+    <li>利用規約：<a href="../terms/">Epic Soul Translator 利用規約</a></li>
+  </ul>
+  <h3>アップデート</h3>
+  <p><code>Assets/Eukkbi_Soft/Epic_Soul_Translator</code> フォルダを削除してから、新しい unitypackage をインポートしてください。アバターの設定と <code>Assets/EpicSoul_Animations</code> に作った動きは残ります。</p>
+  <h3>うまく動かないとき</h3>
+  <figure><div class="shot"><img src="img/insp_help_ja.png" alt="困ったときのボタン" width="472" height="184" loading="lazy"></div></figure>
+  <ol class="steps">
+    <li><span class="n">1</span><span>インスペクターの <span class="ui">オプション</span> タブで <span class="ui">診断情報を見る・送る</span> を押します。アバターとこのツールの設定が集まるので、内容を確かめてから送信してください。同意して押したときだけ送られます。</span></li>
+    <li><span class="n">2</span><span>表示された受付番号を、BOOTHのメッセージか Discord でお知らせください。</span></li>
+    <li><span class="n">3</span><span>目の高さの問題なら、アプリの <span class="ui">ログを開く</span> で出るファイルも一緒に送ってください。ログにはアバターIDの先頭や目の高さ、ポート番号などが残ります。VRChatのアカウント情報は入りません。</span></li>
+  </ol>
+  <h3>更新履歴</h3>
+  <ul><li>v1.0.0 公開</li></ul>
+  <h3>お問い合わせ</h3>
+  <div class="contact"><span>BOOTH のメッセージ / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="コピーしました">コピー</button></div>
+</section>
+
+    </article>
+    <article data-lang="ko" hidden>
+
+<section id="ko-top">
+  <h1>영혼이 빠져나와 앞에 선 아바타에 들어가요.</h1>
+  <p class="sub">평소 쓰는 아바타에 다른 아바타 하나를 더해서 한 번에 업로드하는 Unity 도구예요. 게임 메뉴를 누르면 영혼이 몸에서 빠져나오고, 앞에 나타난 두 번째 아바타에 들어가면 변신해요. 상품에 들어 있는 OSC 앱을 켜 두면 눈높이도 같이 바뀌어요.</p>
+  <p class="req"><span>Unity 2022.3</span><span>VRChat SDK Avatars 3.10+</span><span>Modular Avatar 1.19+</span><span>PC 전용</span><span>OSC 앱 포함 (Windows)</span></p>
+  <div class="quick" role="group" aria-label="쓰는 순서"><div><span class="n">01</span>아바타를 고르고 <b>Tools › Eukkbi_Soft › Epic Soul Translator</b></div><div><span class="n">02</span>두 번째 아바타 고르기</div><div><span class="n">03</span>평소처럼 업로드</div><div><span class="n">04</span>게임할 때는 <b>EpicSoulTranslatorOSC.exe</b>도 켜기</div></div>
+  <div class="pair">
+    <figure><div class="frame"><img src="img/main_out.png" alt="영혼이 빠져나온 모습" width="960" height="960" loading="lazy"></div><figcaption>메뉴를 누르면 영혼이 빠져나오고 두 번째 아바타가 나타나요 (사진은 "모자에서 나오기").</figcaption></figure>
+    <figure><div class="frame"><img src="img/main_in.png" alt="두 번째 아바타에 들어간 모습" width="960" height="960" loading="lazy"></div><figcaption>들어가면 변신 끝. 남아 있던 몸은 빛이 되어 사라져요.</figcaption></figure>
+  </div>
+  <p class="cap">모델: 키펠(もち山金魚), 키풀(だーくみーと). 포즈와 표정은 촬영용이에요.</p>
+</section>
+
+<section id="ko-install">
+  <h2>설치</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span>VCC(VRChat Creator Companion)로 프로젝트에 <b>Modular Avatar</b> 1.19 이상을 추가해요.</span></li>
+    <li><span class="n">2</span><span>zip을 풀고 unitypackage를 Unity에 끌어다 놓아 임포트해요. <code>Assets/Eukkbi_Soft/Epic_Soul_Translator</code>와 문의할 때 쓰는 <code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>가 생겨요.</span></li>
+    <li><span class="n">3</span><span><code>EpicSoulTranslatorOSC.exe</code>는 나중에 지우거나 옮기지 않을 폴더에 두세요. 쓰는 방법은 <a href="#ko-app">OSC 앱</a>에 있어요.</span></li>
+    <li><span class="n">4</span><span>씬에 아바타 둘을 올려요. 기본 아바타를 고르고 <b>Tools › Eukkbi_Soft › Epic Soul Translator</b>를 누르면 아바타 안에 <code>Epic Soul Translator</code> 오브젝트가 생겨요.</span></li>
+    <li><span class="n">5</span><span>그 오브젝트의 인스펙터에서 두 번째 아바타를 골라요. 씬에 있는 아바타는 목록에 나오고, 프리팹을 끌어다 놓아도 돼요.</span></li>
+    <li><span class="n">6</span><span>기본 아바타를 평소처럼 업로드해요. 두 번째 아바타는 따로 올리지 않아도 돼요.</span></li>
+  </ol>
+  <p>두 번째 아바타는 지금 씬에서 입고 있는 모습 그대로 들어가요. 원본 아바타와 프리팹은 건드리지 않아요.</p>
+  <p class="note"><b>쓸 수 있는 아바타</b>둘 다 Humanoid이고 VRC Avatar Descriptor가 붙어 있어야 해요. 본인이 가진 아바타만 넣고, 각 아바타의 이용 약관을 지켜 주세요.</p>
+</section>
+
+<section id="ko-play">
+  <h2>변신하는 방법</h2>
+  <p>먼저 <a href="#ko-app">OSC 앱</a>을 켜 두세요. 앞이 2 m쯤 비어 있는 곳이 편해요.</p>
+  <ol class="steps">
+    <li><span class="n">1</span><span>원형 메뉴에서 <b>Expressions › Epic Soul › Epic Soul</b>을 눌러요. 두 번째 아바타의 메뉴를 안 가져왔다면 <b>Expressions › Epic Soul</b>이 바로 스위치예요.</span></li>
+    <li><span class="n">2</span><span>영혼이 몸에서 빠져나오고 앞에 두 번째 아바타가 나타나요. 원래 몸은 눈을 감은 채 그 자리에 남아요.</span></li>
+    <li><span class="n">3</span><span><b>PC</b>에서는 앞에 선 아바타까지 걸어서 들어가요.<br><b>VR</b>에서는 영혼이 오른손에 붙고 내 몸은 안 보여요. 그 손으로 앞에 선 아바타를 건드리세요.</span></li>
+    <li><span class="n">4</span><span>화면이 하늘색으로 덮였다가 걷히면 변신이 끝나 있어요.</span></li>
+  </ol>
+  <p>걷거나 건드리지 않고 들어가고 싶으면 Unity 설정에서 <span class="ui">자동으로 들어가기</span>를 고르고 업로드하세요. 영혼이 알아서 앞에 선 아바타로 날아가고, 그 아바타가 내가 서 있는 자리로 와서 변신이 끝나요. 앞으로 걸어갈 필요가 없어서 좁은 곳에서도 쓰기 편해요.</p>
+  <p>돌아올 때도 똑같아요. 메뉴를 다시 누르면 이번에는 기본 아바타가 앞에 나타나요.</p>
+  <p>도중에 그만두고 싶으면 메뉴를 다시 누르거나 남아 있는 원래 몸에 다시 들어가세요. 앞이 벽이라 닿지 않을 때도 한 번 그만두고 방향을 바꾸면 돼요.</p>
+</section>
+
+<section id="ko-app">
+  <h2>OSC 앱</h2>
+  <p>아바타 쪽에서는 내 눈높이를 바꿀 수 없어요. 그래서 같이 들어 있는 Windows 앱이 VRChat의 공식 OSC 기능으로 눈높이를 맞춰요. <b>앱이 꺼져 있으면 모습만 바뀌고 눈높이는 그대로예요.</b></p>
+  <ol class="steps">
+    <li><span class="n">1</span><span><code>EpicSoulTranslatorOSC.exe</code>를 더블클릭해요. 서명이 없는 앱이라 "Windows의 PC 보호" 창이 뜰 수 있어요. 그때는 <span class="ui">추가 정보</span>를 누르고 <span class="ui">실행</span>을 누르세요.</span></li>
+    <li><span class="n">2</span><span>"VRChat을 켤 때마다 자동으로 연결할까요?"에 <span class="ui">예</span>를 누르면 다음부터는 직접 켜지 않아도 돼요. 작업 표시줄 오른쪽 ^ 안에서 기다리다가 VRChat이 켜지면 연결돼요.</span></li>
+    <li><span class="n">3</span><span>VRChat 원형 메뉴에서 <b>Options › OSC › Enabled</b>를 켜요.</span></li>
+    <li><span class="n">4</span><span>앱 화면이 "기본 아바타"로 바뀌면 준비가 끝난 거예요.</span></li>
+  </ol>
+  <div class="pair">
+    <figure><div class="frame"><img src="img/app_main_ko.png" alt="변신하기 전의 앱 화면" width="960" height="682" loading="lazy"></div><figcaption>연결된 모습.</figcaption></figure>
+    <figure><div class="frame"><img src="img/app_second_ko.png" alt="변신한 뒤의 앱 화면" width="960" height="682" loading="lazy"></div><figcaption>변신 중에는 전과 지금의 눈높이가 같이 나와요.</figcaption></figure>
+  </div>
+  <h3>앱에 나오는 말과 할 일</h3>
+  <table>
+    <thead><tr><th>화면</th><th>할 일</th></tr></thead>
+    <tbody>
+      <tr><td>VRChat을 기다리고 있어요</td><td>VRChat을 켜면 저절로 연결돼요.</td></tr>
+      <tr><td>VRChat에 연결하고 있어요</td><td>월드에 들어간 뒤에도 그대로면 Options › OSC › Enabled를 켜 주세요.</td></tr>
+      <tr><td>연결됐어요</td><td>지금 입은 아바타에는 에픽 소울 트랜슬레이터가 없다는 뜻이에요. 넣은 아바타인데도 이렇게 나오면 Options › OSC › Reset Config를 누르세요.</td></tr>
+      <tr><td>이 월드에서는 크기를 못 바꿔요</td><td>월드 설정이라 여기서는 모습만 바뀌어요.</td></tr>
+    </tbody>
+  </table>
+  <p>깜빡하고 앱을 안 켰을 때는 인스펙터 맨 위와 업로드 뒤에 뜨는 작은 창에서 알려 줘요. <span class="ui">앱 켜기</span>를 누르면 거기서 바로 켜져요.</p>
+  <p>앱은 이 PC 안에서만 통신하고 밖으로는 아무것도 보내지 않아요. 그만 쓰거나 새 버전으로 바꿀 때는 자동 연결 스위치를 끄고 <span class="ui">종료</span>를 누른 다음 exe를 지우거나 바꾸세요.</p>
+</section>
+
+<section id="ko-settings">
+  <h2>설정</h2>
+  <p>저장 버튼은 없어요. 바꾼 설정은 다음 업로드에 그대로 들어가요. 언어는 오른쪽 위에서 바꿔요. 변신에 관한 설정은 <span class="ui">변신</span> 탭에, 인게임 메뉴와 문의는 <span class="ui">옵션</span> 탭에 있어요.</p>
+  <figure><div class="shot"><img src="img/insp_top_ko.png" alt="아바타 둘과 같이 가져올 것" width="472" height="650" loading="lazy"></div></figure>
+  <h3>같이 가져올 것</h3>
+  <ul>
+    <li><span class="ui">MA로 입힌 옷과 기믹</span> 끄면 Modular Avatar로 입힌 옷은 빼고 아바타 원래 모습만 들어가요.</li>
+    <li><span class="ui">표정, 립싱크, 눈 깜빡임</span> 변신한 동안에는 손 모양으로 짓는 표정도 두 번째 아바타 것으로 나와요.</li>
+    <li><span class="ui">Expression 메뉴</span> 두 번째 아바타의 메뉴를 Epic Soul 안에 넣어요. 동기화 비트를 얼마나 쓰는지도 나와요.</li>
+  </ul>
+  <h3>변신 방법</h3>
+  <figure><div class="shot"><img src="img/insp_change_ko.png" alt="네 장면의 설정" width="472" height="901" loading="lazy"></div><figcaption>장면을 누르면 움직이는 미리 보기와 고를 것들이 열려요.</figcaption></figure>
+  <p>영혼이 나올 때부터 다시 돌아올 때까지 장면이 네 개 있어요. 장면마다 동작과 반짝임을 골라요.</p>
+  <ul>
+    <li>영혼이 나올 때: 옆으로 톡, 머리 위로 둥실, 한 바퀴 돌아서</li>
+    <li>앞에 나타날 때: 빛으로 차오르기, 하늘에서 떨어지기, 퐁 하고 커지기, 빙글 돌며 나오기, 모자에서 나오기(두 번째 아바타만)</li>
+    <li>반짝임: 별, 하트, 꽃잎, 거품, 없음</li>
+    <li><span class="ui">내 이펙트</span>에 프리팹을 넣으면 그 장면에서 켜져요. 파티클이나 소품, 소리를 넣을 수 있어요.</li>
+  </ul>
+  <p>들어가는 방식은 <span class="ui">닿아서 들어가기</span>와 <span class="ui">자동으로 들어가기</span> 중에서 골라요. 자동으로 하면 메뉴를 누르고 변신이 끝날 때까지 2.4초쯤 걸려요(동작에 따라 조금 달라요). <span class="ui">앞에 선 아바타에 들어가기</span>를 아예 끄면 메뉴를 누른 자리에서 바로 바뀌어요.</p>
+  <h3>체형과 눈높이</h3>
+  <figure><div class="shot"><img src="img/insp_rest_ko.png" alt="체형과 눈높이 설정" width="472" height="271" loading="lazy"></div></figure>
+  <ul>
+    <li><span class="ui">두 번째 아바타 체형으로 바꾸기</span> 팔다리와 몸통 길이도 두 번째 아바타에 맞춰요. 끄면 두 번째 아바타가 기본 아바타의 뼈대에 맞춰 늘어나거나 줄어요.</li>
+    <li><span class="ui">손가락 길이도 바꾸기</span> Constraint를 최대 20개 더 써요.</li>
+    <li><b>눈높이</b> 변신하면 눈높이가 얼마나 바뀌는지, OSC 앱이 켜져 있는지 보여 줘요.</li>
+  </ul>
+  <h3>인게임 메뉴 (옵션 탭)</h3>
+  <figure><div class="shot"><img src="img/insp_menu_ko.png" alt="옵션 탭의 인게임 메뉴 설정" width="472" height="271" loading="lazy"></div></figure>
+  <ul>
+    <li><span class="ui">메뉴 이름</span> 게임 안 메뉴에 나오는 이름이에요.</li>
+    <li><span class="ui">메뉴 위치</span> 변신 메뉴가 들어갈 곳이에요. <span class="ui">위치 고르기</span>를 누르면 게임과 똑같이 생긴 원형 메뉴가 열려요. 넣고 싶은 메뉴로 들어가서 <span class="ui">이 메뉴에 넣기</span>를 누르세요. 몇 번째 칸에 둘지도 끌어다 놓거나 ◀ ▶로 바꿀 수 있어요. 고르지 않으면 맨 위에 들어가요.</li>
+    <li><b>동기화 비트</b> 아바타 전체 256비트 가운데 얼마나 쓰는지 보여 줘요.</li>
+  </ul>
+</section>
+
+<section id="ko-own">
+  <h2>직접 만든 동작 넣기</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span>바꿀 장면을 열고 만들려는 것과 비슷한 동작을 고른 다음 <span class="ui">이 동작을 고쳐서 내 것으로 만들기</span>를 눌러요. 아바타 옆에 작업대가 놓이고 Animation 창이 열려요.</span></li>
+    <li><span class="n">2</span><span>Animation 창의 빨간 녹화 버튼을 누르고 시간을 옮겨 가며 작업대의 오브젝트를 움직여요.</span></li>
+    <li><span class="n">3</span><span>파티클이나 소품, 소리는 <code>Effect</code> 안에 넣어요. 이것도 움직일 수 있어요.</span></li>
+    <li><span class="n">4</span><span>인스펙터에서 <span class="ui">저장하고 닫기</span>를 눌러요. 파일은 <code>Assets/EpicSoul_Animations/</code>에 남아서 다른 장면에도 쓸 수 있어요.</span></li>
+  </ol>
+  <table>
+    <thead><tr><th>오브젝트</th><th>무엇</th><th>나오는 장면</th></tr></thead>
+    <tbody>
+      <tr><td><code>Avatar</code></td><td>앞에 나타나는 아바타. 위치, 회전, 크기를 움직여요.</td><td>나타날 때</td></tr>
+      <tr><td><code>Avatar/Body</code></td><td>그 몸. Mesh Renderer를 켜고 끌 수 있어요.</td><td>나타날 때</td></tr>
+      <tr><td><code>Avatar/Light</code></td><td>빛으로 된 몸. 머티리얼의 Low와 High로 보이는 높이를 정해요.</td><td>나타날 때</td></tr>
+      <tr><td><code>Soul</code></td><td>빠져나온 영혼.</td><td>영혼이 나올 때</td></tr>
+      <tr><td><code>Left</code></td><td>그 자리에 남는 몸.</td><td>전부</td></tr>
+      <tr><td><code>Left/Hat</code></td><td>모자. "모자에서 나오기"를 바탕으로 만들 때만 있어요.</td><td>두 번째 아바타가 나타날 때</td></tr>
+      <tr><td><code>Stars</code></td><td>반짝임. 켜는 순간 터져요.</td><td>전부</td></tr>
+      <tr><td><code>Effect</code></td><td>내 파티클, 소품, 소리.</td><td>전부</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>오브젝트 이름은 바꾸지 마세요.</li>
+    <li><code>Avatar</code>는 끝날 때 처음 자리(0, 0, 0)에 원래 크기로 돌아와 있어야 해요. 그 자리로 들어가거든요.</li>
+    <li>나타나는 동작이 끝나야 들어갈 수 있으니 2초 안쪽이 좋아요.</li>
+    <li>앞에 서는 몸은 통째로만 움직여요. 팔다리에 포즈를 줄 수는 없어요.</li>
+  </ul>
+</section>
+
+<section id="ko-faq">
+  <h2>자주 묻는 질문</h2>
+  <details><summary>모습은 바뀌는데 눈높이가 안 바뀌어요.</summary><p>앱이 켜져 있는지, VRChat의 Options › OSC › Enabled가 켜져 있는지 확인해 주세요. 아바타를 다시 업로드한 뒤라면 Options › OSC › Reset Config도 누르세요. 크기 변경을 막아 둔 월드에서는 안 바뀌어요.</p></details>
+  <details><summary>OSC 앱을 써도 괜찮나요?</summary><p>VRChat이 공식으로 제공하는 OSC 기능만 써요. 게임 파일이나 메모리는 건드리지 않아요.</p></details>
+  <details><summary>변신하고 아래를 보면 내 몸이 안 보여요.</summary><p>몸 전체가 머리 뼈에 붙어 있는 아바타(키풀 등)에서 그래요. VRChat이 본인 화면에서 머리를 감추는데 몸까지 같이 감춰지거든요. 거울과 다른 사람 화면에는 보여요.</p></details>
+  <details><summary>256비트를 넘어서 업로드가 안 돼요.</summary><p><span class="ui">Expression 메뉴</span>를 끄면 두 번째 아바타의 메뉴가 쓰는 만큼 줄어요. 얼마나 줄어드는지는 인스펙터에 나와요.</p></details>
+  <details><summary>앞에 선 몸이 방금까지 입던 옷과 달라요.</summary><p>남는 몸과 앞에 나타나는 몸은 업로드할 때의 모습을 본뜬 거예요. 게임 안 메뉴로 갈아입은 옷은 따라가지 않아요. 변신한 뒤의 몸은 갈아입은 그대로예요.</p></details>
+  <details><summary>풀트래킹에서도 쓸 수 있나요?</summary><p>풀트래킹도 생각해서 만들었지만 실제 장비로는 아직 테스트하지 못했어요. 체형이 바뀌니까 발이 어긋나면 변신한 뒤 캘리브레이션을 다시 해 주세요.</p></details>
+  <details><summary>게임에서 Epic Soul 메뉴를 못 찾겠어요.</summary><p>메뉴 위치를 바꿨다면 그때 고른 메뉴 안에 있어요. 메뉴가 8칸까지 꽉 차 있으면 Modular Avatar가 만드는 "More" 안으로 들어가기도 해요.</p></details>
+  <details><summary>두 번째 아바타의 기믹이 전부 움직이나요?</summary><p>옷과 표정, 메뉴에 딸린 기믹은 가져와요. 두 번째 아바타의 Action 레이어와 Gesture 레이어는 따라오지 않아요. 춤이나 앉는 자세는 기본 아바타 것으로 나와요.</p></details>
+  <details><summary>exe를 다른 폴더로 옮겼더니 저절로 안 켜져요.</summary><p>옮긴 곳에서 한 번 실행하고, 질문이 다시 뜨면 "예"를 눌러 주세요.</p></details>
+</section>
+
+<section id="ko-info">
+  <h2>주의사항·문의</h2>
+  <ul>
+    <li>아바타 두 개만큼 무거워지고 퍼포먼스 랭크도 둘을 합쳐서 나와요. 가벼운 아바타끼리 쓰는 걸 추천해요.</li>
+    <li>PC 업로드 전용이에요. Quest와 Android는 지원하지 않아요.</li>
+    <li>게임에서 테스트한 건 데스크톱에서 걸어서 들어가는 변신이에요. VR에서 손으로 건드려 들어가기와 자동으로 들어가기는 아직 Unity 안에서만 테스트했어요.</li>
+    <li>아바타 하나에 하나만 쓸 수 있어요.</li>
+    <li>이 상품을 쓰다가 생긴 문제는 제작자가 책임지지 않아요.</li>
+    <li>이용 약관: <a href="../terms/">Epic Soul Translator 이용 약관</a></li>
+  </ul>
+  <h3>업데이트</h3>
+  <p><code>Assets/Eukkbi_Soft/Epic_Soul_Translator</code> 폴더를 지운 다음 새 unitypackage를 임포트하세요. 아바타에 해 둔 설정과 <code>Assets/EpicSoul_Animations</code>에 만든 동작은 그대로 남아요.</p>
+  <h3>잘 안 될 때</h3>
+  <figure><div class="shot"><img src="img/insp_help_ko.png" alt="문제가 생겼을 때 쓰는 버튼" width="472" height="184" loading="lazy"></div></figure>
+  <ol class="steps">
+    <li><span class="n">1</span><span>인스펙터의 <span class="ui">옵션</span> 탭에서 <span class="ui">진단 정보 보기·보내기</span>를 누르세요. 아바타와 이 도구의 설정이 모이니까 내용을 확인한 뒤 보내 주시면 돼요. 동의하고 눌렀을 때만 전송돼요.</span></li>
+    <li><span class="n">2</span><span>화면에 나온 접수 번호를 BOOTH 메시지나 Discord로 알려 주세요.</span></li>
+    <li><span class="n">3</span><span>눈높이 문제라면 앱의 <span class="ui">로그 열기</span>로 나오는 파일도 같이 보내 주세요. 로그에는 아바타 ID 앞부분, 눈높이, 포트 번호 같은 것이 남아요. VRChat 계정 정보는 없어요.</span></li>
+  </ol>
+  <h3>업데이트 이력</h3>
+  <ul><li>v1.0.0 출시</li></ul>
+  <h3>문의</h3>
+  <div class="contact"><span>BOOTH 메시지 / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="복사했어요">복사</button></div>
+</section>
+
+    </article>
+    <article data-lang="en" hidden>
+
+<section id="en-top">
+  <h1>Leave your body and walk into the avatar in front of you.</h1>
+  <p class="sub">This Unity tool uploads your usual avatar and a second one as a single avatar. Press the in-game menu and your soul comes out of your body while the second avatar appears in front of you. Go in, and you've changed. Keep the bundled OSC app running and your eye height changes to match.</p>
+  <p class="req"><span>Unity 2022.3</span><span>VRChat SDK Avatars 3.10+</span><span>Modular Avatar 1.19+</span><span>PC only</span><span>OSC app included (Windows)</span></p>
+  <div class="quick" role="group" aria-label="How it goes"><div><span class="n">01</span>Select your avatar, then <b>Tools › Eukkbi_Soft › Epic Soul Translator</b></div><div><span class="n">02</span>Pick the second avatar</div><div><span class="n">03</span>Upload as usual</div><div><span class="n">04</span>Run <b>EpicSoulTranslatorOSC.exe</b> while you play</div></div>
+  <div class="pair">
+    <figure><div class="frame"><img src="img/main_out.png" alt="The soul has come out" width="960" height="960" loading="lazy"></div><figcaption>Press the menu: your soul comes out and the second avatar appears (shown here with "Out of the hat").</figcaption></figure>
+    <figure><div class="frame"><img src="img/main_in.png" alt="Inside the second avatar" width="960" height="960" loading="lazy"></div><figcaption>Go in and you've changed. The body you left turns to light and is gone.</figcaption></figure>
+  </div>
+  <p class="cap">Models: Kipfel (もち山金魚) and Kipul (だーくみーと). Poses and expressions were made for the pictures.</p>
+</section>
+
+<section id="en-install">
+  <h2>Install</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span>Add <b>Modular Avatar</b> 1.19 or later to your project with the VCC (VRChat Creator Companion).</span></li>
+    <li><span class="n">2</span><span>Unzip the download and drag the unitypackage into Unity. You get <code>Assets/Eukkbi_Soft/Epic_Soul_Translator</code>, plus <code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code> for support requests.</span></li>
+    <li><span class="n">3</span><span>Put <code>EpicSoulTranslatorOSC.exe</code> in a folder where it can stay. How to use it is under <a href="#en-app">OSC app</a>.</span></li>
+    <li><span class="n">4</span><span>Have both avatars in the scene. Select your main avatar and choose <b>Tools › Eukkbi_Soft › Epic Soul Translator</b>. An <code>Epic Soul Translator</code> object appears inside the avatar.</span></li>
+    <li><span class="n">5</span><span>Pick the second avatar in that object's inspector. Avatars in the scene are listed there, and you can also drag in a prefab.</span></li>
+    <li><span class="n">6</span><span>Upload your main avatar as usual. You don't need to upload the second one.</span></li>
+  </ol>
+  <p>The second avatar goes in dressed the way it is in the scene now. The original avatars and prefabs are not changed.</p>
+  <p class="note"><b>Which avatars work</b>Both must be Humanoid and have a VRC Avatar Descriptor. Use only avatars you have the right to use, and follow each avatar's own terms.</p>
+</section>
+
+<section id="en-play">
+  <h2>Changing in game</h2>
+  <p>Start the <a href="#en-app">OSC app</a> first. It's easiest with about 2 m of free space in front of you.</p>
+  <ol class="steps">
+    <li><span class="n">1</span><span>In the Action Menu, press <b>Expressions › Epic Soul › Epic Soul</b>. If you didn't bring the second avatar's menu, <b>Expressions › Epic Soul</b> is the switch itself.</span></li>
+    <li><span class="n">2</span><span>Your soul comes out and the second avatar appears in front of you. Your old body stays where it was with its eyes closed.</span></li>
+    <li><span class="n">3</span><span>On <b>desktop</b>, walk into the avatar in front.<br>In <b>VR</b>, the soul sits on your right hand and your own body can't be seen. Touch the avatar in front with that hand.</span></li>
+    <li><span class="n">4</span><span>The screen fills with light blue. Once it clears, you are the second avatar.</span></li>
+  </ol>
+  <p>If you'd rather not walk or reach, choose <span class="ui">Go in automatically</span> in Unity before you upload. Your soul flies into the avatar in front, and that avatar comes to where you stand. Since you don't have to move, it also works in tight spaces.</p>
+  <p>Going back works the same way. Press the menu again and your main avatar appears in front of you.</p>
+  <p>To call it off halfway, press the menu once more or go back into the body you left. If a wall is in the way, call it off, turn around and try again.</p>
+</section>
+
+<section id="en-app">
+  <h2>OSC app</h2>
+  <p>An avatar can't change your eye height by itself. The bundled Windows app does it through VRChat's official OSC feature. <b>If the app isn't running, you look different but your eye height stays the same.</b></p>
+  <ol class="steps">
+    <li><span class="n">1</span><span>Double-click <code>EpicSoulTranslatorOSC.exe</code>. The app isn't signed, so Windows may say it protected your PC. If it does, choose <span class="ui">More info</span>, then <span class="ui">Run anyway</span>.</span></li>
+    <li><span class="n">2</span><span>Answer <span class="ui">Yes</span> to "Connect automatically every time you start VRChat?" and you won't have to start it yourself again. It waits under the ^ on the taskbar and connects when VRChat opens.</span></li>
+    <li><span class="n">3</span><span>In VRChat's Action Menu, turn on <b>Options › OSC › Enabled</b>.</span></li>
+    <li><span class="n">4</span><span>When the app says "Main avatar", you're ready.</span></li>
+  </ol>
+  <div class="pair">
+    <figure><div class="frame"><img src="img/app_main_en.png" alt="The app before a change" width="960" height="682" loading="lazy"></div><figcaption>Connected.</figcaption></figure>
+    <figure><div class="frame"><img src="img/app_second_en.png" alt="The app after a change" width="960" height="682" loading="lazy"></div><figcaption>After a change it shows your eye height before and now.</figcaption></figure>
+  </div>
+  <h3>What the app says and what to do</h3>
+  <table>
+    <thead><tr><th>It says</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>Waiting for VRChat</td><td>Start VRChat and it connects by itself.</td></tr>
+      <tr><td>Connecting to VRChat</td><td>If this stays after you join a world, turn on Options › OSC › Enabled.</td></tr>
+      <tr><td>Connected</td><td>The avatar you're wearing doesn't have Epic Soul Translator. If it should, press Options › OSC › Reset Config.</td></tr>
+      <tr><td>This world doesn't allow scaling</td><td>The world decides this. You still change here, but your eye height doesn't.</td></tr>
+    </tbody>
+  </table>
+  <p>If you forget to start the app, you'll see a notice at the top of the inspector and in a small window after an upload. Press <span class="ui">Start it</span> to run it from there.</p>
+  <p>The app only talks to VRChat on the same PC and sends nothing to the internet. To stop using it, or to replace it with a newer version, turn off the automatic connection, press <span class="ui">Quit</span>, then delete or replace the exe.</p>
+</section>
+
+<section id="en-settings">
+  <h2>Settings</h2>
+  <p>There's no save button. Whatever you set goes into the next upload. Change the language at the top right. Everything about the change is on the <span class="ui">Avatars</span> tab. The in-game menu and support are on the <span class="ui">Options</span> tab.</p>
+  <figure><div class="shot"><img src="img/insp_top_en.png" alt="The two avatars and what comes along" width="472" height="665" loading="lazy"></div></figure>
+  <h3>What comes along</h3>
+  <ul>
+    <li><span class="ui">MA outfits and gimmicks</span> Off: clothes put on with Modular Avatar are left out, and only the avatar itself goes in.</li>
+    <li><span class="ui">Expressions, lip sync and blinking</span> After the change, your hand gestures show the second avatar's own expressions.</li>
+    <li><span class="ui">Expression menu</span> Puts the second avatar's menu inside Epic Soul. The number of synced bits it needs is shown.</li>
+  </ul>
+  <h3>How to change</h3>
+  <figure><div class="shot"><img src="img/insp_change_en.png" alt="Settings of the four moments" width="472" height="916" loading="lazy"></div><figcaption>Click a moment to open its moving preview and choices.</figcaption></figure>
+  <p>From the soul leaving to the trip back, there are four moments. You pick a motion and sparkles for each.</p>
+  <ul>
+    <li>The soul comes out: out to the side, up over the head, once around</li>
+    <li>It appears in front: filling with light, falling from the sky, popping up, spinning in, out of the hat (second avatar only)</li>
+    <li>Sparkles: stars, hearts, petals, bubbles or none</li>
+    <li>A prefab in <span class="ui">My effect</span> turns on at that moment. It can hold particles, props or sound.</li>
+  </ul>
+  <p>Choose how you go in: <span class="ui">Touch to go in</span> or <span class="ui">Go in automatically</span>. The automatic way takes about 2.4 seconds from pressing the menu to being the other avatar, a little more or less depending on the motion. Turn off <span class="ui">Go into the avatar in front</span> to change on the spot as soon as you press the menu.</p>
+  <h3>Body and eye height</h3>
+  <figure><div class="shot"><img src="img/insp_rest_en.png" alt="Body and eye height settings" width="472" height="271" loading="lazy"></div></figure>
+  <ul>
+    <li><span class="ui">Change to its proportions</span> Arms, legs and torso also take the second avatar's length. Off: the second body is stretched onto the main skeleton.</li>
+    <li><span class="ui">Change the fingers too</span> Uses up to 20 more constraints.</li>
+    <li><b>Eye height</b> Shows how your eye height will change and whether the OSC app is running.</li>
+  </ul>
+  <h3>In-game menu (Options tab)</h3>
+  <figure><div class="shot"><img src="img/insp_menu_en.png" alt="In-game menu settings on the Options tab" width="472" height="271" loading="lazy"></div></figure>
+  <ul>
+    <li><span class="ui">Menu name</span> The name shown in the in-game menu.</li>
+    <li><span class="ui">Menu location</span> Where the entry goes. <span class="ui">Choose the place</span> opens a round menu like the one in game. Go to the menu you want and press <span class="ui">Put it in this menu</span>. Drag the entry or use ◀ ▶ to change its slot. If you don't choose, it goes to the top menu.</li>
+    <li><b>Synced bits</b> How much of the avatar's 256 bits is in use.</li>
+  </ul>
+</section>
+
+<section id="en-own">
+  <h2>Your own motions</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span>Open the moment you want to change, pick the motion closest to your idea and press <span class="ui">Make my own from this one</span>. A workbench appears next to your avatar and the Animation window opens.</span></li>
+    <li><span class="n">2</span><span>Press the red record button in the Animation window, move along the timeline and move the objects on the workbench.</span></li>
+    <li><span class="n">3</span><span>Put particles, props and sound inside <code>Effect</code>. You can animate them too.</span></li>
+    <li><span class="n">4</span><span>Press <span class="ui">Save and close</span> in the inspector. The file stays in <code>Assets/EpicSoul_Animations/</code>, so you can use it for another moment as well.</span></li>
+  </ol>
+  <table>
+    <thead><tr><th>Object</th><th>What it is</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td><code>Avatar</code></td><td>The avatar that appears. Animate its position, rotation and scale.</td><td>Appearing</td></tr>
+      <tr><td><code>Avatar/Body</code></td><td>Its body. You can switch the Mesh Renderer on and off.</td><td>Appearing</td></tr>
+      <tr><td><code>Avatar/Light</code></td><td>The body made of light. Low and High on the material set the height range that shows.</td><td>Appearing</td></tr>
+      <tr><td><code>Soul</code></td><td>The soul that comes out.</td><td>Soul coming out</td></tr>
+      <tr><td><code>Left</code></td><td>The body that stays behind.</td><td>All</td></tr>
+      <tr><td><code>Left/Hat</code></td><td>The hat, if you started from "Out of the hat".</td><td>Second avatar appearing</td></tr>
+      <tr><td><code>Stars</code></td><td>Sparkles. They burst the moment you turn them on.</td><td>All</td></tr>
+      <tr><td><code>Effect</code></td><td>Your own particles, props and sound.</td><td>All</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Don't rename the objects.</li>
+    <li><code>Avatar</code> has to end at its starting place (0, 0, 0) and at full size, because that's where you go in.</li>
+    <li>You can't go in until the motion has ended, so keep it under 2 seconds or so.</li>
+    <li>The body in front only moves as a whole. You can't pose its arms and legs.</li>
+  </ul>
+</section>
+
+<section id="en-faq">
+  <h2>FAQ</h2>
+  <details><summary>I look different, but my eye height didn't change.</summary><p>Check that the app is running and that Options › OSC › Enabled is on in VRChat. If you have just uploaded the avatar again, press Options › OSC › Reset Config as well. It can't change in worlds that don't allow scaling.</p></details>
+  <details><summary>Is it OK to use an OSC app?</summary><p>It only uses the OSC feature VRChat officially provides. It never touches the game's files or memory.</p></details>
+  <details><summary>After the change I look down and can't see my body.</summary><p>This happens with avatars whose whole body hangs on the head bone, such as Kipul. VRChat hides your head from your own view, and the body goes with it. You still see it in mirrors, and so does everyone else.</p></details>
+  <details><summary>I'm over 256 bits and can't upload.</summary><p>Turn off <span class="ui">Expression menu</span> to save the bits the second avatar's menu uses. The inspector shows how many that is.</p></details>
+  <details><summary>The body in front isn't wearing what I had on a moment ago.</summary><p>The body left behind and the one that appears are copies of how the avatars looked at upload. They don't follow clothes changed from the in-game menu. Once you've changed, you wear what you picked.</p></details>
+  <details><summary>Does it work with full-body tracking?</summary><p>It's made with full-body tracking in mind, but not yet tested on real trackers. Your proportions change, so if your feet are off, calibrate again after the change.</p></details>
+  <details><summary>I can't find the Epic Soul menu in game.</summary><p>If you changed its location, it's inside the menu you picked. When a menu already has 8 entries, Modular Avatar may put it under "More".</p></details>
+  <details><summary>Do all of the second avatar's gimmicks work?</summary><p>Clothes, expressions and menu gimmicks come along. Its Action and Gesture layers don't, so dances and sitting poses are the main avatar's.</p></details>
+  <details><summary>I moved the exe and it no longer starts by itself.</summary><p>Run it once from its new place. When it asks again, choose Yes.</p></details>
+</section>
+
+<section id="en-info">
+  <h2>Notes and contact</h2>
+  <ul>
+    <li>The result is as heavy as two avatars, so light ones work best. Its performance rank counts both.</li>
+    <li>For PC uploads only. Quest and Android are not supported.</li>
+    <li>In VRChat itself, only walking in on desktop has been tested. Touching the avatar in VR and "Go in automatically" have only been tested in Unity so far.</li>
+    <li>One per avatar.</li>
+    <li>The author is not responsible for any trouble caused by using this product.</li>
+    <li>Terms: <a href="../terms/">Epic Soul Translator terms of use</a></li>
+  </ul>
+  <h3>Updating</h3>
+  <p>Delete the <code>Assets/Eukkbi_Soft/Epic_Soul_Translator</code> folder, then import the new unitypackage. The settings on your avatar and the motions in <code>Assets/EpicSoul_Animations</code> stay.</p>
+  <h3>If something doesn't work</h3>
+  <figure><div class="shot"><img src="img/insp_help_en.png" alt="The buttons for when something goes wrong" width="472" height="184" loading="lazy"></div></figure>
+  <ol class="steps">
+    <li><span class="n">1</span><span>On the <span class="ui">Options</span> tab of the inspector, press <span class="ui">View and send diagnostics</span>. It collects details about your avatar and this tool's settings. Read them, then send. Nothing is sent unless you agree and press the button.</span></li>
+    <li><span class="n">2</span><span>Tell us the number it shows, by BOOTH message or on Discord.</span></li>
+    <li><span class="n">3</span><span>If it's about the eye height, add the file that <span class="ui">Open log</span> in the app shows. It holds things like the first part of the avatar ID, eye heights and port numbers, and nothing about your VRChat account.</span></li>
+  </ol>
+  <h3>Update history</h3>
+  <ul><li>v1.0.0 Released</li></ul>
+  <h3>Contact</h3>
+  <div class="contact"><span>BOOTH message / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="Copied">Copy</button></div>
+</section>
+
+    </article>
+  </main>
+</div>
+
+<footer class="site-foot">© Epic Soul Translator · Eukkbi_Soft</footer>
+
+<script>
+  (function () {
+    var LANGS = ["ja", "ko", "en"];
+    var KEY = "est-manual-lang";
+
+    function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function store(lang) { try { localStorage.setItem(KEY, lang); } catch (e) { /* private window */ } }
+
+    // #ko / #ja / #en (or a section such as #ko-install) picks the language, then a saved choice, then the browser's.
+    function initial() {
+      var hash = location.hash.replace("#", "");
+      var fromHash = hash.split("-")[0];
+      if (LANGS.indexOf(fromHash) >= 0) return fromHash;
+      var saved = stored();
+      if (LANGS.indexOf(saved) >= 0) return saved;
+      var nav = (navigator.language || "").toLowerCase().slice(0, 2);
+      return LANGS.indexOf(nav) >= 0 ? nav : "en";
+    }
+
+    function apply(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-lang]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-lang") !== lang;
+      });
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.getAttribute("data-set-lang") === lang));
+      });
+    }
+
+    document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var lang = button.getAttribute("data-set-lang");
+        apply(lang);
+        store(lang);
+        window.scrollTo({ top: 0 });
+      });
+    });
+
+    document.querySelectorAll(".copy").forEach(function (button) {
+      var label = button.textContent;
+      button.addEventListener("click", function () {
+        var text = button.getAttribute("data-copy");
+        var done = function () {
+          button.textContent = button.getAttribute("data-done");
+          setTimeout(function () { button.textContent = label; }, 1600);
+        };
+        var select = function () {
+          var id = button.parentNode.querySelector(".id");
+          var range = document.createRange();
+          range.selectNodeContents(id);
+          var selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, select);
+        } else {
+          select();
+        }
+      });
+    });
+
+
+    // table of contents: mark the section being read
+    var links = {};
+    document.querySelectorAll(".toc a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+    if ("IntersectionObserver" in window) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting || !links[e.target.id]) return;
+          Object.keys(links).forEach(function (k) { links[k].removeAttribute("aria-current"); });
+          links[e.target.id].setAttribute("aria-current", "true");
+        });
+      }, { rootMargin: "-80px 0px -70% 0px" });
+      document.querySelectorAll("main section[id]").forEach(function (s) { spy.observe(s); });
+    }
+
+    apply(initial());
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.scrollIntoView) target.scrollIntoView();
+  })();
+</script>
+<script src="../../assets/wordmark.js"></script>
+</body>
+</html>

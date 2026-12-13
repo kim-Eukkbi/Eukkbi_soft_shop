@@ -6,6 +6,7 @@
 //   Simple Nade        one stroke over "Nade", the path of a hand patting
 //   Avatar Diagnostics the last i-dot is a check mark
 //   Easy Tights Maker  the "T" and "i" of Tights wear a black fine-fishnet stocking, like a pair of legs (2026-12-08)
+//   Epic Soul Translator  the soul of "Translator" lifts off its body, tilted, in the product colour (picked by the user 2026-12-13)
 // Use: <div data-wm="closet"></div>. Style b (the default, chosen 2026-12-07: every name starts with Easy, so the
 // prefix goes small above and the name itself gets the size) or data-style="a" for one line.
 const WM = {
@@ -16,6 +17,7 @@ const WM = {
   diagnostics: { pre: "Avatar", main: "Diagnostics", color: "#8a8d94", dot: (i, n) => (i === n - 1 ? "check" : "c") },
   // nude beige, confirmed by the user 2026-12-08
   tights: { pre: "Easy", main: "Tights Maker", color: "#d6a487", stocking: "Ti" },
+  soul: { pre: "Epic", main: "Soul Translator", color: "#23a3c4", soul: "Translator" },
 };
 
 function wmLetters(text, spec) {
@@ -38,6 +40,7 @@ function wordmark(name) {
       `<span class="wm-layers"><span class="wm-l2" aria-hidden="true">${s.layered}</span><span class="wm-l1" aria-hidden="true">${s.layered}</span><span class="wm-l0">${s.layered}</span></span>`);
   }
   if (s.stocking) main = main.replace(s.stocking, `<span class="wm-stk">${s.stocking}</span>`);
+  if (s.soul) main = main.replace(s.soul, `<span class="wm-soul"><span class="wm-soul-g" aria-hidden="true">${s.soul}</span><span class="wm-soul-b">${s.soul}</span></span>`);
   const arc = s.arc ? '<svg class="wm-arc" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M3 17 C 25 2, 70 0, 97 9"/></svg>' : "";
   return `<span class="wm-pre">${s.pre}</span><span class="wm-main">${arc}${main}</span>`;
 }
