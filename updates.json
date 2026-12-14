@@ -1,0 +1,51 @@
+{
+  "products": [
+    {
+      "name": "Easy Closet Layer",
+      "nameJa": "イージークローゼットレイヤー",
+      "nameKo": "이지 옷장 레이어",
+      "type": "EasyClosetLayer.EditorScripts.EasyClosetLayerEditor",
+      "version": "1.2.10",
+      "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-closet-layer/manual/",
+      "folder": "Assets/Eukkbi_Soft/Easy_Closet_Layer",
+      "ja": "新しいバージョンが出たとき、Unity の中でお知らせするようになりました。v1.2.9 では、透けるストッキングの下で下着が欠けて黒く見える不具合を直しています。",
+      "ko": "새 버전이 나오면 Unity 안에서 알려 줘요. v1.2.9에서는 비치는 스타킹 밑의 속옷이 잘려 까맣게 보이던 문제를 고쳤어요.",
+      "en": "You now get a notice inside Unity when a new version is out. v1.2.9 fixed underwear being cut away under see-through stockings, which left black patches."
+    },
+    {
+      "name": "Easy Ikiiki",
+      "nameJa": "イージーいきいき",
+      "nameKo": "이지 이키이키",
+      "type": "SimpleLively.EditorScripts.SimpleLivelyGimmickEditor",
+      "version": "1.5.10",
+      "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-ikiiki/manual/",
+      "folder": "Assets/Eukkbi_Soft/Easy_Ikiiki_Asset",
+      "ja": "新しいバージョンが出たとき、Unity の中でお知らせするようになりました。心拍モジュールを単品で購入した方は、フォルダを削除した場合、モジュールもインポートし直してください。",
+      "ko": "새 버전이 나오면 Unity 안에서 알려 줘요. 심박 모듈을 따로 샀다면, 폴더를 지운 경우 모듈도 다시 임포트해 주세요.",
+      "en": "You now get a notice inside Unity when a new version is out. If you bought the heart-rate module separately and delete the folder, import the module again too."
+    },
+    {
+      "name": "Epic Soul Translator",
+      "nameJa": "エピックソウルトランスレーター",
+      "nameKo": "에픽 소울 트랜슬레이터",
+      "type": "EpicSoulTranslator.EditorScripts.EpicSoulFormEditor",
+      "version": "1.1.1",
+      "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/epic-soul-translator/manual/",
+      "folder": "Assets/Eukkbi_Soft/Epic_Soul_Translator",
+      "ja": "新しいバージョンが出たとき、Unity の中でお知らせするようになりました。",
+      "ko": "새 버전이 나오면 Unity 안에서 알려 줘요.",
+      "en": "You now get a notice inside Unity when a new version is out."
+    },
+    {
+      "name": "Avatar Diagnostics",
+      "type": "EukkbiSoft.AvatarDiagnostics.UpdateCheck",
+      "version": "1.1.0",
+      "url": "https://eukkbi.booth.pm/items/9093824",
+      "folder": "Assets/Eukkbi_Soft/Avatar_Diagnostics",
+      "alone": true,
+      "ja": "新しいバージョンが出たとき、Unity の中でお知らせするようになりました。",
+      "ko": "새 버전이 나오면 Unity 안에서 알려 줘요.",
+      "en": "You now get a notice inside Unity when a new version is out."
+    }
+  ]
+}
