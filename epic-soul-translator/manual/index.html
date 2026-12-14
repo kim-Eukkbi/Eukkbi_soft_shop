@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="../../assets/wordmark.css">
 <script src="../../assets/site.js"></script>
 <style>
-  /* Epic Soul Translator's buyer manual (1.0.0, 2026-12-13), in the shop's web look: Shared/booth/brand/site.css, the
+  /* Epic Soul Translator's buyer manual (1.1.0, 2026-12-14), in the shop's web look: Shared/booth/brand/site.css, the
      product wordmark, one accent. build-site.ps1 wraps this file in the page skeleton (it splits at the end of the
      first style block) and points the brand links at /assets/, so the product colour is set here on :root. */
   :root { --accent: #23a3c4; --accent-ink-d: #5fc4dd; --accent-ink-l: #11758f; }
@@ -116,14 +116,14 @@
     <li><span class="n">3</span><span><b>PC</b> では、前の子のところまで歩いて入ります。<br><b>VR</b> では魂が右手に付き、自分の体は見えなくなります。手を動かしたり回したりすると魂も同じように動いて、指の向いている方を見ます。その手で前の子に触れてください。</span></li>
     <li><span class="n">4</span><span>画面が水色に包まれ、晴れたら変身は終わっています。</span></li>
   </ol>
-  <p>歩いたり触れたりせずに入りたいときは、Unityの設定で <span class="ui">自動で入る</span> を選んでアップロードします。魂がひとりでに前の子へ飛んでいき、その子が自分のいる場所まで来て変身が終わります。前に立っている子のほうへ歩く必要がないので、狭い場所でも使えます。</p>
+  <p>歩いたり触れたりせずに入りたいときは、Unityの設定で <span class="ui">自動で入る</span> を選んでアップロードします。魂が前の子へ飛んで入ると、画面が光で覆われている間に、OSCアプリが1 mほど前へ歩かせてくれます。変身が終わったら、前の子が立っていた場所からそのまま動けます。アプリを起動していないときや壁で進めないときは、前の子が光になって自分のいる場所に現れます。</p>
   <p>戻るときも同じです。メニューをもう一度押すと、今度はメインのアバターが前に現れます。</p>
   <p>途中でやめたくなったら、メニューをもう一度押すか、残っている元の体に入り直してください。前が壁で届かないときも、一度やめて向きを変えれば大丈夫です。</p>
 </section>
 
 <section id="ja-app">
   <h2>OSCアプリ</h2>
-  <p>アバターの側からは、自分の目の高さを変えられません。そこで付属のWindowsアプリが、VRChat公式のOSC機能を使って目の高さを合わせます。<b>起動していないと姿だけが変わり、目の高さはそのままです。</b></p>
+  <p>アバターの側からは、自分の目の高さを変えられません。そこで付属のWindowsアプリが、VRChat公式のOSC機能を使って目の高さを合わせます。<b>起動していないと姿だけが変わり、目の高さはそのままです。</b>「自動で入る」で前へ歩かせるのも、このアプリです。</p>
   <ol class="steps">
     <li><span class="n">1</span><span><code>EpicSoulTranslatorOSC.exe</code> をダブルクリックします。署名のないアプリなので、「WindowsによってPCが保護されました」と出ることがあります。そのときは <span class="ui">詳細情報</span> から <span class="ui">実行</span> を押してください。</span></li>
     <li><span class="n">2</span><span>「VRChatを起動するたびに自動で接続しますか？」に <span class="ui">はい</span> と答えると、次からは自分で起動しなくて済みます。タスクバー右側の「^」の中で待ち、VRChatが始まるとつながります。</span></li>
@@ -170,7 +170,7 @@
     <li>きらめき：星、ハート、花びら、泡、なし</li>
     <li><span class="ui">自分のエフェクト</span> にプレハブを入れると、その場面でオンになります。パーティクルや小物、音を入れられます。</li>
   </ul>
-  <p>入り方は <span class="ui">触れて入る</span> と <span class="ui">自動で入る</span> の2つから選べます。「自動で入る」では、メニューを押してから変身が終わるまで約2.4秒です（動きによって少し変わります）。<span class="ui">前に立つアバターに入る</span> 自体をオフにすると、メニューを押したその場ですぐ変わります。</p>
+  <p>入り方は <span class="ui">触れて入る</span> と <span class="ui">自動で入る</span> の2つから選べます。「自動で入る」では、メニューを押してから変身が終わるまで3秒ほどです（動きや歩く速さで少し変わります）。この演出は、まるごと<a href="#ja-show">自分のアニメーションに変える</a>こともできます。<span class="ui">前に立つアバターに入る</span> 自体をオフにすると、メニューを押したその場ですぐ変わります。</p>
   <h3>体型と目の高さ</h3>
   <figure><div class="shot"><img src="img/insp_rest_ja.png" alt="体型と目の高さの設定" width="472" height="271" loading="lazy"></div></figure>
   <ul>
@@ -212,7 +212,30 @@
     <li>オブジェクトの名前は変えないでください。</li>
     <li><code>Avatar</code> は、最後に元の位置（0, 0, 0）と元の大きさに戻してください。その場所に入るからです。</li>
     <li>現れる動きが終わるまで中に入れないので、2秒以内がおすすめです。</li>
-    <li>前に立つ体はまるごと動くだけで、手足にポーズは付けられません。</li>
+    <li>場面ごとの動きでは、前に立つ体はまるごと動きます。手足まで動かしたいときは、次の「自動で入る」用のアニメーションを使ってください。</li>
+  </ul>
+  <h3 id="ja-show">自動で入る演出を、自分のアニメーションに変える</h3>
+  <p><span class="ui">自動で入る</span> を選ぶと、「変身するとき」と「戻るとき」に <span class="ui">自分のアニメーションに変える</span> の欄が1つずつ出ます。ここにアニメーションを入れると、メニューを押した瞬間からそれだけが流れ、終わったところで変身します。空のままにした方は標準の演出です。自分のアニメーションのときはアプリが歩かせることはなく、今いる場所で変身します。</p>
+  <figure><div class="shot"><img src="img/insp_show_ja.png" alt="自分のアニメーションを入れる欄" width="472" height="610" loading="lazy"></div></figure>
+  <ul>
+    <li>歩きやダンスなど Humanoid のアニメーションは、そのまま入れられます。どちらの体を動かすかは <span class="ui">動かすアバター</span> で選びます。</li>
+    <li>自分で作るなら <span class="ui">標準の演出を直して作る</span> を押します。いまの演出が1つのアニメーションファイルになって、作業台に載ります。あとは上の手順と同じです。作業台を開いているあいだは <span class="ui">歩きやダンスを重ねる</span> で、好きな時間に Humanoid のアニメーションを足せます。</li>
+  </ul>
+  <p>この作業台はメートル単位で、（0, 0, 0）が自分の立つ場所です。上の表のほかに、次のものも動かせます。</p>
+  <table>
+    <thead><tr><th>オブジェクト</th><th>中身</th></tr></thead>
+    <tbody>
+      <tr><td><code>Avatar/Body</code>、<code>Left/Body</code></td><td>現れる体と残る体。中にボーンとメッシュがあり、ボーンを回せば手足が、BlendShape で表情が変わります。</td></tr>
+      <tr><td><code>SoulStars</code></td><td>魂が抜けるときのきらめき。</td></tr>
+      <tr><td><code>Ring</code></td><td>足もとの光の輪。</td></tr>
+      <tr><td><code>View</code></td><td>自分の視界を覆う光。使わなければ、変身する瞬間だけ短く覆います。</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>本当の体は、いつも自分の立っている場所に現れます。<code>Avatar</code> が（0, 0, 0）で終わらないときは、何m離れているかがインスペクターに出ます。そのままでも使えます。</li>
+    <li>動かせるのは、現れるアバターと残る体です。自分が操作している体にポーズは付けられません。</li>
+    <li>手足や表情を動かすアバターには、ボーンのあるコピーが入るぶん重くなります。増える数はインスペクターに出ます。</li>
+    <li>作業台でボーンを動かしたファイルは、そのアバター専用です。アバターを替えたら作り直してください。</li>
   </ul>
 </section>
 
@@ -234,7 +257,7 @@
   <ul>
     <li>アップロードするアバターは2体分の重さになり、パフォーマンスランクも2体分で数えられます。軽いアバターどうしがおすすめです。</li>
     <li>PC向けアップロード専用です。Quest・Android には対応していません。</li>
-    <li>ゲーム内で試したのは、デスクトップで歩いて入る変身です。VRで手を触れて入る操作と「自動で入る」は、まだUnityの中でしか試せていません。</li>
+    <li>ゲーム内で試したのは、デスクトップで歩いて入る変身です。VRで手を触れて入る操作と「自動で入る」（アプリが歩かせる動きと、自分のアニメーションも含む）は、まだVRChatで試せていません。</li>
     <li>1つのアバターに1つまで使えます。</li>
     <li>本商品の使用によって生じたトラブルについて、作者は責任を負いかねます。</li>
     <li>利用規約：<a href="../terms/">Epic Soul Translator 利用規約</a></li>
@@ -249,7 +272,7 @@
     <li><span class="n">3</span><span>目の高さの問題なら、アプリの <span class="ui">ログを開く</span> で出るファイルも一緒に送ってください。ログにはアバターIDの先頭や目の高さ、ポート番号などが残ります。VRChatのアカウント情報は入りません。</span></li>
   </ol>
   <h3>更新履歴</h3>
-  <ul><li>v1.0.1　VRで、魂が右手の動きと向きにそのまま付いてくるようになりました。ほかの人の画面で、VRの人の魂がデスクトップと同じ動きに見えていた問題も直しました。変身中に変えた大きさはアプリが覚えて、次の変身でも使います。アップデートしたら、アバターをアップロードし直し、アプリの exe も置き換えてください。</li><li>v1.0.0 公開</li></ul>
+  <ul><li>v1.1.0　「自動で入る」の演出を、自分のアニメーションに変えられるようになりました。歩きやダンスなど、手足を動かすアニメーションも使えます。空のままなら標準の演出が流れます。標準の演出は最後が変わりました。OSCアプリが前へ歩かせるので、前のアバターが立っていた場所で変身が終わり、そこから動けます。これには1.1.0のアプリが必要です。アバターをアップロードし直し、アプリの exe も置き換えてください。</li><li>v1.0.1　VRで、魂が右手の動きと向きにそのまま付いてくるようになりました。ほかの人の画面で、VRの人の魂がデスクトップと同じ動きに見えていた問題も直しました。変身中に変えた大きさはアプリが覚えて、次の変身でも使います。アップデートしたら、アバターをアップロードし直し、アプリの exe も置き換えてください。</li><li>v1.0.0 公開</li></ul>
   <h3>お問い合わせ</h3>
   <div class="contact"><span>BOOTH のメッセージ / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="コピーしました">コピー</button></div>
 </section>
@@ -293,7 +316,7 @@
     <li><span class="n">3</span><span><b>PC</b>에서는 앞에 선 아바타까지 걸어서 들어가요.<br><b>VR</b>에서는 영혼이 오른손에 붙고 내 몸은 안 보여요. 손을 움직이거나 돌리면 영혼도 똑같이 움직이고, 손가락이 가리키는 쪽을 바라봐요. 그 손으로 앞에 선 아바타를 건드리세요.</span></li>
     <li><span class="n">4</span><span>화면이 하늘색으로 덮였다가 걷히면 변신이 끝나 있어요.</span></li>
   </ol>
-  <p>걷거나 건드리지 않고 들어가고 싶으면 Unity 설정에서 <span class="ui">자동으로 들어가기</span>를 고르고 업로드하세요. 영혼이 알아서 앞에 선 아바타로 날아가고, 그 아바타가 내가 서 있는 자리로 와서 변신이 끝나요. 앞으로 걸어갈 필요가 없어서 좁은 곳에서도 쓰기 편해요.</p>
+  <p>걷거나 건드리지 않고 들어가고 싶으면 Unity 설정에서 <span class="ui">자동으로 들어가기</span>를 고르고 업로드하세요. 영혼이 앞에 선 아바타로 날아 들어가면, 화면이 빛으로 덮인 사이에 OSC 앱이 나를 1 m쯤 앞으로 걷게 해요. 변신이 끝나면 그 아바타가 서 있던 자리에서 바로 움직일 수 있어요. 앱이 꺼져 있거나 벽에 막히면 앞에 선 아바타가 빛이 되어 내 자리에 나타나요.</p>
   <p>돌아올 때도 똑같아요. 메뉴를 다시 누르면 이번에는 기본 아바타가 앞에 나타나요.</p>
   <p>도중에 그만두고 싶으면 메뉴를 다시 누르거나 남아 있는 원래 몸에 다시 들어가세요. 앞이 벽이라 닿지 않을 때도 한 번 그만두고 방향을 바꾸면 돼요.</p>
 </section>
@@ -347,7 +370,7 @@
     <li>반짝임: 별, 하트, 꽃잎, 거품, 없음</li>
     <li><span class="ui">내 이펙트</span>에 프리팹을 넣으면 그 장면에서 켜져요. 파티클이나 소품, 소리를 넣을 수 있어요.</li>
   </ul>
-  <p>들어가는 방식은 <span class="ui">닿아서 들어가기</span>와 <span class="ui">자동으로 들어가기</span> 중에서 골라요. 자동으로 하면 메뉴를 누르고 변신이 끝날 때까지 2.4초쯤 걸려요(동작에 따라 조금 달라요). <span class="ui">앞에 선 아바타에 들어가기</span>를 아예 끄면 메뉴를 누른 자리에서 바로 바뀌어요.</p>
+  <p>들어가는 방식은 <span class="ui">닿아서 들어가기</span>와 <span class="ui">자동으로 들어가기</span> 중에서 골라요. 자동으로 하면 메뉴를 누르고 변신이 끝날 때까지 3초쯤 걸려요(동작과 걷는 속도에 따라 조금 달라요). 이 연출은 통째로 <a href="#ko-show">내 애니메이션으로 바꿀</a> 수도 있어요. <span class="ui">앞에 선 아바타에 들어가기</span>를 아예 끄면 메뉴를 누른 자리에서 바로 바뀌어요.</p>
   <h3>체형과 눈높이</h3>
   <figure><div class="shot"><img src="img/insp_rest_ko.png" alt="체형과 눈높이 설정" width="472" height="271" loading="lazy"></div></figure>
   <ul>
@@ -389,7 +412,30 @@
     <li>오브젝트 이름은 바꾸지 마세요.</li>
     <li><code>Avatar</code>는 끝날 때 처음 자리(0, 0, 0)에 원래 크기로 돌아와 있어야 해요. 그 자리로 들어가거든요.</li>
     <li>나타나는 동작이 끝나야 들어갈 수 있으니 2초 안쪽이 좋아요.</li>
-    <li>앞에 서는 몸은 통째로만 움직여요. 팔다리에 포즈를 줄 수는 없어요.</li>
+    <li>장면별로 만든 동작에서는 앞에 서는 몸이 통째로 움직여요. 팔다리까지 움직이고 싶으면 바로 아래에 나오는 자동용 애니메이션을 쓰세요.</li>
+  </ul>
+  <h3 id="ko-show">자동으로 들어가는 연출을 내 애니메이션으로 바꾸기</h3>
+  <p><span class="ui">자동으로 들어가기</span>를 고르면 "변신할 때"와 "돌아올 때"에 <span class="ui">내 애니메이션으로 바꾸기</span> 칸이 하나씩 생겨요. 여기에 애니메이션을 넣으면 메뉴를 누른 순간부터 그것만 나오고, 끝나는 순간 변신해요. 비워 둔 쪽은 기본 연출 그대로예요. 내 애니메이션을 쓸 때는 앱이 걷게 하지 않고, 서 있던 자리에서 변신해요.</p>
+  <figure><div class="shot"><img src="img/insp_show_ko.png" alt="내 애니메이션을 넣는 칸" width="472" height="610" loading="lazy"></div></figure>
+  <ul>
+    <li>걷기나 춤 같은 Humanoid 애니메이션은 그대로 넣으면 돼요. 어느 몸을 움직일지는 <span class="ui">움직일 아바타</span>에서 골라요.</li>
+    <li>직접 만들려면 <span class="ui">기본 연출을 고쳐서 만들기</span>를 눌러요. 지금 연출이 애니메이션 파일 하나로 나와서 작업대에 올라가요. 그다음은 위와 똑같아요. 작업대가 열려 있을 때는 <span class="ui">걷기나 춤 얹기</span>로 원하는 시간에 Humanoid 애니메이션을 더할 수 있어요.</li>
+  </ul>
+  <p>이 작업대는 미터 단위고 (0, 0, 0)이 내가 선 자리예요. 위 표에 나온 것 말고 이런 것도 움직여요.</p>
+  <table>
+    <thead><tr><th>오브젝트</th><th>무엇</th></tr></thead>
+    <tbody>
+      <tr><td><code>Avatar/Body</code>, <code>Left/Body</code></td><td>나타나는 몸과 남는 몸. 안에 뼈와 메시가 들어 있어요. 뼈를 돌리면 팔다리가 움직이고 BlendShape로 표정을 바꿔요.</td></tr>
+      <tr><td><code>SoulStars</code></td><td>영혼이 나올 때의 반짝임.</td></tr>
+      <tr><td><code>Ring</code></td><td>발밑에 생기는 빛 고리.</td></tr>
+      <tr><td><code>View</code></td><td>내 시야를 덮는 빛. 안 쓰면 변신하는 순간에만 잠깐 덮여요.</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>진짜 몸은 늘 내가 서 있는 자리에 나타나요. <code>Avatar</code>가 (0, 0, 0)에서 끝나지 않으면 몇 m 떨어졌는지 인스펙터에 나와요. 그대로 써도 돼요.</li>
+    <li>움직일 수 있는 건 나타나는 아바타와 남는 몸이에요. 내가 조종하는 몸에는 포즈를 줄 수 없어요.</li>
+    <li>팔다리나 표정을 움직이는 아바타는 뼈가 있는 복사본이 들어가서 그만큼 무거워져요. 얼마나 늘어나는지는 인스펙터에 나와요.</li>
+    <li>작업대에서 뼈를 움직인 파일은 그 아바타에만 맞아요. 아바타를 바꾸면 새로 만들어 주세요.</li>
   </ul>
 </section>
 
@@ -411,7 +457,7 @@
   <ul>
     <li>아바타 두 개만큼 무거워지고 퍼포먼스 랭크도 둘을 합쳐서 나와요. 가벼운 아바타끼리 쓰는 걸 추천해요.</li>
     <li>PC 업로드 전용이에요. Quest와 Android는 지원하지 않아요.</li>
-    <li>게임에서 테스트한 건 데스크톱에서 걸어서 들어가는 변신이에요. VR에서 손으로 건드려 들어가기와 자동으로 들어가기는 아직 Unity 안에서만 테스트했어요.</li>
+    <li>게임에서 테스트한 건 데스크톱에서 걸어서 들어가는 변신이에요. VR에서 손으로 건드려 들어가기와 자동으로 들어가기(앱이 걷게 하는 것, 내 애니메이션 포함)는 아직 VRChat에서 테스트하지 못했어요.</li>
     <li>아바타 하나에 하나만 쓸 수 있어요.</li>
     <li>이 상품을 쓰다가 생긴 문제는 제작자가 책임지지 않아요.</li>
     <li>이용 약관: <a href="../terms/">Epic Soul Translator 이용 약관</a></li>
@@ -426,7 +472,7 @@
     <li><span class="n">3</span><span>눈높이 문제라면 앱의 <span class="ui">로그 열기</span>로 나오는 파일도 같이 보내 주세요. 로그에는 아바타 ID 앞부분, 눈높이, 포트 번호 같은 것이 남아요. VRChat 계정 정보는 없어요.</span></li>
   </ol>
   <h3>업데이트 이력</h3>
-  <ul><li>v1.0.1 VR에서 영혼이 오른손의 움직임과 방향을 그대로 따라와요. VR로 하는 사람의 영혼이 다른 사람 화면에서는 데스크톱처럼 움직이던 문제도 고쳤어요. 변신한 뒤에 바꾼 크기는 앱이 기억했다가 다음 변신 때도 써요. 업데이트한 다음에는 아바타를 다시 업로드하고 앱의 exe도 바꿔 주세요.</li><li>v1.0.0 출시</li></ul>
+  <ul><li>v1.1.0 자동으로 들어가는 연출을 내 애니메이션으로 바꿀 수 있어요. 걷기나 춤처럼 팔다리를 움직이는 애니메이션도 돼요. 칸을 비워 두면 기본 연출이 나와요. 기본 연출은 마지막이 바뀌었어요. OSC 앱이 나를 앞으로 걷게 해서, 앞 아바타가 서 있던 자리에서 변신이 끝나고 거기서 바로 움직일 수 있어요. 이건 1.1.0 앱이 있어야 돼요. 아바타를 다시 업로드하고 앱의 exe도 바꿔 주세요.</li><li>v1.0.1 VR에서 영혼이 오른손의 움직임과 방향을 그대로 따라와요. VR로 하는 사람의 영혼이 다른 사람 화면에서는 데스크톱처럼 움직이던 문제도 고쳤어요. 변신한 뒤에 바꾼 크기는 앱이 기억했다가 다음 변신 때도 써요. 업데이트한 다음에는 아바타를 다시 업로드하고 앱의 exe도 바꿔 주세요.</li><li>v1.0.0 출시</li></ul>
   <h3>문의</h3>
   <div class="contact"><span>BOOTH 메시지 / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="복사했어요">복사</button></div>
 </section>
@@ -470,7 +516,7 @@
     <li><span class="n">3</span><span>On <b>desktop</b>, walk into the avatar in front.<br>In <b>VR</b>, the soul sits on your right hand and your own body can't be seen. It moves and turns with your hand and looks where your fingers point. Touch the avatar in front with that hand.</span></li>
     <li><span class="n">4</span><span>The screen fills with light blue. Once it clears, you are the second avatar.</span></li>
   </ol>
-  <p>If you'd rather not walk or reach, choose <span class="ui">Go in automatically</span> in Unity before you upload. Your soul flies into the avatar in front, and that avatar comes to where you stand. Since you don't have to move, it also works in tight spaces.</p>
+  <p>If you'd rather not walk or reach, choose <span class="ui">Go in automatically</span> in Unity before you upload. Your soul flies into the avatar in front, and while light covers your view the OSC app walks you about 1 m forward. You end up as the other avatar, standing where it stood, and can move on from there. If the app isn't running or a wall is in the way, that avatar turns to light and appears where you stand instead.</p>
   <p>Going back works the same way. Press the menu again and your main avatar appears in front of you.</p>
   <p>To call it off halfway, press the menu once more or go back into the body you left. If a wall is in the way, call it off, turn around and try again.</p>
 </section>
@@ -524,7 +570,7 @@
     <li>Sparkles: stars, hearts, petals, bubbles or none</li>
     <li>A prefab in <span class="ui">My effect</span> turns on at that moment. It can hold particles, props or sound.</li>
   </ul>
-  <p>Choose how you go in: <span class="ui">Touch to go in</span> or <span class="ui">Go in automatically</span>. The automatic way takes about 2.4 seconds from pressing the menu to being the other avatar, a little more or less depending on the motion. Turn off <span class="ui">Go into the avatar in front</span> to change on the spot as soon as you press the menu.</p>
+  <p>Choose how you go in: <span class="ui">Touch to go in</span> or <span class="ui">Go in automatically</span>. The automatic way takes about 3 seconds from pressing the menu to being the other avatar, a little more or less depending on the motion and your walking speed. You can also swap that whole show for <a href="#en-show">your own animation</a>. Turn off <span class="ui">Go into the avatar in front</span> to change on the spot as soon as you press the menu.</p>
   <h3>Body and eye height</h3>
   <figure><div class="shot"><img src="img/insp_rest_en.png" alt="Body and eye height settings" width="472" height="271" loading="lazy"></div></figure>
   <ul>
@@ -566,7 +612,30 @@
     <li>Don't rename the objects.</li>
     <li><code>Avatar</code> has to end at its starting place (0, 0, 0) and at full size, because that's where you go in.</li>
     <li>You can't go in until the motion has ended, so keep it under 2 seconds or so.</li>
-    <li>The body in front only moves as a whole. You can't pose its arms and legs.</li>
+    <li>In these four moments the body in front moves as a whole. To move its arms and legs too, use an animation for "Go in automatically", described next.</li>
+  </ul>
+  <h3 id="en-show">Your own animation for "Go in automatically"</h3>
+  <p>With <span class="ui">Go in automatically</span> chosen, "Changing" and "Changing back" each get a slot called <span class="ui">Use my own animation</span>. Put an animation in, and it is all that plays from the moment you press the menu. You change when it ends. A slot you leave empty keeps the built-in show. The app doesn't walk you during your own animation, so you change where you stand.</p>
+  <figure><div class="shot"><img src="img/insp_show_en.png" alt="The slot for your own animation" width="472" height="610" loading="lazy"></div></figure>
+  <ul>
+    <li>Humanoid animations such as a walk or a dance go straight in. <span class="ui">Who moves</span> sets which body they move.</li>
+    <li>To make one yourself, press <span class="ui">Start from the built-in show</span>. The show you have now becomes a single animation file and opens on the workbench, where you edit it as described above. While the workbench is open, <span class="ui">Add a walk or a dance</span> puts a Humanoid animation in at the time you pick.</li>
+  </ul>
+  <p>This workbench is in metres, and (0, 0, 0) is where you stand. On top of the table above, you can move these:</p>
+  <table>
+    <thead><tr><th>Object</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td><code>Avatar/Body</code>, <code>Left/Body</code></td><td>The body that appears and the one left behind, with their bones and meshes inside. Turn the bones to move arms and legs, and use blend shapes for the face.</td></tr>
+      <tr><td><code>SoulStars</code></td><td>The sparkles when the soul comes out.</td></tr>
+      <tr><td><code>Ring</code></td><td>The ring of light on the floor.</td></tr>
+      <tr><td><code>View</code></td><td>The light that covers your own eyes. If you don't use it, it only comes up briefly at the moment you change.</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>Your real body always appears where you are standing. If <code>Avatar</code> doesn't end at (0, 0, 0), the inspector tells you how many metres off it is. You can still use it that way.</li>
+    <li>You can move the avatar that appears and the body left behind. The body you control can't be posed.</li>
+    <li>An avatar whose limbs or face move needs a copy with bones, so your upload gets heavier. The inspector shows by how much.</li>
+    <li>A file in which you moved bones on the workbench only fits that avatar. Make a new one if you switch avatars.</li>
   </ul>
 </section>
 
@@ -588,7 +657,7 @@
   <ul>
     <li>The result is as heavy as two avatars, so light ones work best. Its performance rank counts both.</li>
     <li>For PC uploads only. Quest and Android are not supported.</li>
-    <li>In VRChat itself, only walking in on desktop has been tested. Touching the avatar in VR and "Go in automatically" have only been tested in Unity so far.</li>
+    <li>In VRChat itself, only walking in on desktop has been tested. Touching the avatar in VR and "Go in automatically" (the app walking you forward, and your own animation) haven't been tested in VRChat yet.</li>
     <li>One per avatar.</li>
     <li>The author is not responsible for any trouble caused by using this product.</li>
     <li>Terms: <a href="../terms/">Epic Soul Translator terms of use</a></li>
@@ -603,7 +672,7 @@
     <li><span class="n">3</span><span>If it's about the eye height, add the file that <span class="ui">Open log</span> in the app shows. It holds things like the first part of the avatar ID, eye heights and port numbers, and nothing about your VRChat account.</span></li>
   </ol>
   <h3>Update history</h3>
-  <ul><li>v1.0.1 In VR, the soul now moves and turns exactly with your right hand. Fixed: on other people's screens, a VR player's soul moved as if they were on desktop. If you change your size as the second avatar, the app remembers it for the next time. After updating, upload your avatar again and replace the app's exe.</li><li>v1.0.0 Released</li></ul>
+  <ul><li>v1.1.0 You can swap the show of "Go in automatically" for your own animation, including walks and dances that move arms and legs. With the slot empty, the built-in show plays. It ends differently now: the OSC app walks you forward, so you finish where the avatar in front stood and can move on from there. This needs the 1.1.0 app, so upload your avatar again and replace the app's exe.</li><li>v1.0.1 In VR, the soul now moves and turns exactly with your right hand. Fixed: on other people's screens, a VR player's soul moved as if they were on desktop. If you change your size as the second avatar, the app remembers it for the next time. After updating, upload your avatar again and replace the app's exe.</li><li>v1.0.0 Released</li></ul>
   <h3>Contact</h3>
   <div class="contact"><span>BOOTH message / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="Copied">Copy</button></div>
 </section>
