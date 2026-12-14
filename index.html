@@ -26,6 +26,9 @@
   .product .wm { font-size: 40px; }
   .product .desc { margin: 14px 0 18px; color: var(--ink-2); max-width: 52ch; }
   .product .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font-size: 15px; }
+  .product .version { margin-top: 12px; font-size: 13px; }
+  .product .version a { color: var(--ink-2); }
+  .product .version a:hover { color: var(--ink); }
   .product .free { display: inline-block; margin-left: 10px; vertical-align: middle; font-size: 13px; font-weight: 700; color: #fff; background: #e0363c; padding: 1px 8px; border-radius: 4px; }
   @media (max-width: 720px) {
     .hero h1 { font-size: 32px; }
@@ -92,6 +95,7 @@
           <a data-lang="ja" href="epic-soul-translator/manual/#ja">マニュアル</a><a data-lang="ko" href="epic-soul-translator/manual/#ko" hidden>설명서</a><a data-lang="en" href="epic-soul-translator/manual/#en" hidden>Manual</a>
           <a data-lang="ja" href="epic-soul-translator/terms/">利用規約</a><a data-lang="ko" href="epic-soul-translator/terms/" hidden>이용 약관</a><a data-lang="en" href="epic-soul-translator/terms/" hidden>Terms of use</a>
         </div>
+        <div class="version" data-version-of="Epic Soul Translator"><a data-lang="ja" href="epic-soul-translator/manual/#ja-info"><span class="num"></span> 更新履歴</a><a data-lang="ko" href="epic-soul-translator/manual/#ko-info" hidden><span class="num"></span> 업데이트 이력</a><a data-lang="en" href="epic-soul-translator/manual/#en-info" hidden><span class="num"></span> Update history</a></div>
       </div>
     </article>
 
@@ -111,6 +115,7 @@
           <a data-lang="ja" href="easy-closet-layer/manual/#ja">マニュアル</a><a data-lang="ko" href="easy-closet-layer/manual/#ko" hidden>설명서</a><a data-lang="en" href="easy-closet-layer/manual/#en" hidden>Manual</a>
           <a data-lang="ja" href="easy-closet-layer/terms/">利用規約</a><a data-lang="ko" href="easy-closet-layer/terms/" hidden>이용 약관</a><a data-lang="en" href="easy-closet-layer/terms/" hidden>Terms of use</a>
         </div>
+        <div class="version" data-version-of="Easy Closet Layer"><a data-lang="ja" href="easy-closet-layer/manual/#ja-info"><span class="num"></span> 更新履歴</a><a data-lang="ko" href="easy-closet-layer/manual/#ko-info" hidden><span class="num"></span> 업데이트 이력</a><a data-lang="en" href="easy-closet-layer/manual/#en-info" hidden><span class="num"></span> Update history</a></div>
       </div>
     </article>
 
@@ -130,6 +135,7 @@
           <a data-lang="ja" href="easy-ikiiki/manual/#ja">マニュアル</a><a data-lang="ko" href="easy-ikiiki/manual/#ko" hidden>설명서</a><a data-lang="en" href="easy-ikiiki/manual/#en" hidden>Manual</a>
           <a data-lang="ja" href="easy-ikiiki/terms/">利用規約</a><a data-lang="ko" href="easy-ikiiki/terms/" hidden>이용 약관</a><a data-lang="en" href="easy-ikiiki/terms/" hidden>Terms of use</a>
         </div>
+        <div class="version" data-version-of="Easy Ikiiki"><a data-lang="ja" href="easy-ikiiki/manual/#ja-info"><span class="num"></span> 更新履歴</a><a data-lang="ko" href="easy-ikiiki/manual/#ko-info" hidden><span class="num"></span> 업데이트 이력</a><a data-lang="en" href="easy-ikiiki/manual/#en-info" hidden><span class="num"></span> Update history</a></div>
       </div>
     </article>
 
@@ -212,6 +218,13 @@
       else select();
     });
     apply(initial());
+
+    // The versions come from the list the update notice in Unity reads, so a release changes both at once.
+    fetch("updates.json").then(function (r) { return r.json(); }).then(function (list) {
+      list.products.forEach(function (p) {
+        document.querySelectorAll('[data-version-of="' + p.name + '"] .num').forEach(function (n) { n.textContent = "v" + p.version; });
+      });
+    }).catch(function () { /* the link to the history stays */ });
   })();
 </script>
 <script src="assets/wordmark.js"></script>
