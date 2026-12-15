@@ -5,12 +5,12 @@
       "nameJa": "イージークローゼットレイヤー",
       "nameKo": "이지 옷장 레이어",
       "type": "EasyClosetLayer.EditorScripts.EasyClosetLayerEditor",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-closet-layer/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Closet_Layer",
-      "ja": "Scene ビューを Iso（平行投影）にしたとき、プレビューで奥の靴やストッキングが手前に出たり、下着が体を突き抜けて見えたりする問題を直しました。透けるタイツの下で大きくはみ出す下着も、近くで見てタイツの下に見えるようにしました。",
-      "ko": "Scene 뷰를 Iso(직교)로 봤을 때 미리보기에서 뒤쪽 신발이나 스타킹이 앞으로 나오고 속옷이 몸을 뚫고 보이던 문제를 고쳤어요. 비치는 타이츠 밑으로 많이 튀어나온 속옷도 가까이서 타이츠 밑으로 보여요.",
-      "en": "Fixed the preview in an Iso (orthographic) Scene view, where shoes or stockings at the back came to the front and underwear showed through the body. Underwear sticking out far under see-through tights now stays under them up close too."
+      "ja": "透けるタイツやストッキングの下に付けた太ももベルトや下着のリングが、横から見るとタイツの外にはみ出していたのを直しました。",
+      "ko": "비치는 타이츠나 스타킹 밑에 찬 허벅지 벨트나 속옷 링이 옆에서 보면 타이츠 밖으로 삐져나오던 문제를 고쳤어요.",
+      "en": "Thigh belts and underwear rings worn under see-through tights or stockings no longer stick out past them when seen from the side."
     },
     {
       "name": "Easy Ikiiki",
