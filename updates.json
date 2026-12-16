@@ -37,6 +37,18 @@
       "en": "You now get a notice inside Unity when a new version is out."
     },
     {
+      "name": "Easy Tights Maker",
+      "nameJa": "イージータイツメーカー",
+      "nameKo": "이지 타이즈 메이커",
+      "type": "EasyTightsMaker.EditorScripts.EasyTightsEditor",
+      "version": "1.0.0",
+      "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-tights-maker/manual/",
+      "folder": "Assets/Eukkbi_Soft/Easy_Tights_Maker",
+      "ja": "最初のバージョンです。",
+      "ko": "첫 버전이에요.",
+      "en": "The first version."
+    },
+    {
       "name": "Avatar Diagnostics",
       "type": "EukkbiSoft.AvatarDiagnostics.UpdateCheck",
       "version": "1.1.0",
