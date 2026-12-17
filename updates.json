@@ -17,12 +17,12 @@
       "nameJa": "イージーいきいき",
       "nameKo": "이지 이키이키",
       "type": "SimpleLively.EditorScripts.SimpleLivelyGimmickEditor",
-      "version": "1.5.10",
+      "version": "1.5.11",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-ikiiki/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Ikiiki_Asset",
-      "ja": "新しいバージョンが出たとき、Unity の中でお知らせするようになりました。心拍モジュールを単品で購入した方は、フォルダを削除した場合、モジュールもインポートし直してください。",
-      "ko": "새 버전이 나오면 Unity 안에서 알려 줘요. 심박 모듈을 따로 샀다면, 폴더를 지운 경우 모듈도 다시 임포트해 주세요.",
-      "en": "You now get a notice inside Unity when a new version is out. If you bought the heart-rate module separately and delete the folder, import the module again too."
+      "ja": "なでたときの耳の反応など、アバター側の耳・しっぽ・翼のアニメーションがそのまま出るようになりました。流れている間は、いきいきの耳・しっぽ・翼がお休みします。",
+      "ko": "쓰다듬을 때 귀 반응처럼 아바타 자체 귀·꼬리·날개 애니메이션이 그대로 나와요. 그동안 이키이키의 귀·꼬리·날개는 잠깐 쉬어요.",
+      "en": "The avatar's own ear, tail and wing animations, such as a head-pat reaction, now play as made. While one plays, Easy Ikiiki's ears, tail and wings pause."
     },
     {
       "name": "Epic Soul Translator",
