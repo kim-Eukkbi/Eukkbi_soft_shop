@@ -41,12 +41,12 @@
       "nameJa": "イージータイツメーカー",
       "nameKo": "이지 타이즈 메이커",
       "type": "EasyTightsMaker.EditorScripts.EasyTightsEditor",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-tights-maker/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Tights_Maker",
-      "ja": "一部のアバターで、ひざや腕の陰影がでこぼこに見える問題を直しました。更新したら、タイツごとに「作り直す」を押してください。",
-      "ko": "일부 아바타에서 무릎과 팔의 음영이 울퉁불퉁해 보이던 문제를 고쳤어요. 업데이트한 뒤 타이즈마다 '다시 만들기'를 눌러 주세요.",
-      "en": "Fixed bumpy-looking shading on the knees and arms on some avatars. After updating, press Rebuild on each pair of tights."
+      "ja": "VRCFuryと一緒に使うと、Playモードでエラーが出ることがある問題に対応しました。古いバージョンで作ったタイツは、更新後に一度だけ自動で作り直されます。診断情報に、肌がタイツに近づいたり突き抜けたりしている場所の確認を加えました。",
+      "ko": "VRCFury와 함께 쓸 때 Play 모드에서 오류가 날 수 있던 부분을 고쳤어요. 예전 버전으로 만든 타이즈는 업데이트 뒤 한 번 자동으로 다시 만들어져요. 진단 정보에 피부가 타이즈에 닿거나 뚫고 나오는 곳을 확인하는 항목을 더했어요.",
+      "en": "Fixed a cause of errors in Play mode when VRCFury is installed. Tights made with an older version are rebuilt once after the update. The diagnostics now show where the skin comes close to or through the tights."
     },
     {
       "name": "Avatar Diagnostics",
