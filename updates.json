@@ -29,12 +29,12 @@
       "nameJa": "エピックソウルトランスレーター",
       "nameKo": "에픽 소울 트랜슬레이터",
       "type": "EpicSoulTranslator.EditorScripts.EpicSoulFormEditor",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/epic-soul-translator/manual/",
       "folder": "Assets/Eukkbi_Soft/Epic_Soul_Translator",
-      "ja": "新しいバージョンが出たとき、Unity の中でお知らせするようになりました。",
-      "ko": "새 버전이 나오면 Unity 안에서 알려 줘요.",
-      "en": "You now get a notice inside Unity when a new version is out."
+      "ja": "Easy Closet Layer を使ったアバターで、その場に残る体の服だけ、着ているときと見え方が違っていたのを直しました。当てはまる方はアバターをアップロードし直してください。アプリの exe はそのままで使えます。",
+      "ko": "Easy Closet Layer를 쓴 아바타에서, 그 자리에 남는 몸의 옷만 입고 있을 때와 다르게 보이던 문제를 고쳤어요. 해당되면 아바타를 다시 업로드해 주세요. 앱의 exe는 그대로 쓰면 돼요.",
+      "en": "On avatars that use Easy Closet Layer, the clothes on the body left behind now look the same as when you wear them. If that's you, upload your avatar again. You can keep the app's exe."
     },
     {
       "name": "Easy Tights Maker",
