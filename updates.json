@@ -5,12 +5,12 @@
       "nameJa": "イージークローゼットレイヤー",
       "nameKo": "이지 옷장 레이어",
       "type": "EasyClosetLayer.EditorScripts.EasyClosetLayerEditor",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-closet-layer/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Closet_Layer",
-      "ja": "透けるタイツやストッキングの下に付けた太ももベルトや下着のリングが、横から見るとタイツの外にはみ出していたのを直しました。",
-      "ko": "비치는 타이츠나 스타킹 밑에 찬 허벅지 벨트나 속옷 링이 옆에서 보면 타이츠 밖으로 삐져나오던 문제를 고쳤어요.",
-      "en": "Thigh belts and underwear rings worn under see-through tights or stockings no longer stick out past them when seen from the side."
+      "ja": "透けるタイツの上に靴下などを重ねると、離れて見たときに濃い色のV字や三角の模様が出ることがあったのを直しました。イージータイツメーカーのタイツは、そのリストの順番どおりに重なります。アバターはアップロードし直すと直ります。",
+      "ko": "비치는 타이츠 위에 양말 같은 옷을 겹치면, 떨어져서 볼 때 짙은 V자나 세모 무늬가 나타날 때가 있던 문제를 고쳤어요. 이지 타이즈 메이커 타이즈는 그 목록의 순서대로 겹쳐져요. 아바타는 다시 업로드하면 고쳐져요.",
+      "en": "Fixed dark V-shaped or triangular marks that could show on socks and other clothes over see-through tights, seen from a distance. Tights from Easy Tights Maker are layered in the order of its list. Upload your avatar again to get the fix."
     },
     {
       "name": "Easy Ikiiki",
