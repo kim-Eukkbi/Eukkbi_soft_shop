@@ -41,12 +41,12 @@
       "nameJa": "イージータイツメーカー",
       "nameKo": "이지 타이즈 메이커",
       "type": "EasyTightsMaker.EditorScripts.EasyTightsEditor",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-tights-maker/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Tights_Maker",
-      "ja": "シーンビューのパネルを、右上の − でたためるようにしました。できあがるタイツは変わりません。1.2.0をお使いで「メニューを作る」をオフにしている方は、はき替えるタイツがご自分のメニューでも切り替わるようになります。",
-      "ko": "Scene 뷰 패널을 오른쪽 위 −로 접을 수 있어요. 만들어지는 타이즈는 그대로예요. 1.2.0을 쓰면서 '메뉴 만들기'를 꺼 둔 분은, 바꿔 입을 타이즈를 직접 만든 메뉴로도 켜고 끌 수 있게 돼요.",
-      "en": "The panel in the Scene view can be folded up with the − at its top right. The tights come out the same. If you're on 1.2.0 with 'Make the menu' off, your own menu can now switch tights that swap, too."
+      "ja": "ハイレグを左右どちらか片側だけにもできるようになりました。パンストや全身タイツも、片側の脚だけハイレグに変えられます。ウエストまでのタイツで、高くしたハイレグが上のふちを突き抜けることがあったのも直しました。",
+      "ko": "하이레그를 왼쪽이나 오른쪽 한쪽만 할 수도 있어요. 팬티스타킹이나 전신 타이즈도 한쪽 다리만 하이레그로 바꿀 수 있어요. 허리까지 오는 타이즈에서 하이레그를 높이면 위쪽 끝단을 뚫고 올라가던 문제도 고쳤어요.",
+      "en": "A high-leg can now be on one side only, left or right. Pantyhose and bodysuits can have one too. Also fixed: on tights that end at the waist, a high-leg set very high could cut through the top edge."
     },
     {
       "name": "Avatar Diagnostics",
