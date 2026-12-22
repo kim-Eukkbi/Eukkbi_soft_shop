@@ -19,13 +19,15 @@ main { overflow-x: clip; }
 .leg { position: relative; margin: 0; min-width: 0; }
 
 /* ---- first screen: the legs run from the floor out of the picture, the words stand beside them ---- */
-.first { --stage: var(--field); --tall: min(calc(100svh - 62px), 940px); min-height: 560px; height: var(--tall); }
+/* --free: what is left beside the headline (5.8 of its letters wide at most, ja). A turning foot reaches 0.02 of the height out of its place: 1.17 + 0.02 */
+.first { --stage: var(--field); --h: clamp(38px, 4.3vw, 76px); --free: calc(100vw - 15px - max(24px, 50vw - 640px) - 5.8 * var(--h) - 24px);
+  --tall: max(500px, min(100svh - 62px, 940px, var(--free) / 1.19)); height: var(--tall); }
 .first .words { position: relative; z-index: 2; height: 100%; max-width: 1328px; margin: 0 auto; padding: 0 24px clamp(40px, 6vw, 88px); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 28px; pointer-events: none; }
-.first h1 { margin: 0; font-size: clamp(38px, 4.3vw, 76px); line-height: 1.12; font-weight: 700; letter-spacing: -.035em; }
+.first h1 { margin: 0; font-size: var(--h); line-height: 1.12; font-weight: 700; letter-spacing: -.035em; }
 html[lang="ja"] .first h1 { font-feature-settings: "palt"; letter-spacing: -.02em; }
 .first .turn { display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 500; pointer-events: auto; white-space: nowrap; }
 .first .note { margin: 0; max-width: 24em; font-size: 14px; }
-.first .line { --n: 3; position: absolute; top: 0; bottom: 0; right: max(0px, calc((100vw - 1480px) / 2)); width: calc(var(--tall) * 1.17); }
+.first .line { --n: 3; position: absolute; top: 0; bottom: 0; right: max(0px, min(50vw - 740px, var(--free) - 1.19 * var(--tall))); width: calc(var(--tall) * 1.17); }
 
 /* ---- a row of samples ---- */
 .row { max-width: 1328px; margin: var(--gap) auto 0; padding: 0 24px; }
@@ -35,6 +37,8 @@ html[lang="ja"] .first h1 { font-feature-settings: "palt"; letter-spacing: -.02e
 .row .stage { border-radius: 16px; }
 .row .leg { width: 100%; aspect-ratio: 18 / 40; max-height: min(640px, 70svh); }    /* (a wider cell only gives the legs more room) */
 .row .stage .line { padding: 0 1.5%; }
+.row .stage.bust .line, .row .stage.bust + .names { grid-template-columns: repeat(var(--n), minmax(0, 33.3%)); justify-content: center; }      /* (two of them are as large as three) */
+.row .stage.bust .leg { aspect-ratio: 2 / 1; max-height: none; }      /* (neck and shoulders are wider than high) */
 .names { padding: 14px 1.5% 0; }
 .names > div { text-align: center; min-width: 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); padding: 0 4px; }
 .names > div, .names b { transition: color .16s ease-out; }
@@ -133,6 +137,7 @@ html[lang="ja"] .first h1 { font-feature-settings: "palt"; letter-spacing: -.02e
   .stage.wrap .line { display: flex; flex-wrap: wrap; padding: 0; }
   .stage.wrap .leg { flex: 1 0 calc(99.9% / var(--m)); aspect-ratio: auto; height: calc(100vw / var(--m) * 2.3); margin-bottom: 54px; background: var(--stage); }
   .names.wrap { display: none; }
+  .stage.bust .leg { height: 50vw; }
   .row .names { padding-inline: 0; } .row .names > div { font-size: 13px; padding-inline: 1px; }
   .row .names .num { font-size: 26px; }
 }

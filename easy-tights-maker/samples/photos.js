@@ -121,5 +121,5 @@ window.Photos = (function () {
   // somebody turns: from now on every picture is worth fetching
   function finer() { if (!turning) { turning = true; told(); } }
   function rest(canvas) { asks.delete(canvas); }      // (out of sight)
-  return { start: start, draw: draw, finer: finer, rest: rest, frame: frame, name: name, get: get, high: function () { return kinds.high; }, used: function () { return { bytes: used, pictures: store.length }; } };
+  return { start: start, draw: draw, finer: finer, rest: rest, frame: frame, name: name, get: get, high: function () { return kinds.high; }, has: function (kind) { return !!kinds[kind]; }, used: function () { return { bytes: used, pictures: store.length }; } };
 })();

@@ -55,6 +55,13 @@ window.GALLERY_WORDS = (function () {
     arms_length_glove: ["グローブ", "장갑", "Gloves"], arms_length_long: ["ロンググローブ", "롱 장갑", "Long gloves"], arms_length_sleeve: ["アームカバー", "팔토시", "Arm sleeves"],
     arms_length_half: ["ひじ下", "팔꿈치 아래", "Below the elbow"],
 
+    neck_h: ["首・肩まわり", "목과 어깨", "Neck and shoulders"],
+    neck_p: ["全身タイツやハイレグの、首と肩の部分です。首のふちもドラッグで好きな高さにできます。", "전신 타이즈와 하이레그의 목과 어깨 부분이에요. 목 끝단도 끌어서 원하는 높이로 맞출 수 있어요.", "The top of a bodysuit or high-leg. Drag the neck edge to the height you like."],
+    neck_tab: ["首の高さ", "목 높이", "Neck height"], neck_sleeve_tab: ["肩", "어깨", "Shoulders"], neck_kind_tab: ["素材", "재질", "Material"],
+    neck_low: ["首の付け根", "목 밑동", "Base of the neck"], neck_mid: ["首の中ほど", "목 중간", "Halfway up"], neck_tall: ["あごの下", "턱 밑", "Under the chin"],
+    neck_sleeve_none: ["ノースリーブ", "민소매", "Sleeveless"], neck_sleeve_some: ["そで付き", "소매 있음", "With sleeves"], neck_sleeve_some_d: ["短いそでにも、腕までの長さにもできます", "짧은 소매도, 팔까지 이어지는 소매도 돼요", "Short sleeves, or on down the arms"],
+    neck_kind_sheer: ["薄手 30D", "얇은 30D", "Sheer 30D"], neck_kind_fabric: ["レオタード生地", "레오타드 원단", "Leotard fabric"], neck_kind_latex: ["ラテックス", "라텍스", "Latex"],
+
     high_h: ["ハイレグ", "하이레그", "High-leg"],
     high_p: ["スライダーで切れ込みを変えてみてください。ツールにも同じものがあります。写真はミルティナに薄手ストッキングとラテックスを重ねばきさせたものです。", "슬라이더를 움직여서 파임을 바꿔 보세요. 도구에도 똑같은 게 있어요. 사진은 밀티나에게 얇은 스타킹과 라텍스를 겹쳐 입힌 모습이에요.", "Drag the sliders to change the cut. The tool has the same ones. The photos show Milltina in latex over sheer stockings."],
     high_side: ["横の高さ", "옆 높이", "Side height"], high_curve: ["前のカーブ", "앞 곡선", "Front curve"], high_both: ["左右", "좌우", "Both sides"], high_one: ["片側", "한쪽", "One side"],
@@ -84,6 +91,7 @@ window.GALLERY_WORDS = (function () {
     { id: "length", sets: ["length"], field: "sand" },
     { id: "hole", sets: ["hole"], field: "field" },
     { id: "arms", sets: ["arms", "arms_length"], field: "sand", form: "arms" },
+    { id: "neck", sets: ["neck", "neck_sleeve", "neck_kind"], field: "pale", form: "bust" },
     { id: "high", sets: ["high"], field: "field", form: "hips", play: true },
     { id: "own", sets: ["own"], field: "pale", beside: ["own_material", "own_edge", "own_shape"] }
   ];

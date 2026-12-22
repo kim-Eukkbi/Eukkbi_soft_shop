@@ -1,1 +1,1 @@
-{"arm": {"size": [340, 760], "frames": 72}, "hero": {"size": [580, 1160], "frames": 120}, "leg": {"size": [380, 760], "frames": 72}}
+{"arm":{"size":[340,760],"frames":72},"hero":{"size":[580,1160],"frames":120},"leg":{"size":[380,760],"frames":72},"neck":{"size":[900,450],"frames":72}}

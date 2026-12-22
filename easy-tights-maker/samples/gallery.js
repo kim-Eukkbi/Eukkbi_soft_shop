@@ -21,11 +21,11 @@
   // row -> its samples -> which turn (../milltina.py names them); the high-leg asks for its own by the sliders
   // how each kind stands when the page looks from the front (degrees): the high-leg so that both legs' cuts are seen, the legs so
   // that the light lies on the calf, the arms with the back of the hand
-  var HOME = -34, STAND = { hero: 50, leg: 50, arm: 0, high: HOME };
+  var HOME = -34, STAND = { hero: 50, leg: 50, arm: 0, neck: -24, high: HOME };
   var CUT = { side: 125, curve: 80 };      // mm, % : the cut of the store picture
   function map(list, make) { var o = {}; list.forEach(function (k) { o[k] = make(k); }); return o; }
   function hues(of) { return map(["black", "grey", "white", "brown", "tan", "beige", "navy", "pink", "wine"], function (c) { return c === "black" ? of : of + "_" + c; }); }
-  var KIND = { hero: "hero", arms: "arm", arms_length: "arm", high: "high" }, SETS = {      // (all others: "leg")
+  var KIND = { hero: "hero", arms: "arm", arms_length: "arm", neck: "neck", neck_sleeve: "neck", neck_kind: "neck", high: "high" }, SETS = {      // (all others: "leg")
     hero: { black: "sheer", wine: "latex", net: "net" },
     kind: { sheer: "sheer30", thick: "sheer110", fabric: "fabric40", latex: "latex100", net: "net20", own: "own" },
     denier: map([5, 10, 20, 30, 40, 60, 80, 110], function (d) { return "sheer" + d; }),
@@ -35,6 +35,8 @@
     hole: map([10, 15, 20, 30], function (h) { return "net" + h; }),
     arms: { sheer: "sheer30", thick: "sheer110", fabric: "fabric40", latex: "latex100", net: "net20" },
     arms_length: { glove: "glove", half: "half", long: "sheer60", sleeve: "sleeve" },
+    neck: { low: "low", mid: "mid", tall: "tall" }, neck_sleeve: { none: "bare", some: "mid" },
+    neck_kind: { sheer: "sheer30", fabric: "mid", latex: "latex100" },
     high: { both: "", one: "_one" },
     own: { sample: "own" }
   };
@@ -234,10 +236,10 @@
       function show(set) {
         var old = hold.querySelector(".stage"); if (old) { seen.unobserve(old); Photos.rest(old.row.canvas); rows.splice(rows.indexOf(old.row), 1); }
         hold.textContent = ""; if (ring) ring.remove();
-        var all = Object.keys(SETS[set]), n = all.length, wrap = n > 4, floor = spec.play || spec.beside ? el("div", "play", hold) : hold, stage = stageOf(floor, "turn", set, wrap), line = el("div", "line", stage), names = el("div", "line names" + (wrap ? " wrap" : ""), hold);
+        var all = Object.keys(SETS[set]), n = all.length, wrap = n > 4 || spec.form === "bust", floor = spec.play || spec.beside ? el("div", "play", hold) : hold, stage = stageOf(floor, "turn", set, wrap), line = el("div", "line", stage), names = el("div", "line names" + (wrap ? " wrap" : ""), hold);
         if (floor !== hold) { floor.style.setProperty("--stage", "var(--" + spec.field + ")"); if (spec.play) knobs(floor, stage.row); else tells(floor, spec.beside); stage.after(names); }
         stage.style.setProperty("--stage", "var(--" + spec.field + ")"); if (spec.form) stage.classList.add(spec.form);
-        [line, names].forEach(function (l) { l.style.setProperty("--n", n); l.style.setProperty("--m", n === 8 ? 4 : 3); });
+        [line, names].forEach(function (l) { l.style.setProperty("--n", n); l.style.setProperty("--m", spec.form === "bust" ? 1 : n === 8 ? 4 : 3); });
         fill(stage.row, line, set); all.forEach(function (name) { label(el("div", "", names), set, name); });
         ringOn(stage.row, head); ring = head.lastChild;
         stage.row.names = names.children; if (old) { stage.row.near = true; wake(); }
@@ -262,7 +264,7 @@
   speak(lang);
   build(); speak(lang);
   Photos.start().then(function () {
-    root.classList.add("live"); if (!Photos.high()) document.getElementById("high").hidden = true;
+    root.classList.add("live"); if (!Photos.high()) document.getElementById("high").hidden = true; if (!Photos.has("neck")) document.getElementById("neck").hidden = true;
     rows.forEach(function (r) { r.drawn = null; }); wake();
   }, function () { say(el("p", "note", document.querySelector(".first .words")), "none"); });
   // (once round when all of the first screen is there and nobody has touched anything yet)
