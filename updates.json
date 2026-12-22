@@ -41,12 +41,12 @@
       "nameJa": "イージータイツメーカー",
       "nameKo": "이지 타이즈 메이커",
       "type": "EasyTightsMaker.EditorScripts.EasyTightsEditor",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-tights-maker/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Tights_Maker",
-      "ja": "素材に「レオタード生地」が増えました。透ける手袋をすると指が細く見えることがあったのも直しています。タイツは自動で作り直されます。アップロード済みのアバターは、もう一度アップロードしてください。",
-      "ko": "재질에 \"레오타드 원단\"이 생겼어요. 비치는 장갑을 끼면 손가락이 가늘어 보이던 문제도 고쳤어요. 타이즈는 저절로 다시 만들어져요. 이미 올린 아바타는 한 번 더 업로드해 주세요.",
-      "en": "There's a new material: leotard fabric. Also fixed: in sheer gloves, the fingers could look too thin. Your tights are remade by themselves. If your avatar is already uploaded, upload it again."
+      "ja": "網タイツのグローブで、指先まで網目が入るようになりました。タイツは自動で作り直されます。網タイツのグローブを着けてアップロード済みのアバターは、もう一度アップロードしてください。Easy Closet Layer も使っている方は、そちらも最新版にしてください。",
+      "ko": "망사 장갑이 이제 손가락 끝까지 그물로 나와요. 타이즈는 저절로 다시 만들어져요. 망사 장갑을 끼운 아바타를 이미 올렸다면 한 번 더 업로드해 주세요. Easy Closet Layer도 쓴다면 그쪽도 최신 버전으로 업데이트해 주세요.",
+      "en": "Fishnet gloves now have mesh right to the fingertips. Your tights are remade by themselves. If you've already uploaded an avatar with fishnet gloves, upload it again. If you also use Easy Closet Layer, update that too."
     },
     {
       "name": "Avatar Diagnostics",
