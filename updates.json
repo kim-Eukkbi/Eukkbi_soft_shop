@@ -41,12 +41,12 @@
       "nameJa": "イージータイツメーカー",
       "nameKo": "이지 타이즈 메이커",
       "type": "EasyTightsMaker.EditorScripts.EasyTightsEditor",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-tights-maker/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Tights_Maker",
-      "ja": "ハイレグを左右どちらか片側だけにもできるようになりました。パンストや全身タイツも、片側の脚だけハイレグに変えられます。ウエストまでのタイツで、高くしたハイレグが上のふちを突き抜けることがあったのも直しました。",
-      "ko": "하이레그를 왼쪽이나 오른쪽 한쪽만 할 수도 있어요. 팬티스타킹이나 전신 타이즈도 한쪽 다리만 하이레그로 바꿀 수 있어요. 허리까지 오는 타이즈에서 하이레그를 높이면 위쪽 끝단을 뚫고 올라가던 문제도 고쳤어요.",
-      "en": "A high-leg can now be on one side only, left or right. Pantyhose and bodysuits can have one too. Also fixed: on tights that end at the waist, a high-leg set very high could cut through the top edge."
+      "ja": "透けるタイツをはくと、足の指のあいだが黒く広がって見えたり、体の輪郭線が黒い点や線になって出たりすることがあったのを直しました。タイツは自動で作り直されます。アップロード済みのアバターは、もう一度アップロードしてください。",
+      "ko": "비치는 타이즈를 입으면 발가락 사이가 검게 벌어져 보이거나, 몸의 외곽선이 검은 점이나 선으로 보이던 문제를 고쳤어요. 타이즈는 저절로 다시 만들어져요. 이미 올린 아바타는 한 번 더 업로드해 주세요.",
+      "en": "Fixed: under sheer tights, dark gaps could show between the toes, and the body's outline could show as black dots or lines. Your tights are remade by themselves. If your avatar is already uploaded, upload it again."
     },
     {
       "name": "Avatar Diagnostics",
