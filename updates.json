@@ -41,12 +41,12 @@
       "nameJa": "イージータイツメーカー",
       "nameKo": "이지 타이즈 메이커",
       "type": "EasyTightsMaker.EditorScripts.EasyTightsEditor",
-      "version": "1.2.4",
+      "version": "1.3.0",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-tights-maker/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Tights_Maker",
-      "ja": "透けるタイツをはくと、足の指のあいだが黒く広がって見えたり、体の輪郭線が黒い点や線になって出たりすることがあったのを直しました。タイツは自動で作り直されます。アップロード済みのアバターは、もう一度アップロードしてください。",
-      "ko": "비치는 타이즈를 입으면 발가락 사이가 검게 벌어져 보이거나, 몸의 외곽선이 검은 점이나 선으로 보이던 문제를 고쳤어요. 타이즈는 저절로 다시 만들어져요. 이미 올린 아바타는 한 번 더 업로드해 주세요.",
-      "en": "Fixed: under sheer tights, dark gaps could show between the toes, and the body's outline could show as black dots or lines. Your tights are remade by themselves. If your avatar is already uploaded, upload it again."
+      "ja": "素材に「レオタード生地」が増えました。透ける手袋をすると指が細く見えることがあったのも直しています。タイツは自動で作り直されます。アップロード済みのアバターは、もう一度アップロードしてください。",
+      "ko": "재질에 \"레오타드 원단\"이 생겼어요. 비치는 장갑을 끼면 손가락이 가늘어 보이던 문제도 고쳤어요. 타이즈는 저절로 다시 만들어져요. 이미 올린 아바타는 한 번 더 업로드해 주세요.",
+      "en": "There's a new material: leotard fabric. Also fixed: in sheer gloves, the fingers could look too thin. Your tights are remade by themselves. If your avatar is already uploaded, upload it again."
     },
     {
       "name": "Avatar Diagnostics",
