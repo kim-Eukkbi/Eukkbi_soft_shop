@@ -38,6 +38,7 @@ html[lang="ja"] .first h1 { font-feature-settings: "palt"; letter-spacing: -.02e
 .row .leg { width: 100%; aspect-ratio: 18 / 40; max-height: min(640px, 70svh); }    /* (a wider cell only gives the legs more room) */
 .row .stage .line { padding: 0 1.5%; }
 .row .stage.bust .line, .row .stage.bust + .names { grid-template-columns: repeat(var(--n), minmax(0, 33.3%)); justify-content: center; }      /* (two of them are as large as three) */
+.row .stage.bust[data-n="4"] + .names { padding-bottom: 4.17%; }      /* (four are lower: the page below stays where it is) */
 .row .stage.bust .leg { aspect-ratio: 2 / 1; max-height: none; }      /* (neck and shoulders are wider than high) */
 .names { padding: 14px 1.5% 0; }
 .names > div { text-align: center; min-width: 0; font-size: 15px; line-height: 1.45; color: var(--ink-2); padding: 0 4px; }

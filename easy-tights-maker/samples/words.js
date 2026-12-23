@@ -60,7 +60,7 @@ window.GALLERY_WORDS = (function () {
     neck_tab: ["首の高さ", "목 높이", "Neck height"], neck_sleeve_tab: ["肩", "어깨", "Shoulders"], neck_kind_tab: ["素材", "재질", "Material"],
     neck_low: ["首の付け根", "목 밑동", "Base of the neck"], neck_mid: ["首の中ほど", "목 중간", "Halfway up"], neck_tall: ["あごの下", "턱 밑", "Under the chin"],
     neck_sleeve_none: ["ノースリーブ", "민소매", "Sleeveless"], neck_sleeve_some: ["そで付き", "소매 있음", "With sleeves"], neck_sleeve_some_d: ["短いそでにも、腕までの長さにもできます", "짧은 소매도, 팔까지 이어지는 소매도 돼요", "Short sleeves, or on down the arms"],
-    neck_kind_sheer: ["薄手 30D", "얇은 30D", "Sheer 30D"], neck_kind_fabric: ["レオタード生地", "레오타드 원단", "Leotard fabric"], neck_kind_latex: ["ラテックス", "라텍스", "Latex"],
+    neck_kind_sheer: ["薄手 30D", "얇은 30D", "Sheer 30D"], neck_kind_net: ["網", "망사", "Fishnet"], neck_kind_fabric: ["レオタード生地", "레오타드 원단", "Leotard fabric"], neck_kind_latex: ["ラテックス", "라텍스", "Latex"],
 
     high_h: ["ハイレグ", "하이레그", "High-leg"],
     high_p: ["スライダーで切れ込みを変えてみてください。ツールにも同じものがあります。写真はミルティナに薄手ストッキングとラテックスを重ねばきさせたものです。", "슬라이더를 움직여서 파임을 바꿔 보세요. 도구에도 똑같은 게 있어요. 사진은 밀티나에게 얇은 스타킹과 라텍스를 겹쳐 입힌 모습이에요.", "Drag the sliders to change the cut. The tool has the same ones. The photos show Milltina in latex over sheer stockings."],

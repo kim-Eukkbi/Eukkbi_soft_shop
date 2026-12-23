@@ -36,7 +36,7 @@
     arms: { sheer: "sheer30", thick: "sheer110", fabric: "fabric40", latex: "latex100", net: "net20" },
     arms_length: { glove: "glove", half: "half", long: "sheer60", sleeve: "sleeve" },
     neck: { low: "low", mid: "mid", tall: "tall" }, neck_sleeve: { none: "bare", some: "mid" },
-    neck_kind: { sheer: "sheer30", fabric: "mid", latex: "latex100" },
+    neck_kind: { sheer: "sheer30", net: "net20", fabric: "mid", latex: "latex100" },
     high: { both: "", one: "_one" },
     own: { sample: "own" }
   };
@@ -238,7 +238,7 @@
         hold.textContent = ""; if (ring) ring.remove();
         var all = Object.keys(SETS[set]), n = all.length, wrap = n > 4 || spec.form === "bust", floor = spec.play || spec.beside ? el("div", "play", hold) : hold, stage = stageOf(floor, "turn", set, wrap), line = el("div", "line", stage), names = el("div", "line names" + (wrap ? " wrap" : ""), hold);
         if (floor !== hold) { floor.style.setProperty("--stage", "var(--" + spec.field + ")"); if (spec.play) knobs(floor, stage.row); else tells(floor, spec.beside); stage.after(names); }
-        stage.style.setProperty("--stage", "var(--" + spec.field + ")"); if (spec.form) stage.classList.add(spec.form);
+        stage.style.setProperty("--stage", "var(--" + spec.field + ")"); if (spec.form) stage.classList.add(spec.form); stage.dataset.n = n;
         [line, names].forEach(function (l) { l.style.setProperty("--n", n); l.style.setProperty("--m", spec.form === "bust" ? 1 : n === 8 ? 4 : 3); });
         fill(stage.row, line, set); all.forEach(function (name) { label(el("div", "", names), set, name); });
         ringOn(stage.row, head); ring = head.lastChild;
