@@ -41,12 +41,12 @@
       "nameJa": "イージータイツメーカー",
       "nameKo": "이지 타이즈 메이커",
       "type": "EasyTightsMaker.EditorScripts.EasyTightsEditor",
-      "version": "1.3.3",
+      "version": "1.4.0",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-tights-maker/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Tights_Maker",
-      "ja": "網タイツの網目が、肩と首で途切れずにつながるようになりました。ラテックスは「光の色」でオーロラとパールも選べます。首のふちも作り直しました。ストッキングの「ふちの影」は0で消せます。アップロード済みのアバターは、もう一度アップロードしてください。",
-      "ko": "망사의 그물이 어깨와 목에서 끊기지 않고 이어져요. 라텍스는 '빛 색'에서 오로라와 진주도 고를 수 있어요. 목 끝단도 새로 만들었어요. 스타킹의 '끝단 그림자'는 0으로 내리면 없어져요. 이미 올린 아바타는 한 번 더 업로드해 주세요.",
-      "en": "The fishnet now carries on over the shoulders and neck without a break. Latex can also shine in aurora or pearl ('Light colour'), and the edge round the neck is new. On stockings, 'Edge shadow' at 0 takes the shadow beside the edge away. If your avatar is already uploaded, upload it again."
+      "ja": "一覧のタイツのカードに「上に着る服」と「下に着る服」の欄ができました。水着の上からタイツをはくときは、水着を「下に着る服」へドラッグしてください。透ける服にも使えます。アップロード済みのアバターは、もう一度アップロードすると反映されます。",
+      "ko": "목록의 타이즈 카드에 '위에 입는 옷'과 '안에 입는 옷' 칸이 생겼어요. 수영복 위에 타이즈를 입을 때는 수영복을 '안에 입는 옷'으로 끌어다 놓으세요. 비치는 옷에도 쓸 수 있어요. 이미 올린 아바타는 한 번 더 업로드하면 반영돼요.",
+      "en": "Each card in the list of tights now has two boxes, 'Worn over' and 'Worn under'. If you wear tights over a swimsuit, drag the swimsuit into 'Worn under'. See-through clothes work too. If your avatar is already uploaded, upload it again to see the change."
     },
     {
       "name": "Avatar Diagnostics",
