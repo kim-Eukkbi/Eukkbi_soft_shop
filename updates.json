@@ -41,12 +41,12 @@
       "nameJa": "イージータイツメーカー",
       "nameKo": "이지 타이즈 메이커",
       "type": "EasyTightsMaker.EditorScripts.EasyTightsEditor",
-      "version": "1.4.0",
+      "version": "1.4.1",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-tights-maker/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Tights_Maker",
-      "ja": "一覧のタイツのカードに「上に着る服」と「下に着る服」の欄ができました。水着の上からタイツをはくときは、水着を「下に着る服」へドラッグしてください。透ける服にも使えます。アップロード済みのアバターは、もう一度アップロードすると反映されます。",
-      "ko": "목록의 타이즈 카드에 '위에 입는 옷'과 '안에 입는 옷' 칸이 생겼어요. 수영복 위에 타이즈를 입을 때는 수영복을 '안에 입는 옷'으로 끌어다 놓으세요. 비치는 옷에도 쓸 수 있어요. 이미 올린 아바타는 한 번 더 업로드하면 반영돼요.",
-      "en": "Each card in the list of tights now has two boxes, 'Worn over' and 'Worn under'. If you wear tights over a swimsuit, drag the swimsuit into 'Worn under'. See-through clothes work too. If your avatar is already uploaded, upload it again to see the change."
+      "ja": "長さを短くしたり部位を減らしたりしたタイツが、ゲーム内で服を脱ぐと所々欠けて見えることがあったのを直しました。あてはまる方は、更新してからアバターをもう一度アップロードしてください。",
+      "ko": "길이를 줄이거나 부위를 뺀 타이즈가 게임에서 옷을 벗으면 군데군데 뚫려 보이던 문제를 고쳤어요. 해당되면 업데이트한 다음 아바타를 한 번 더 업로드해 주세요.",
+      "en": "Tights you had shortened, or removed parts from, could show gaps once you took clothes off in game. That's fixed. If you've seen this, update and upload your avatar again."
     },
     {
       "name": "Avatar Diagnostics",
