@@ -17,12 +17,12 @@
       "nameJa": "イージーいきいき",
       "nameKo": "이지 이키이키",
       "type": "SimpleLively.EditorScripts.SimpleLivelyGimmickEditor",
-      "version": "1.5.12",
+      "version": "1.5.13",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-ikiiki/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Ikiiki_Asset",
-      "ja": "キプフェルなど、何もしていないときの顔も表情として作られているアバターで、目・表情・まばたきが止まったままになるのを直しました。あてはまる方は、アップデートしてからアバターをアップロードし直してください。プレビューを再生したままスライダーを動かしても、引っかかりにくくなりました。胸と一緒に動く服のボーンが多いアバターでは、ビルドも速くなります。目や表情が今まで動いていたアバターは、アップロードし直さなくて大丈夫です。",
-      "ko": "Kipfel처럼 가만히 있을 때의 얼굴도 표정으로 만들어진 아바타에서 눈, 표정, 깜빡임이 멈춰 있던 문제를 고쳤어요. 여기에 해당하면 업데이트한 다음 아바타를 다시 업로드해 주세요. 미리보기를 켠 채 슬라이더를 움직여도 덜 버벅여요. 가슴을 따라 움직이는 옷 본이 많은 아바타는 빌드도 빨라져요. 눈과 표정이 잘 움직이던 아바타는 다시 업로드하지 않아도 돼요.",
-      "en": "Fixed eyes, expressions and blinking staying still on avatars whose resting face is made as an expression, such as Kipfel. If that's yours, update and upload the avatar again. Sliders stutter far less while the preview plays. If a lot of your outfit's bones move with the chest, the build is faster too. If the eyes and expressions already moved on yours, you don't have to upload it again."
+      "ja": "フェイストラッキングで顔が動いている間は、まばたきと目・眉・口の動きが自動で休むようになりました。笑ったときにまばたきが重なって目がつぶれることがなくなります。フェイストラッキングを使っている方は、アップデートしてからアバターをアップロードし直してください。使っていない方は、アップロードし直さなくて大丈夫です。",
+      "ko": "페이스 트래킹으로 얼굴이 움직이는 동안에는 깜빡임과 눈·눈썹·입 움직임이 알아서 쉬어요. 웃을 때 깜빡임이 겹쳐서 눈이 찌그러지던 문제를 고쳤어요. 페이스 트래킹을 쓴다면 업데이트한 다음 아바타를 다시 업로드해 주세요. 안 쓴다면 다시 업로드하지 않아도 돼요.",
+      "en": "The blink and the eye, brow and mouth moves now rest while face tracking moves the face, so a blink no longer lands on top of a smile and squashes the eyes. If you use face tracking, update and upload the avatar again. If you don't, there's no need to."
     },
     {
       "name": "Epic Soul Translator",
