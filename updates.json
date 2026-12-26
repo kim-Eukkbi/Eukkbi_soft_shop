@@ -5,12 +5,12 @@
       "nameJa": "イージークローゼットレイヤー",
       "nameKo": "이지 옷장 레이어",
       "type": "EasyClosetLayer.EditorScripts.EasyClosetLayerEditor",
-      "version": "1.3.8",
+      "version": "1.3.9",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-closet-layer/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Closet_Layer",
-      "ja": "ゲーム内で上の服をオフにすると、下の服に穴があいたり、へこんだままになったりすることがあったのを直しました。衣装を新しいバージョンに入れ替えたあとなどに起きていました。あてはまる方は、更新してからアバターをアップロードし直してください。それ以外の方は、何も変わりません。",
-      "ko": "게임에서 위 옷을 끄면 아래 옷에 구멍이 나거나 눌린 자국이 남을 때가 있던 문제를 고쳤어요. 의상을 새 버전으로 바꾼 뒤에 생기곤 했어요. 해당되면 업데이트한 다음 아바타를 다시 업로드해 주세요. 다른 분은 달라지는 게 없어요.",
-      "en": "Switching off the top garment in game could leave holes or dents in the one underneath, for example after you replaced an outfit with its newer version. Fixed. If you've seen this, update and upload the avatar again. For everyone else, nothing changes."
+      "ja": "金具などの飾りが付いた服（バニースーツなど）の下にタイツを重ねると、破れたような切れ端が脚の前に見えたり、股のあたりでタイツが突き抜けて見えたりすることがあったのを直しました。あてはまる方は、更新してからアバターをアップロードし直してください。それ以外の方は、何も変わりません。",
+      "ko": "금장식 같은 장식이 달린 옷(바니슈트 등) 안에 타이즈를 입으면, 찢어진 듯한 조각이 다리 앞에 보이거나 가랑이 쪽에서 타이즈가 뚫고 나올 때가 있던 문제를 고쳤어요. 해당되면 업데이트한 다음 아바타를 다시 업로드해 주세요. 다른 분은 달라지는 게 없어요.",
+      "en": "With tights under a garment that has metal trims, such as a bunny suit, torn-looking pieces could show in front of the legs, or the tights could poke through at the crotch. Fixed. If you've seen this, update and upload the avatar again. For everyone else, nothing changes."
     },
     {
       "name": "Easy Ikiiki",
