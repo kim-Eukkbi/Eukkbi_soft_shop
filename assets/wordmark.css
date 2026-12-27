@@ -56,3 +56,15 @@
   transform: translate(.02em, -.03em) rotate(-3.4deg);
   -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, .15) 0, #000 55%); mask-image: linear-gradient(to right, rgba(0, 0, 0, .15) 0, #000 55%);
 }
+
+/* hair over the letters (Easy Bangs Stylist, 2026-12-17): wordmark.js paints the hair, its shadow and the letter colour as three
+   backgrounds clipped to the letters (as the stocking above); nothing outside the letters' outline changes */
+.wm-hair { color: transparent; -webkit-background-clip: text; background-clip: text; padding-bottom: .22em; margin-bottom: -.22em;
+  background-repeat: no-repeat; }
+/* one lock of hair as the i-dot (Easy Bangs Stylist) */
+.wm-lock { width: .14em; height: .27em; top: -.075em; margin-left: -.045em; background: var(--wm);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 27'%3E%3Cpath d='M1 0C10 1 14 9 12 27C9 16 4 12 0.5 8C0 5 0 2 1 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 27'%3E%3Cpath d='M1 0C10 1 14 9 12 27C9 16 4 12 0.5 8C0 5 0 2 1 0Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* the y whose right stroke is a lock of hair (Easy Hair Styler, 2026-12-21): the letter keeps its place, wordmark.js draws it */
+.wm-y { position: relative; display: inline-block; -webkit-text-fill-color: transparent; }
+.wm-y svg { position: absolute; left: 0; top: 0; width: .429em; height: 1em; overflow: visible; }

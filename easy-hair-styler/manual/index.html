@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="img/logo.png">
+<style>
+  :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body { margin: 0; }
+  img { max-width: 100%; }
+</style>
+<title>Easy Hair Styler Manual</title>
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/wordmark.css">
+<script src="../../assets/site.js"></script>
+<style>
+  /* Easy Hair Styler's buyer manual, in the shop's web look: Shared/booth/brand/site.css, the product wordmark, one
+     accent. build-site.ps1 wraps this file in the page skeleton (it splits at the end of the first style block) and points
+     the brand links at /assets/, so the product colour is set here on :root.
+     DRAFT 2026-12-23. Before it goes out: the pictures (every
+     "FIG" comment below; the list is in booth/manual/figures.md). Checked in Unity only and still to be seen in
+     VRChat: the sway (#mix), switching hairstyles in the game (#saved), the in-game menu (#menu). */
+  :root { --accent: #e0796b; --accent-ink-d: #f0a598; --accent-ink-l: #a94334; }
+  .doc section > figure { margin: 24px 0; }
+  .doc .shot img { width: auto; max-width: 100%; }
+  .pair figcaption { margin-top: 8px; }
+  .quick { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .ui { font-weight: 500; color: var(--ink); background: var(--code); padding: 0.05em 0.4em; border-radius: 4px; }
+  .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 12px 0; }
+  .contact .id { font-family: ui-monospace, Consolas, "SF Mono", monospace; font-weight: 500; }
+  .contact .copy { font: inherit; font-size: 14px; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; cursor: pointer; }
+  .contact .copy:hover { border-color: var(--ink-3); }
+</style>
+</head>
+<body>
+<header class="site-bar">
+  <div data-wm="hair"></div>
+  <span class="kind"><span data-lang="ja">マニュアル</span><span data-lang="ko" hidden>설명서</span><span data-lang="en" hidden>Manual</span></span>
+  <div class="end">
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-set-lang="ja" aria-pressed="true">日本語</button>
+      <button type="button" data-set-lang="ko" aria-pressed="false">한국어</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+    </div>
+    <button data-theme-toggle></button>
+    <a class="shopname" href="../../">Eukkbi_Soft</a>
+  </div>
+</header>
+
+<div class="doc">
+  <aside class="toc">
+    <nav data-lang="ja" aria-label="目次">
+      <div class="h">目次</div>
+      <a href="#ja-install">導入</a>
+      <a href="#ja-mix">髪を組み合わせる</a>
+      <a href="#ja-see">前髪透過</a>
+      <a href="#ja-shadow">前髪の影</a>
+      <a href="#ja-colour">髪色</a>
+      <a href="#ja-saved">保存と切り替え</a>
+      <a href="#ja-menu">ゲーム内メニュー</a>
+      <a href="#ja-limits">できないこと</a>
+      <a href="#ja-faq">よくある質問</a>
+      <a href="#ja-info">注意事項・お問い合わせ</a>
+    </nav>
+    <nav data-lang="ko" aria-label="목차" hidden>
+      <div class="h">목차</div>
+      <a href="#ko-install">설치</a>
+      <a href="#ko-mix">머리 섞기</a>
+      <a href="#ko-see">시스루 앞머리</a>
+      <a href="#ko-shadow">앞머리 그림자</a>
+      <a href="#ko-colour">머리색</a>
+      <a href="#ko-saved">저장하고 갈아입기</a>
+      <a href="#ko-menu">게임 안 메뉴</a>
+      <a href="#ko-limits">안 되는 것</a>
+      <a href="#ko-faq">자주 묻는 질문</a>
+      <a href="#ko-info">주의사항·문의</a>
+    </nav>
+    <nav data-lang="en" aria-label="Contents" hidden>
+      <div class="h">Contents</div>
+      <a href="#en-install">Install</a>
+      <a href="#en-mix">Mixing hairstyles</a>
+      <a href="#en-see">See-through bangs</a>
+      <a href="#en-shadow">Bangs shadow</a>
+      <a href="#en-colour">Hair colour</a>
+      <a href="#en-saved">Saving and switching</a>
+      <a href="#en-menu">In-game menu</a>
+      <a href="#en-limits">What it can't do</a>
+      <a href="#en-faq">FAQ</a>
+      <a href="#en-info">Notes and contact</a>
+    </nav>
+  </aside>
+  <main>
+    <article data-lang="ja">
+
+<section id="ja-top">
+  <h1>手持ちの髪型から、<br>いいとこ取り。</h1>
+  <p class="sub">アバターの髪をアレンジするUnityツールです。髪型を前髪、横髪、後ろ髪、髪飾りに分けて、好きな所だけを組み合わせます。大きさと色は自動でそろいます。前髪越しに目を見せる、顔に前髪の影を落とす、毛先や内側だけを染める、といったこともこれひとつでできます。</p>
+  <p class="req"><span>Unity 2022.3</span><span>VRChat SDK Avatars 3.10+</span><span>Modular Avatar 1.19+</span><span>lilToon 2.4+</span><span>PC 専用</span></p>
+  <div class="quick" role="group" aria-label="使うまでの流れ"><div><span class="n">01</span>アバターを選んで <b>Tools › Eukkbi_Soft › Easy Hair Styler</b></div><div><span class="n">02</span><b>髪型ミックス</b> タブで、使いたい部位の写真を押す</div><div><span class="n">03</span><b>合わせてみる</b> を押す</div><div><span class="n">04</span>いつも通りアップロード</div></div>
+  <p><a href="https://eukkbi.booth.pm/items/9535179" target="_blank" rel="noopener">BOOTH の商品ページ</a></p>
+  <!-- FIG main_mix.png, main_see.png -->
+</section>
+
+<section id="ja-install">
+  <h2>導入</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span>VCC（VRChat Creator Companion）で <b>Modular Avatar</b> 1.19 以上と <b>lilToon</b> 2.4 以上をプロジェクトに追加します。</span></li>
+    <li><span class="n">2</span><span>zip を展開し、unitypackage を Unity にドラッグしてインポートします。<code>Assets/Eukkbi_Soft/Easy_Hair_Styler</code> と、問い合わせ用の <code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code> ができます。</span></li>
+    <li><span class="n">3</span><span>シーンのアバターを選んで <b>Tools › Eukkbi_Soft › Easy Hair Styler</b> を押します。<code>Easy_Hair_Styler.prefab</code> をアバターの中にドラッグしても同じです。</span></li>
+  </ol>
+  <p>入れるとすぐ、前髪越しに目が見えて、顔に前髪の影が落ちます。いらないときは <span class="ui">透け</span> タブと <span class="ui">影</span> タブでオフにしてください。</p>
+  <p>アバターの中にできるのは <code>Easy Hair Styler</code> オブジェクトひとつだけです。操作はすべてこのオブジェクトのインスペクターで行い、変えたところはそのままシーンビューに出ます。<span class="ui">元の見た目を見る</span> を押すと、入れる前の姿が少しのあいだ出ます。押し続けると、出たままになります。</p>
+  <p class="note"><b>使えるアバター</b>Humanoid で、顔と髪が別々のメッシュになっていて、髪のマテリアルが lilToon のアバターです。</p>
+</section>
+
+<section id="ja-mix">
+  <h2>髪を組み合わせる</h2>
+  <!-- FIG insp_mix_ja.png -->
+  <ol class="steps">
+    <li><span class="n">1</span><span><span class="ui">髪型ミックス</span> タブの <span class="ui">部位を選ぶ</span> で、使う髪型を入れます。プロジェクトに入っている髪型は <span class="ui">プロジェクトにある髪型</span> に写真で並びます。自分のアバターにかぶせてみた写真なので、見比べて押してください。買った髪型や別のアバターのプレハブを、下の枠にドラッグしても入ります。</span></li>
+    <li><span class="n">2</span><span>髪型は前髪、横髪、後ろ髪、髪飾りに分かれています。使いたい部位の写真を押すと、いまの髪と入れ替わります。＋を押すと、いまの髪を残したまま、それも一緒に使います。もう一度押すと外れます。</span></li>
+    <li><span class="n">3</span><span><span class="ui">合わせてみる</span> を押すと、アバターにかぶせます。押すまでアバターは変わりません。</span></li>
+  </ol>
+  <p>迷ったら <span class="ui">ランダムで組み合わせる</span> を押してみてください。押すたびに組み合わせが変わり、Ctrl+Z でひとつ前に戻ります。</p>
+
+  <h3>位置を直す</h3>
+  <p>髪型は頭の大きさに合わせて自動でかぶさります。ずれているときは <span class="ui">頭に合わせる</span> で大きさ、上下、前後を動かします。<span class="ui">アバターの上で動かす</span> を押すと、シーンビューで点をドラッグして動かせます。<span class="ui">最初の位置に戻す</span> で自動の位置に戻ります。</p>
+  <p>帽子や耳のあるアバターでは <span class="ui">帽子と耳を合わせる</span> が出ます（最初からオン）。髪は帽子の下に収まり、耳や髪飾りは新しい髪の高さに合わせて動きます。</p>
+
+  <h3>色と質感をそろえる</h3>
+  <p><span class="ui">色と質感をそろえる</span> で、お手本にする髪を写真で選びます。ほかの髪の色、影、ツヤ、輪郭線、描き込み、形、揺れ方がその髪に合います。一部だけそろえたいときは <span class="ui">そろえるものを選ぶ</span> を開いてください。元のままがよければ <span class="ui">そろえない</span> を選びます。</p>
+  <ul>
+    <li><b>つなぎ目をなじませる</b>　髪と髪が出会う所の色を、境目が見えないようにつなぎます。上げるほど遠くまでなじみます。</li>
+    <li><b>揺れ</b>　歩いたり首を振ったりしたときの揺れ方です。ショートに足したポニーテールのように大きく違う髪は、元の揺れ方のまま残します。シーンビューの髪は動かないので、再生モードで確かめてください。</li>
+  </ul>
+
+  <h3>ボリュームと長さ</h3>
+  <!-- FIG shape_ja.png -->
+  <p><span class="ui">ボリュームと長さを整える</span> で全体、前髪、横髪、後ろ髪を選び、スライダーを動かします。組み合わせていない元の髪にも使えます。長くした髪は肩や胸の上に乗るように伸びます。</p>
+  <p>一か所だけ変えたいときは <span class="ui">アバターの上で整える</span> を押し、シーンビューで髪をなぞります。引き出す、押し込む、長く、短くのブラシがあり、Shift を押している間は逆に動きます。</p>
+
+  <h3>部位がうまく分かれないとき</h3>
+  <p>前髪のつもりの髪が横髪に入っている、というときは <span class="ui">部位の分かれ方が違うとき</span> を開きます。正しい部位を選んで、絵の上でその髪を塗ってください。</p>
+  <p class="note"><b>利用規約の確認</b>組み合わせて使ってよいかは、髪型やアバターによって違います。先にそれぞれの利用規約を確認してください。</p>
+</section>
+
+<section id="ja-see">
+  <h2>前髪透過</h2>
+  <!-- FIG looks_ja.png -->
+  <p><span class="ui">透け</span> タブで、写真から選びます。写真は自分のアバターのものです。</p>
+  <ul>
+    <li><b>目元だけ</b>　目に近いほど前髪が薄くなります。目ははっきり、まつ毛は半分くらい、眉はうっすら見えます。最初はこれになっています。</li>
+    <li><b>ほんのり</b>　前髪の毛先が少し薄くなります。目と眉の前は、もう少し透けます。</li>
+    <li><b>しっかり</b>　前髪の毛先がはっきり薄くなり、顔がよく見えます。</li>
+    <li><b>アバターのまま</b>　最初から透ける前髪が付いているアバターだけに出ます。その形のまま、濃さだけを変えます。</li>
+  </ul>
+  <h3>透ける範囲を決める</h3>
+  <p><span class="ui">根元から毛先までの透け具合</span> の点をドラッグすると、その高さがどれだけ透けるかが変わります。空いている所を押すと点が増え、右クリックで消えます。<span class="ui">毛先だけ</span>、<span class="ui">真ん中まで</span>、<span class="ui">全体</span> のボタンもあります（「ほんのり」と「しっかり」のとき）。</p>
+  <p>場所を細かく決めたいときは <span class="ui">透かす場所を決める</span> で <span class="ui">楕円</span> か <span class="ui">自分で塗る</span> に変えます。「目元だけ」のときに眉やまつ毛を目と同じくらいはっきり見せるかどうかも、ここで選びます。</p>
+  <p>横を向くと、少しずつ元の髪に戻ります。どの角度まで透かすかは <span class="ui">細かい設定</span> の <span class="ui">透ける角度</span> で変えられます。後ろから見ても目は透けません。</p>
+  <h3>束ごとに透かす</h3>
+  <p><span class="ui">束ごとに透かす</span> で髪の束を選んでグループにすると、その束だけ濃さを変えられます。</p>
+</section>
+
+<section id="ja-shadow">
+  <h2>前髪の影</h2>
+  <p><span class="ui">影</span> タブで、顔に落ちる前髪の影の色、濃さ、長さ、向きを決めます。影は照明に左右されず、いつも決めた向きに落ちます。前髪ではない髪の影が出たり、影の出ない前髪があったりするときは、<span class="ui">前髪を選ぶ</span> で <span class="ui">自分で選ぶ</span> に変えて塗ってください。</p>
+</section>
+
+<section id="ja-colour">
+  <h2>髪色</h2>
+  <!-- FIG dyes_ja.png -->
+  <p><span class="ui">髪色</span> タブで写真を押すと、その染め方がオンになります。いくつか重ねてもかまいません。</p>
+  <ul>
+    <li><b>グラデ</b>　髪全体を、根元から毛先までのグラデーションで染めます。</li>
+    <li><b>毛先ツートン</b>　毛先を別の色にします。境目はまっすぐにもギザギザにもできます。</li>
+    <li><b>メッシュ</b>　いくつかの束だけを染めます。<span class="ui">束を選び直す</span> を押すと、別の束に入ります。</li>
+    <li><b>フチ</b>　髪の束のふちだけを染めます。</li>
+    <li><b>インナー</b>　外から見えない内側の髪だけを染めます。髪のすき間からちらっと見えます。</li>
+    <li><b>左右</b>　右か左の片側だけを染めます。</li>
+  </ul>
+  <p>色のほかに、染まる長さ、境目のぼかし、入れる部位を変えられます。<span class="ui">重ね方</span> の <span class="ui">染める</span> は、髪の描き込みと影を残して色だけを変えます。</p>
+  <p>好きな束を自分で選びたいときは <span class="ui">束ごとに色を入れる</span> でグループを作り、絵の上で束をクリックします。</p>
+  <p>ケモ耳やしっぽは、髪の色に合わせて変わります。元の色のままにしたいときは、<span class="ui">耳・しっぽ・アクセサリーの色</span> で名前を押してオフにしてください。リボンや帽子も合わせたいときは、アバターの中からそこへドラッグします。耳の内側のように別の色の部分は、そのまま残ります。</p>
+</section>
+
+<section id="ja-saved">
+  <h2>保存と切り替え</h2>
+  <!-- FIG insp_saved_ja.png -->
+  <p><span class="ui">髪型ミックス</span> タブの <span class="ui">いまの髪型を保存</span> を押すと、組み合わせた髪、位置、髪色、透け、影をまとめて保存します。写真を押すとその姿に変わり、▾ から名前の変更、上書き、削除ができます。<span class="ui">最初の状態</span> を押すと、このツールを入れた直後の姿に戻ります。</p>
+  <p>ファイルではなく、シーンの中のアバターに保存されます。シーンも保存しておいてください。使えるのは、保存したアバターだけです。</p>
+  <h3 id="ja-game">ゲーム内で髪型を切り替える</h3>
+  <ol class="steps">
+    <li><span class="n">1</span><span>使いたい髪型を保存します。</span></li>
+    <li><span class="n">2</span><span><span class="ui">ゲーム内で髪型を切り替える</span> をオンにします。保存した髪型と「最初の状態」がすべて入ります。いらないものは、写真のスイッチでオフにしてください。</span></li>
+    <li><span class="n">3</span><span>いつも通りアップロードします。ゲームは、アップロードしたときの髪型で始まります。</span></li>
+  </ol>
+  <p class="note"><b>重さ</b>入れる髪型が増えるほど、アバターは重くなります。作者が 6 体のアバターに髪型を 3 つずつ入れて確かめたところ、その中でいちばん重い髪型だけを入れたときと比べて、テクスチャのメモリは 1.2～1.7 倍、PhysBone の数は 1.3～1.9 倍になりました。VRChat は隠れている髪型の PhysBone も数えるので、パフォーマンスランクが下がることがあります。</p>
+</section>
+
+<section id="ja-menu">
+  <h2>ゲーム内メニュー</h2>
+  <!-- FIG insp_options_ja.png -->
+  <p>アップロードすると、Expression メニューに <b>Easy Hair</b> ができます。髪型を選び、透け、影、髪色をオン・オフできます。使っていない機能のスイッチは入りません。</p>
+  <ul>
+    <li><span class="ui">オプション</span> タブで、メニューに入れるもの、名前、場所を決めます。<span class="ui">場所を選ぶ</span> を押すと、ゲームと同じ円形メニューが開きます。</li>
+    <li><span class="ui">切り替えた状態を覚える</span> がオンなら、ワールドを移動しても最後の状態が残ります。</li>
+    <li>同期パラメーターは、スイッチひとつにつき 1 ビット、髪型の切り替えに 8 ビット使います。合計はオプションタブに出ます。</li>
+  </ul>
+</section>
+
+<section id="ja-limits">
+  <h2>できないこと</h2>
+  <ul>
+    <li>lilToon 以外のシェーダー（Poiyomi など）の髪には使えません。見つけた場合は、そのままにしてインスペクターでお知らせします。</li>
+    <li>顔と髪がひとつのメッシュになっているアバターには使えません。</li>
+    <li>PC 向けアップロード専用です。Quest・Android には対応していません。</li>
+    <li>髪はシーンで帽子をかぶっている状態に合わせます。ゲームの中で帽子を脱いでも、髪は押さえられた形のままです。高い位置のポニーテールは帽子を突き抜けます。</li>
+    <li>Epic Soul Translator で変身するときの演出には、アップロードしたときの髪型が出ます。ゲーム内で髪型を切り替えていても変わりません。</li>
+  </ul>
+</section>
+
+<section id="ja-faq">
+  <h2>よくある質問</h2>
+  <details><summary>部位を選んだのに、アバターが変わりません。</summary><p><span class="ui">合わせてみる</span> を押してください。押すまでは、アップロードしても元の髪のままです。押しても変わらないときは、<span class="ui">オプション</span> タブの <span class="ui">シーンビューでプレビュー</span> がオンか確認してください。</p></details>
+  <details><summary>アバターに対応していない髪型も使えますか？</summary><p>使えます。lilToon の髪型なら、頭の大きさに合わせてかぶせます。ずれは <span class="ui">頭に合わせる</span> で直してください。</p></details>
+  <details><summary>「プロジェクトにある髪型」に出てこない髪型があります。</summary><p>並ぶのは lilToon の髪型だけです。lilToon なのに出てこないときは、そのプレハブを枠にドラッグしてください。</p></details>
+  <details><summary>元のファイルは変わりますか？</summary><p>変わりません。アップロードのときに、コピーだけを加工します。<code>Easy Hair Styler</code> オブジェクトを削除すれば、アバターは元どおりです。</p></details>
+  <details><summary>どれくらい重くなりますか？</summary><p>使わない部位のポリゴンは、アップロードのときに取り除きます。透け、影、髪色はマテリアルスロットを増やします。いくつ増えるかは、<span class="ui">オプション</span> タブの <span class="ui">顔と髪のメッシュ</span> に出ます。髪型を切り替える場合は<a href="#ja-game">重さの説明</a>を見てください。</p></details>
+  <details><summary>後ろにいる人の目が、自分の髪に透けて見えます。</summary><p><span class="ui">オプション</span> タブの <span class="ui">ほかの人と重なったとき</span> で、<span class="ui">自分の番号</span> を別の番号に変えて、アップロードし直してください。</p></details>
+  <details><summary>根元と毛先の色が逆になる束があります。</summary><p><span class="ui">オプション</span> タブの <span class="ui">根元と毛先を直す</span> で、その束の根元か毛先を塗ってください。ほかの束は自動のままです。</p></details>
+</section>
+
+<section id="ja-info">
+  <h2>注意事項・お問い合わせ</h2>
+  <ul>
+    <li>髪型とアバターは付属しません。自分に利用する権利があるものだけに使い、それぞれの利用規約に従ってください。</li>
+    <li>本商品の使用によって生じたトラブルについて、作者は責任を負いかねます。</li>
+    <li>利用規約：<a href="../terms/">Easy Hair Styler 利用規約</a></li>
+  </ul>
+  <h3>アップデート</h3>
+  <p>新しい unitypackage をそのままインポートしてください。インスペクターのタイトル横のバージョンが変わったか確認します。シーンにある設定と保存した髪型は残ります。新しいバージョンが出ると Unity の中でお知らせします。1日1回、このサイトの最新バージョンの一覧を読むだけで、アバターやプロジェクトの情報は送りません。不要なときは <code>Tools &gt; Eukkbi_Soft &gt; Check for Updates</code> で切れます。</p>
+  <h3>うまく動かないとき</h3>
+  <ol class="steps">
+    <li><span class="n">1</span><span>インスペクターの <span class="ui">オプション</span> タブで <span class="ui">困ったとき › 診断情報を見る・送る</span> を押します。アバターとこのツールの設定が集まるので、内容を確かめてから送信してください。同意して押したときだけ送られます。</span></li>
+    <li><span class="n">2</span><span>表示された受付番号を、BOOTHのメッセージか Discord でお知らせください。送りたくないときは <span class="ui">コピーだけ</span> でコピーして、メッセージに貼り付けてください。</span></li>
+  </ol>
+  <h3 id="ja-history">更新履歴</h3>
+  <ul><li>v1.0.0　公開</li></ul>
+  <h3>お問い合わせ</h3>
+  <div class="contact"><span>BOOTH のメッセージ / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="コピーしました">コピー</button></div>
+</section>
+
+    </article>
+    <article data-lang="ko" hidden>
+
+<section id="ko-top">
+  <h1>갖고 있는 헤어에서<br>좋은 부분만 골라서.</h1>
+  <p class="sub">아바타의 머리를 꾸미는 Unity 도구예요. 헤어를 앞머리, 옆머리, 뒷머리, 장식으로 나눠서 마음에 드는 부분만 섞어 써요. 크기와 색은 자동으로 맞춰져요. 앞머리 너머로 눈을 보여 주거나 얼굴에 앞머리 그림자를 넣고, 머리끝이나 안쪽만 물들이는 것도 이 도구 하나로 해요.</p>
+  <p class="req"><span>Unity 2022.3</span><span>VRChat SDK Avatars 3.10+</span><span>Modular Avatar 1.19+</span><span>lilToon 2.4+</span><span>PC 전용</span></p>
+  <div class="quick" role="group" aria-label="쓰기까지의 순서"><div><span class="n">01</span>아바타를 고르고 <b>Tools › Eukkbi_Soft › Easy Hair Styler</b></div><div><span class="n">02</span><b>머리 섞기</b> 탭에서 쓰고 싶은 부위의 사진 누르기</div><div><span class="n">03</span><b>합쳐보기</b> 누르기</div><div><span class="n">04</span>평소처럼 업로드</div></div>
+  <p><a href="https://eukkbi.booth.pm/items/9535179" target="_blank" rel="noopener">BOOTH 상품 페이지</a></p>
+  <!-- FIG main_mix.png, main_see.png -->
+</section>
+
+<section id="ko-install">
+  <h2>설치</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span>VCC(VRChat Creator Companion)에서 <b>Modular Avatar</b> 1.19 이상과 <b>lilToon</b> 2.4 이상을 프로젝트에 추가해요.</span></li>
+    <li><span class="n">2</span><span>zip을 풀고 unitypackage를 Unity로 끌어다 놓아 임포트해요. <code>Assets/Eukkbi_Soft/Easy_Hair_Styler</code>와 문의할 때 쓰는 <code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>가 생겨요.</span></li>
+    <li><span class="n">3</span><span>씬에서 아바타를 고르고 <b>Tools › Eukkbi_Soft › Easy Hair Styler</b>를 눌러요. <code>Easy_Hair_Styler.prefab</code>을 아바타 안으로 끌어다 놓아도 돼요.</span></li>
+  </ol>
+  <p>넣자마자 앞머리 너머로 눈이 보이고 얼굴에 앞머리 그림자가 생겨요. 필요 없으면 <span class="ui">비침</span> 탭과 <span class="ui">그림자</span> 탭에서 끄세요.</p>
+  <p>아바타 안에는 <code>Easy Hair Styler</code> 오브젝트 하나만 생겨요. 조작은 모두 이 오브젝트의 인스펙터에서 하고, 바꾸는 대로 Scene 뷰에 보여요. <span class="ui">원래 모습 보기</span>를 누르면 넣기 전 모습이 잠깐 나와요. 누르고 있으면 계속 보여요.</p>
+  <p class="note"><b>쓸 수 있는 아바타</b>Humanoid이고, 얼굴과 머리가 따로 된 메시이고, 머리 머티리얼이 lilToon인 아바타예요.</p>
+</section>
+
+<section id="ko-mix">
+  <h2>머리 섞기</h2>
+  <!-- FIG insp_mix_ko.png -->
+  <ol class="steps">
+    <li><span class="n">1</span><span><span class="ui">머리 섞기</span> 탭의 <span class="ui">부위 고르기</span>에서 쓸 머리를 넣어요. 프로젝트에 들어 있는 머리는 <span class="ui">프로젝트에 있는 머리</span>에 사진으로 나와요. 내 아바타에 씌워 본 사진이라 비교해 보고 누르면 돼요. 구입한 헤어나 다른 아바타의 프리팹을 아래 칸에 끌어다 놓아도 돼요.</span></li>
+    <li><span class="n">2</span><span>머리는 앞머리, 옆머리, 뒷머리, 장식으로 나뉘어 있어요. 쓰고 싶은 부위의 사진을 누르면 지금 머리와 바뀌어요. ＋를 누르면 지금 머리는 두고 그것도 같이 써요. 한 번 더 누르면 빠져요.</span></li>
+    <li><span class="n">3</span><span><span class="ui">합쳐보기</span>를 누르면 아바타에 씌워져요. 누르기 전에는 아바타가 바뀌지 않아요.</span></li>
+  </ol>
+  <p>뭘 고를지 모르겠으면 <span class="ui">랜덤으로 섞기</span>를 눌러 보세요. 누를 때마다 조합이 바뀌고 Ctrl+Z를 누르면 앞의 조합으로 돌아가요.</p>
+
+  <h3>자리 고치기</h3>
+  <p>머리는 아바타의 머리 크기에 맞춰 자동으로 씌워져요. 어긋났으면 <span class="ui">머리에 맞추기</span>에서 크기, 위아래, 앞뒤를 움직이세요. <span class="ui">아바타에서 끌어서 맞추기</span>를 누르면 Scene 뷰에서 점을 끌어 옮길 수 있어요. <span class="ui">처음 맞춤으로</span>를 누르면 자동으로 맞춘 자리로 돌아가요.</p>
+  <p>모자나 귀가 있는 아바타에서는 <span class="ui">모자와 귀 맞추기</span>가 나와요(처음부터 켜져 있어요). 머리는 모자 밑으로 들어가고, 귀와 장식은 새 머리 높이에 맞춰 움직여요.</p>
+
+  <h3>색과 느낌 맞추기</h3>
+  <p><span class="ui">색과 느낌 맞추기</span>에서 기준이 될 머리를 사진으로 골라요. 나머지 머리의 색, 음영, 윤기, 외곽선, 머릿결, 모양, 흔들림이 그 머리를 따라가요. 몇 가지만 맞추고 싶으면 <span class="ui">따라갈 것 고르기</span>를 여세요. 원래대로가 좋으면 <span class="ui">안 맞춤</span>을 고르면 돼요.</p>
+  <ul>
+    <li><b>이음매 부드럽게</b>　머리끼리 만나는 곳의 색을 경계가 안 보이게 이어 줘요. 높일수록 더 멀리까지 번져요.</li>
+    <li><b>흔들림</b>　걷거나 고개를 돌릴 때 흔들리는 정도예요. 단발에 넣은 포니테일처럼 많이 다른 머리는 원래 흔들림을 그대로 둬요. Scene 뷰에서는 머리가 멈춰 있으니 재생 모드에서 확인해 주세요.</li>
+  </ul>
+
+  <h3>볼륨과 길이</h3>
+  <!-- FIG shape_ko.png -->
+  <p><span class="ui">볼륨과 길이 다듬기</span>에서 전체, 앞머리, 옆머리, 뒷머리 중 하나를 고르고 슬라이더를 움직여요. 섞지 않은 원래 머리에도 쓸 수 있어요. 길어진 머리는 어깨나 가슴 위로 넘어가요.</p>
+  <p>한 곳만 바꾸고 싶으면 <span class="ui">아바타에서 다듬기</span>를 누르고 Scene 뷰에서 머리를 문지르세요. 당기기, 밀어 넣기, 길게, 짧게 브러시가 있고 Shift를 누르고 있으면 반대로 움직여요.</p>
+
+  <h3>부위가 잘못 나뉘었을 때</h3>
+  <p>앞머리여야 할 머리가 옆머리에 들어가 있으면 <span class="ui">부위가 잘못 나뉘었을 때</span>를 여세요. 맞는 부위를 고르고 그림에서 그 머리를 칠하면 돼요.</p>
+  <p class="note"><b>이용 약관 확인</b>섞어 써도 되는지는 헤어와 아바타마다 달라요. 각각의 이용 약관을 먼저 확인해 주세요.</p>
+</section>
+
+<section id="ko-see">
+  <h2>시스루 앞머리</h2>
+  <!-- FIG looks_ko.png -->
+  <p><span class="ui">비침</span> 탭에서 사진을 보고 골라요. 내 아바타를 찍은 사진이에요.</p>
+  <ul>
+    <li><b>눈가만 비치게</b>　눈에 가까울수록 앞머리가 옅어져요. 눈은 잘 보이고, 속눈썹은 반쯤, 눈썹은 희미하게 비쳐요. 처음에는 이걸로 되어 있어요.</li>
+    <li><b>살짝 투명하게</b>　앞머리 끝이 살짝 옅어져요. 눈과 눈썹 앞은 조금 더 비쳐요.</li>
+    <li><b>많이 투명하게</b>　앞머리 끝이 많이 옅어져서 얼굴이 잘 보여요.</li>
+    <li><b>아바타 그대로</b>　원래 비치는 앞머리가 들어 있는 아바타에서만 나와요. 모양은 그대로 두고 진하기만 바꿔요.</li>
+  </ul>
+  <h3>어디까지 비칠지 정하기</h3>
+  <p><span class="ui">뿌리에서 머리끝까지 비치는 정도</span>의 점을 끌면 그 높이가 얼마나 비칠지 바뀌어요. 빈 곳을 누르면 점이 생기고 오른쪽 클릭하면 지워져요. <span class="ui">끝단만</span>, <span class="ui">중간까지</span>, <span class="ui">전체</span> 버튼도 있어요('살짝 투명하게'와 '많이 투명하게'일 때).</p>
+  <p>자리를 더 자세히 정하려면 <span class="ui">비칠 곳 정하기</span>에서 <span class="ui">타원</span>이나 <span class="ui">직접 칠하기</span>로 바꾸세요. '눈가만 비치게'일 때 눈썹이나 속눈썹도 눈만큼 잘 보이게 할지도 여기서 골라요.</p>
+  <p>옆으로 돌면 조금씩 원래 머리로 돌아와요. 어느 각도까지 비칠지는 <span class="ui">세부 설정</span>의 <span class="ui">비치는 각도</span>에서 바꿔요. 뒤에서 봐도 눈이 비치지 않아요.</p>
+  <h3>가닥마다 따로 비치게</h3>
+  <p><span class="ui">가닥마다 따로 비치게</span>에서 머리 가닥을 골라 묶으면 그 가닥만 진하기를 다르게 할 수 있어요.</p>
+</section>
+
+<section id="ko-shadow">
+  <h2>앞머리 그림자</h2>
+  <p><span class="ui">그림자</span> 탭에서 얼굴에 지는 앞머리 그림자의 색, 진하기, 길이, 방향을 정해요. 조명이 바뀌어도 늘 정한 방향으로 져요. 앞머리가 아닌 머리에 그림자가 생기거나 그림자가 없는 앞머리가 있으면 <span class="ui">앞머리 고르기</span>에서 <span class="ui">직접 고르기</span>로 바꾸고 칠해 주세요.</p>
+</section>
+
+<section id="ko-colour">
+  <h2>머리색</h2>
+  <!-- FIG dyes_ko.png -->
+  <p><span class="ui">머리색</span> 탭에서 사진을 누르면 그 염색이 켜져요. 여러 개를 같이 써도 돼요.</p>
+  <ul>
+    <li><b>그라데이션</b>　머리 전체를 뿌리에서 머리끝까지 물들여요.</li>
+    <li><b>끝 투톤</b>　머리끝을 다른 색으로 바꿔요. 경계는 일자로도 뾰족하게도 할 수 있어요.</li>
+    <li><b>브릿지</b>　몇 가닥만 물들여요. <span class="ui">가닥 다시 고르기</span>를 누르면 다른 가닥에 들어가요.</li>
+    <li><b>테두리</b>　머리 가닥의 가장자리만 물들여요.</li>
+    <li><b>시크릿 투톤</b>　겉에서 안 보이는 안쪽 머리만 물들여요. 머리카락 사이로 살짝 보여요.</li>
+    <li><b>반반</b>　오른쪽이나 왼쪽 한쪽만 물들여요.</li>
+  </ul>
+  <p>색 말고도 물드는 길이, 경계를 얼마나 부드럽게 할지, 넣을 부위를 바꿀 수 있어요. <span class="ui">섞는 방식</span>의 <span class="ui">염색</span>은 머릿결과 음영을 남기고 색만 바꿔요.</p>
+  <p>가닥을 직접 고르고 싶으면 <span class="ui">가닥마다 따로 색 넣기</span>에서 묶음을 만들고 그림에서 가닥을 클릭하세요.</p>
+  <p>귀와 꼬리는 머리색을 따라가요. 원래 색으로 두고 싶으면 <span class="ui">귀·꼬리·액세서리 색</span>에서 이름을 눌러 끄세요. 리본이나 모자도 맞추고 싶으면 아바타 안에서 거기로 끌어다 놓으면 돼요. 귀 안쪽처럼 색이 다른 부분은 그대로 남아요.</p>
+</section>
+
+<section id="ko-saved">
+  <h2>저장하고 갈아입기</h2>
+  <!-- FIG insp_saved_ko.png -->
+  <p><span class="ui">머리 섞기</span> 탭의 <span class="ui">지금 머리 저장</span>을 누르면 섞은 머리와 자리, 머리색, 비침, 그림자를 한꺼번에 저장해요. 사진을 누르면 그 모습으로 바뀌고, ▾를 눌러 이름 바꾸기, 덮어쓰기, 지우기를 해요. <span class="ui">처음 상태</span>를 누르면 이 도구를 막 넣었을 때의 모습으로 돌아가요.</p>
+  <p>파일이 아니라 씬에 있는 아바타에 저장돼요. 씬도 저장해 두세요. 저장한 아바타에서만 쓸 수 있어요.</p>
+  <h3 id="ko-game">게임에서 갈아입기</h3>
+  <ol class="steps">
+    <li><span class="n">1</span><span>쓰고 싶은 머리를 저장해요.</span></li>
+    <li><span class="n">2</span><span><span class="ui">게임에서 갈아입기</span>를 켜요. 저장한 머리와 '처음 상태'가 모두 들어가요. 필요 없는 것은 사진의 스위치로 꺼 주세요.</span></li>
+    <li><span class="n">3</span><span>평소처럼 업로드해요. 게임에서는 업로드할 때의 머리로 시작해요.</span></li>
+  </ol>
+  <p class="note"><b>무게</b>머리를 많이 넣을수록 아바타가 무거워져요. 제작자가 아바타 여섯에 머리를 세 개씩 넣어 보니, 그중 가장 무거운 머리 하나만 넣었을 때보다 텍스처 메모리는 1.2~1.7배, PhysBone 수는 1.3~1.9배가 됐어요. VRChat은 숨은 머리의 PhysBone도 세기 때문에 퍼포먼스 랭크가 내려갈 수 있어요.</p>
+</section>
+
+<section id="ko-menu">
+  <h2>게임 안 메뉴</h2>
+  <!-- FIG insp_options_ko.png -->
+  <p>업로드하면 Expression 메뉴에 <b>Easy Hair</b>가 생겨요. 여기서 머리를 고르고 비침, 그림자, 머리색을 켜고 꺼요. 쓰지 않는 기능의 스위치는 들어가지 않아요.</p>
+  <ul>
+    <li><span class="ui">옵션</span> 탭에서 메뉴에 넣을 것, 이름, 위치를 정해요. <span class="ui">위치 고르기</span>를 누르면 게임과 똑같이 생긴 원형 메뉴가 열려요.</li>
+    <li><span class="ui">바꾼 상태 기억하기</span>가 켜져 있으면 월드를 옮겨도 마지막 상태가 남아요.</li>
+    <li>동기화 파라미터는 스위치 하나에 1비트, 머리 갈아입기에 8비트를 써요. 합계는 옵션 탭에 나와요.</li>
+  </ul>
+</section>
+
+<section id="ko-limits">
+  <h2>안 되는 것</h2>
+  <ul>
+    <li>lilToon이 아닌 셰이더(Poiyomi 등)로 된 머리에는 쓸 수 없어요. 그런 머리는 건드리지 않고 인스펙터에서 알려 줘요.</li>
+    <li>얼굴과 머리가 한 메시인 아바타에는 쓸 수 없어요.</li>
+    <li>PC 업로드 전용이에요. Quest와 Android는 지원하지 않아요.</li>
+    <li>머리는 씬에서 모자를 쓴 상태에 맞춰요. 게임에서 모자를 벗어도 머리는 눌린 모양 그대로예요. 높이 묶은 포니테일은 모자를 뚫고 나와요.</li>
+    <li>Epic Soul Translator로 변신하는 연출에는 업로드할 때의 머리가 나와요. 게임에서 갈아입었어도 그래요.</li>
+  </ul>
+</section>
+
+<section id="ko-faq">
+  <h2>자주 묻는 질문</h2>
+  <details><summary>부위를 골랐는데 아바타가 안 바뀌어요.</summary><p><span class="ui">합쳐보기</span>를 눌러 주세요. 누르기 전에는 업로드해도 원래 머리 그대로예요. 눌러도 안 바뀌면 <span class="ui">옵션</span> 탭의 <span class="ui">Scene 뷰에 미리 보기</span>가 켜져 있는지 확인해 주세요.</p></details>
+  <details><summary>제 아바타를 지원하지 않는 헤어도 쓸 수 있나요?</summary><p>쓸 수 있어요. lilToon 헤어라면 아바타 머리 크기에 맞춰 씌워요. 어긋난 곳은 <span class="ui">머리에 맞추기</span>에서 고치세요.</p></details>
+  <details><summary>'프로젝트에 있는 머리'에 안 나오는 헤어가 있어요.</summary><p>lilToon으로 된 머리만 나와요. lilToon인데도 안 나오면 그 프리팹을 칸에 끌어다 놓아 주세요.</p></details>
+  <details><summary>원래 파일이 바뀌나요?</summary><p>안 바뀌어요. 업로드할 때 복사본만 고쳐요. <code>Easy Hair Styler</code> 오브젝트를 지우면 아바타는 원래대로예요.</p></details>
+  <details><summary>얼마나 무거워지나요?</summary><p>쓰지 않는 부위의 폴리곤은 업로드할 때 빠져요. 비침, 그림자, 머리색은 머티리얼 슬롯을 늘려요. 몇 개 늘어나는지는 <span class="ui">옵션</span> 탭의 <span class="ui">얼굴과 머리 메시</span>에 나와요. 게임에서 갈아입는다면 <a href="#ko-game">무게 설명</a>을 봐 주세요.</p></details>
+  <details><summary>뒤에 선 사람의 눈이 제 머리에 비쳐요.</summary><p><span class="ui">옵션</span> 탭의 <span class="ui">다른 사람과 겹칠 때</span>에서 <span class="ui">내 번호</span>를 다른 번호로 바꾸고 다시 업로드해 주세요.</p></details>
+  <details><summary>뿌리와 머리끝 색이 뒤바뀐 가닥이 있어요.</summary><p><span class="ui">옵션</span> 탭의 <span class="ui">뿌리와 끝 고치기</span>에서 그 가닥의 뿌리나 끝을 칠해 주세요. 나머지 가닥은 자동 그대로예요.</p></details>
+</section>
+
+<section id="ko-info">
+  <h2>주의사항·문의</h2>
+  <ul>
+    <li>헤어와 아바타는 들어 있지 않아요. 이용할 권리가 있는 것에만 쓰고, 각각의 이용 약관을 따라 주세요.</li>
+    <li>본 상품을 사용하다 생긴 문제는 제작자가 책임지지 않아요.</li>
+    <li>이용 약관: <a href="../terms/">Easy Hair Styler 이용 약관</a></li>
+  </ul>
+  <h3>업데이트</h3>
+  <p>새 unitypackage를 그대로 임포트해 주세요. 인스펙터 제목 옆의 버전이 바뀌었는지 확인하면 돼요. 씬에 있는 설정과 저장한 머리는 남아요. 새 버전이 나오면 Unity 안에서 알려 줘요. 하루에 한 번 이 사이트의 최신 버전 목록만 읽고, 아바타나 프로젝트 정보는 보내지 않아요. 끄고 싶으면 <code>Tools &gt; Eukkbi_Soft &gt; Check for Updates</code>에서 끌 수 있어요.</p>
+  <h3>잘 안 될 때</h3>
+  <ol class="steps">
+    <li><span class="n">1</span><span>인스펙터의 <span class="ui">옵션</span> 탭에서 <span class="ui">문제가 생겼을 때 › 진단 정보 보기·보내기</span>를 눌러요. 아바타와 이 도구의 설정이 모이니 내용을 확인한 뒤 보내 주세요. 동의하고 눌렀을 때만 보내져요.</span></li>
+    <li><span class="n">2</span><span>화면에 나온 접수 번호를 BOOTH 메시지나 Discord로 알려 주세요. 보내기 싫으면 <span class="ui">복사만 하기</span>로 복사해서 메시지에 붙여 넣어 주세요.</span></li>
+  </ol>
+  <h3 id="ko-history">업데이트 기록</h3>
+  <ul><li>v1.0.0　공개</li></ul>
+  <h3>문의</h3>
+  <div class="contact"><span>BOOTH 메시지 / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="복사했어요">복사</button></div>
+</section>
+
+    </article>
+    <article data-lang="en" hidden>
+
+<section id="en-top">
+  <h1>The best parts of<br>the hair you own.</h1>
+  <p class="sub">Easy Hair Styler is a Unity tool for your avatar's hair. It splits hairstyles into bangs, sides, back and accessories, so you can wear just the parts you like. Size and colour are matched for you. The same tool lets the eyes show through the bangs, puts a bangs shadow on the face, and dyes only the ends or the inner layers.</p>
+  <p class="req"><span>Unity 2022.3</span><span>VRChat SDK Avatars 3.10+</span><span>Modular Avatar 1.19+</span><span>lilToon 2.4+</span><span>PC only</span></p>
+  <div class="quick" role="group" aria-label="Quick start"><div><span class="n">01</span>Select your avatar, then <b>Tools › Eukkbi_Soft › Easy Hair Styler</b></div><div><span class="n">02</span>On the <b>Mix</b> tab, click the pictures of the parts you want</div><div><span class="n">03</span>Press <b>Put it together</b></div><div><span class="n">04</span>Upload as usual</div></div>
+  <p><a href="https://eukkbi.booth.pm/items/9535179" target="_blank" rel="noopener">View on BOOTH</a></p>
+  <!-- FIG main_mix.png, main_see.png -->
+</section>
+
+<section id="en-install">
+  <h2>Install</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span>In VCC (VRChat Creator Companion), add <b>Modular Avatar</b> 1.19 or later and <b>lilToon</b> 2.4 or later to your project.</span></li>
+    <li><span class="n">2</span><span>Unzip the download and drag the unitypackage into Unity. It adds <code>Assets/Eukkbi_Soft/Easy_Hair_Styler</code> and <code>Assets/Eukkbi_Soft/Avatar_Diagnostics</code>, which is there for support.</span></li>
+    <li><span class="n">3</span><span>Select your avatar in the scene and choose <b>Tools › Eukkbi_Soft › Easy Hair Styler</b>. Dragging <code>Easy_Hair_Styler.prefab</code> onto the avatar does the same.</span></li>
+  </ol>
+  <p>Right away the eyes show through the bangs and the bangs cast a shadow on the face. If you don't want either, turn it off on the <span class="ui">See-through</span> or <span class="ui">Shadow</span> tab.</p>
+  <p>The only thing added to your avatar is one <code>Easy Hair Styler</code> object. You do everything in its inspector, and the Scene view follows every change. <span class="ui">Show original</span> brings back the look from before for a moment, or for as long as you hold it.</p>
+  <p class="note"><b>Which avatars work</b>Humanoid avatars with lilToon hair, where the face and the hair are separate meshes.</p>
+</section>
+
+<section id="en-mix">
+  <h2>Mixing hairstyles</h2>
+  <!-- FIG insp_mix_en.png -->
+  <ol class="steps">
+    <li><span class="n">1</span><span>On the <span class="ui">Mix</span> tab, add hairstyles under <span class="ui">Choose the parts</span>. The ones already in your project are listed as pictures under <span class="ui">Hair in your project</span>. Each picture shows the hair on your own avatar, so compare them and click. You can also drag the prefab of a hairstyle you bought, or of another avatar, into the box below.</span></li>
+    <li><span class="n">2</span><span>Every hairstyle is split into bangs, sides, back and accessories. Click a part to swap it in. ＋ keeps what you have now and wears that part as well. Click it again to take it out.</span></li>
+    <li><span class="n">3</span><span>Press <span class="ui">Put it together</span> to put it on the avatar. Nothing changes on the avatar until you do.</span></li>
+  </ol>
+  <p>Can't decide? Press <span class="ui">Mix at random</span>. You get a new mix each time, and Ctrl+Z takes you back to the last one.</p>
+
+  <h3>Fixing the position</h3>
+  <p>Added hair is fitted to the size of your avatar's head. If it sits wrong, change its size or move it under <span class="ui">Fit it to the head</span>. With <span class="ui">Move it on the avatar</span> you drag dots in the Scene view instead. <span class="ui">Back to the first fit</span> undoes your changes to the position.</p>
+  <p>Avatars with a hat or ears also get <span class="ui">Fit hat and ears</span>, which is on from the start. The hair goes under the hat, and ears and accessories move to the height of the new hair.</p>
+
+  <h3>Matching colour and look</h3>
+  <p>Under <span class="ui">Match colour and look</span>, pick the hair the others should follow. Their colour, shading, gloss, outline, painted strands, shape and sway are matched to it. To match only some of these, open <span class="ui">What to match</span>. If you'd rather leave every hairstyle as it came, pick <span class="ui">Don't match</span>.</p>
+  <ul>
+    <li><b>Blend the join</b>　Lets the colours run into each other where two hairstyles meet. The higher it is, the further they run.</li>
+    <li><b>Sway</b>　How the hair moves when you walk or turn your head. Hair that is very different, like a ponytail added to a bob, keeps its own sway. Hair doesn't move in the Scene view, so check it in Play mode.</li>
+  </ul>
+
+  <h3>Volume and length</h3>
+  <!-- FIG shape_en.png -->
+  <p>Under <span class="ui">Volume and length</span>, choose all of the hair, the bangs, the sides or the back, and move the sliders. This works on your avatar's own hair too, without mixing anything. Longer hair falls over the shoulders and chest.</p>
+  <p>To change just one spot, press <span class="ui">Shape it on the avatar</span> and brush the hair in the Scene view. The brushes are Pull out, Push in, Longer and Shorter. Hold Shift to do the opposite.</p>
+
+  <h3>When hair ends up in the wrong part</h3>
+  <p>If a strand of the bangs was counted as the sides, open <span class="ui">Hair in the wrong part?</span>, choose the right part and paint that hair in the picture.</p>
+  <p class="note"><b>Check the terms first</b>Whether you may combine hairstyles depends on each one and on the avatar. Please read their terms before you start.</p>
+</section>
+
+<section id="en-see">
+  <h2>See-through bangs</h2>
+  <!-- FIG looks_en.png -->
+  <p>Pick a look on the <span class="ui">See-through</span> tab. The pictures show your own avatar.</p>
+  <ul>
+    <li><b>Around the eyes</b>　The closer to the eyes, the thinner the bangs get. You see the eyes clearly, the lashes about half, and a hint of the brows. This is how it starts.</li>
+    <li><b>Sheer bangs</b>　The ends of the bangs get a little thinner, and a bit more so in front of the eyes and brows.</li>
+    <li><b>Clear bangs</b>　The ends get much thinner and more of the face shows.</li>
+    <li><b>Avatar's own</b>　Only on avatars that came with see-through bangs. Their shape stays, and you change how strong they are.</li>
+  </ul>
+  <h3>How far up it goes</h3>
+  <p>Drag the dots under <span class="ui">How clear from roots to tips</span> to set how clear the bangs are at each height. Click an empty spot to add a dot and right-click a dot to remove it. There are also buttons for <span class="ui">Tips only</span>, <span class="ui">Halfway</span> and <span class="ui">All</span>. You'll see this with "Sheer bangs" and "Clear bangs".</p>
+  <p>For more control, open <span class="ui">What shows and where</span> and switch the area to <span class="ui">Ellipse</span> or <span class="ui">Paint</span>. With "Around the eyes", this is also where you choose whether the brows and lashes show as clearly as the eyes.</p>
+  <p>As the head turns to the side, the bangs go back to solid hair little by little. You can set the angle with <span class="ui">Visible up to (°)</span> under <span class="ui">Fine settings</span>. From behind, the eyes never show through.</p>
+  <h3>Strand by strand</h3>
+  <p>With <span class="ui">See-through by strand</span> you put strands into a group and give that group its own opacity.</p>
+</section>
+
+<section id="en-shadow">
+  <h2>Bangs shadow</h2>
+  <p>On the <span class="ui">Shadow</span> tab, set the colour, strength, length and direction of the shadow the bangs cast on the face. It always falls the way you set it, whatever the lighting. If other hair casts a shadow, or some of the bangs don't, open <span class="ui">Choose the bangs</span>, switch to <span class="ui">By hand</span> and paint them.</p>
+</section>
+
+<section id="en-colour">
+  <h2>Hair colour</h2>
+  <!-- FIG dyes_en.png -->
+  <p>Click a picture on the <span class="ui">Colour</span> tab to turn that dye on. You can use several at once.</p>
+  <ul>
+    <li><b>Gradient</b>　Runs over all the hair, from roots to tips.</li>
+    <li><b>Two-tone</b>　Gives the ends another colour, with a straight or a jagged border.</li>
+    <li><b>Streaks</b>　Dyes just a few strands. <span class="ui">Pick other strands</span> moves the colour to different ones.</li>
+    <li><b>Edges</b>　Colours only the edges of each strand.</li>
+    <li><b>Peekaboo</b>　Dyes only the inner hair you don't see from outside. It peeks out between the strands.</li>
+    <li><b>Split</b>　Dyes the left or the right side of the head.</li>
+  </ul>
+  <p>Besides the colour, you can change how far up the dye goes, how soft its border is and which parts of the hair take it. Under <span class="ui">Blending</span>, <span class="ui">Dye</span> changes the colour and leaves the painted strands and shading in place.</p>
+  <p>To choose strands yourself, make a group under <span class="ui">Colour by strand</span> and click them in the picture.</p>
+  <p>Animal ears and tails take the colour of the hair. To keep one in its own colour, click its name under <span class="ui">Ears, tail and accessories</span> to turn it off. To match a ribbon or a hat as well, drag it there from your avatar. Parts in another colour, like the inside of an ear, stay as they are.</p>
+</section>
+
+<section id="en-saved">
+  <h2>Saving and switching</h2>
+  <!-- FIG insp_saved_en.png -->
+  <p><span class="ui">Save this hairstyle</span> on the <span class="ui">Mix</span> tab keeps the mix, its position, the hair colour, the see-through and the shadow together. Click a picture to wear that look. Under ▾ you can rename, replace or delete it. <span class="ui">Start</span> brings back the look from the moment you added the tool.</p>
+  <p>Hairstyles are saved on the avatar in the scene, not as files, so save the scene too. They only work on that avatar.</p>
+  <h3 id="en-game">Switch hairstyles in the game</h3>
+  <ol class="steps">
+    <li><span class="n">1</span><span>Save the hairstyles you want to use.</span></li>
+    <li><span class="n">2</span><span>Turn on <span class="ui">Switch hairstyles in the game</span>. All your saved hairstyles and "Start" go in. Use the switch on a picture to leave one out.</span></li>
+    <li><span class="n">3</span><span>Upload as usual. In the game you start with the hairstyle you uploaded in.</span></li>
+  </ol>
+  <p class="note"><b>Weight</b>Every hairstyle you add makes the avatar heavier. We tried three hairstyles on each of six avatars. Compared with uploading only the heaviest of the three, texture memory was 1.2 to 1.7 times as large, and there were 1.3 to 1.9 times as many PhysBones. VRChat also counts the PhysBones of hidden hairstyles, so your performance rank may drop.</p>
+</section>
+
+<section id="en-menu">
+  <h2>In-game menu</h2>
+  <!-- FIG insp_options_en.png -->
+  <p>After the upload, the Expression menu has an <b>Easy Hair</b> page. Pick a hairstyle there, and turn the see-through, the shadow and the hair colour on and off. Features you don't use don't get a switch.</p>
+  <ul>
+    <li>On the <span class="ui">Options</span> tab, choose what goes in the menu, its name and its place. <span class="ui">Choose the place</span> opens a round menu like the one in the game.</li>
+    <li>With <span class="ui">Remember what I switched</span> on, the last state stays when you change worlds.</li>
+    <li>Each switch uses 1 synced bit, and switching hairstyles uses 8. The Options tab shows the total.</li>
+  </ul>
+</section>
+
+<section id="en-limits">
+  <h2>What it can't do</h2>
+  <ul>
+    <li>Hair with a shader other than lilToon (Poiyomi, for example) isn't supported. It's left as it is, and a note in the inspector tells you.</li>
+    <li>Avatars whose face and hair are one mesh don't work.</li>
+    <li>It's for PC uploads only, not for Quest or Android.</li>
+    <li>The hair is fitted to the hat the avatar wears in the scene. Take the hat off in the game and the hair keeps its pressed-down shape. A high ponytail goes through the hat.</li>
+    <li>When you change bodies with Epic Soul Translator, the effect shows the hairstyle you uploaded in, even if you switched to another one in the game.</li>
+  </ul>
+</section>
+
+<section id="en-faq">
+  <h2>FAQ</h2>
+  <details><summary>I picked some parts, but my avatar looks the same.</summary><p>Press <span class="ui">Put it together</span>. Until then, an upload still has the original hair. If nothing changes after that either, check that <span class="ui">Preview in the Scene view</span> is on, on the <span class="ui">Options</span> tab.</p></details>
+  <details><summary>Can I use a hairstyle that wasn't made for my avatar?</summary><p>Yes. Any lilToon hairstyle is fitted to the size of your avatar's head. If something sits wrong, fix it under <span class="ui">Fit it to the head</span>.</p></details>
+  <details><summary>A hairstyle is missing from "Hair in your project".</summary><p>Only lilToon hair is listed. If yours is lilToon and still isn't there, drag its prefab into the box.</p></details>
+  <details><summary>Does it change my original files?</summary><p>No. Only the copy made for the upload is changed. Delete the <code>Easy Hair Styler</code> object and the avatar is as it was.</p></details>
+  <details><summary>How much heavier does my avatar get?</summary><p>The polygons of parts you don't wear are removed at upload. See-through, shadow and hair colour add material slots. The <span class="ui">Options</span> tab shows how many, under <span class="ui">Face and hair meshes</span>. If you switch hairstyles in the game, see <a href="#en-game">the note on weight</a>.</p></details>
+  <details><summary>I can see the eyes of someone behind me through my hair.</summary><p>On the <span class="ui">Options</span> tab, under <span class="ui">When you overlap with others</span>, change <span class="ui">My number</span> and upload again.</p></details>
+  <details><summary>On some strands, the root and tip colours are swapped.</summary><p>On the <span class="ui">Options</span> tab, use <span class="ui">Fix roots and tips</span> to paint the root or the tip of that strand. The other strands stay automatic.</p></details>
+</section>
+
+<section id="en-info">
+  <h2>Notes and contact</h2>
+  <ul>
+    <li>No hairstyles or avatars are included. Use the tool only with ones you have the right to use, and follow the terms of each.</li>
+    <li>The author is not responsible for any trouble caused by using this product.</li>
+    <li>Terms: <a href="../terms/">Easy Hair Styler terms of use</a></li>
+  </ul>
+  <h3>Updating</h3>
+  <p>Import the new unitypackage over the old one, then check that the version next to the title in the inspector has changed. Your settings and saved hairstyles in the scene stay. Unity tells you when a new version is out. Once a day it reads the list of latest versions from this site; nothing about your avatar or project is sent. You can turn this off under <code>Tools &gt; Eukkbi_Soft &gt; Check for Updates</code>.</p>
+  <h3>When something doesn't work</h3>
+  <ol class="steps">
+    <li><span class="n">1</span><span>On the <span class="ui">Options</span> tab of the inspector, press <span class="ui">If something goes wrong › View and send diagnostics</span>. It collects the settings of your avatar and this tool. Look through them first; they're only sent if you agree and press send.</span></li>
+    <li><span class="n">2</span><span>Tell us the reference number it shows, by BOOTH message or on Discord. If you'd rather not send anything, press <span class="ui">Copy only</span> and paste it into a message.</span></li>
+  </ol>
+  <h3 id="en-history">Update history</h3>
+  <ul><li>v1.0.0　First release</li></ul>
+  <h3>Contact</h3>
+  <div class="contact"><span>BOOTH message / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="Copied">Copy</button></div>
+</section>
+
+    </article>
+
+  </main>
+</div>
+
+<footer class="site-foot">© Easy Hair Styler · Eukkbi_Soft</footer>
+
+<script>
+  (function () {
+    var LANGS = ["ja", "ko", "en"];
+    var KEY = "ehs-manual-lang";
+
+    function stored() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function store(lang) { try { localStorage.setItem(KEY, lang); } catch (e) { /* private window */ } }
+
+    // #ko / #ja / #en (or a section such as #ko-install) picks the language, then a saved choice, then the browser's.
+    function initial() {
+      var hash = location.hash.replace("#", "");
+      var fromHash = hash.split("-")[0];
+      if (LANGS.indexOf(fromHash) >= 0) return fromHash;
+      var saved = stored();
+      if (LANGS.indexOf(saved) >= 0) return saved;
+      var nav = (navigator.language || "").toLowerCase().slice(0, 2);
+      return LANGS.indexOf(nav) >= 0 ? nav : "en";
+    }
+
+    function apply(lang) {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-lang]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-lang") !== lang;
+      });
+      document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+        button.setAttribute("aria-pressed", String(button.getAttribute("data-set-lang") === lang));
+      });
+    }
+
+    document.querySelectorAll("[data-set-lang]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        var lang = button.getAttribute("data-set-lang");
+        apply(lang);
+        store(lang);
+        window.scrollTo({ top: 0 });
+      });
+    });
+
+    document.querySelectorAll(".copy").forEach(function (button) {
+      var label = button.textContent;
+      button.addEventListener("click", function () {
+        var text = button.getAttribute("data-copy");
+        var done = function () {
+          button.textContent = button.getAttribute("data-done");
+          setTimeout(function () { button.textContent = label; }, 1600);
+        };
+        var select = function () {
+          var id = button.parentNode.querySelector(".id");
+          var range = document.createRange();
+          range.selectNodeContents(id);
+          var selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, select);
+        } else {
+          select();
+        }
+      });
+    });
+
+
+    // table of contents: mark the section being read
+    var links = {};
+    document.querySelectorAll(".toc a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+    if ("IntersectionObserver" in window) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting || !links[e.target.id]) return;
+          Object.keys(links).forEach(function (k) { links[k].removeAttribute("aria-current"); });
+          links[e.target.id].setAttribute("aria-current", "true");
+        });
+      }, { rootMargin: "-80px 0px -70% 0px" });
+      document.querySelectorAll("main section[id]").forEach(function (s) { spy.observe(s); });
+    }
+
+    apply(initial());
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.scrollIntoView) target.scrollIntoView();
+  })();
+</script>
+<script src="../../assets/wordmark.js"></script>
+</body>
+</html>

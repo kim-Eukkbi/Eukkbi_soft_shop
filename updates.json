@@ -49,6 +49,18 @@
       "en": "Tights you had shortened, or removed parts from, could show gaps once you took clothes off in game. That's fixed. If you've seen this, update and upload your avatar again."
     },
     {
+      "name": "Easy Hair Styler",
+      "nameJa": "イージーヘアスタイラー",
+      "nameKo": "이지 헤어 스타일러",
+      "type": "EasyBangs.EditorScripts.EasyBangsText",
+      "version": "1.0.0",
+      "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
+      "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
+      "ja": "最初のバージョンです。",
+      "ko": "첫 버전이에요.",
+      "en": "First release."
+    },
+    {
       "name": "Avatar Diagnostics",
       "type": "EukkbiSoft.AvatarDiagnostics.UpdateCheck",
       "version": "1.1.0",
