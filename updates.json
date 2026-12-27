@@ -53,12 +53,12 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "体型を変えたアバターで、追加した髪型が頭の上に浮いてしまうことがあったのを直しました。すでに追加した髪型は「最初の位置に戻す」を押すと合わせ直します。「テクスチャの質感もそろえる」のスイッチが、すぐ見える所に出ました。オフにすると、毛筋は元のテクスチャのまま、色だけをそろえます。今の見た目でよければ、アバターをアップロードし直す必要はありません。",
-      "ko": "체형을 바꾼 아바타에서 넣은 머리가 위로 떠 있던 문제를 고쳤어요. 이미 넣은 머리는 '처음 맞춤으로'를 누르면 다시 맞춰져요. '텍스처 느낌도 맞추기' 스위치를 바로 보이는 곳에 꺼내 뒀어요. 끄면 결은 원래 텍스처 그대로 두고 색만 맞춰요. 지금 모습이 마음에 들면 아바타를 다시 업로드하지 않아도 돼요.",
-      "en": "On avatars with a changed body, added hair could float above the head. That's fixed. For hair you've already added, press \"Back to the first fit\" and it's fitted again. The \"Match the texture too\" switch is now in plain sight. Turn it off and the strands stay as in the hair's own texture, with only the colour matched. If you like how your avatar looks now, there's no need to upload it again."
+      "ja": "髪キメラのアバターを入れると、一部の髪が抜けていたのを直しました。いま見えているとおりの髪型が入ります。すでに追加した髪型は「×」で外して、もう一度入れてください。自分のアバターが髪キメラの方は、髪をすべて見つけるようになったので、見た目を確かめてからアップロードしてください。",
+      "ko": "키메라 아바타를 넣으면 머리 일부가 빠지던 문제를 고쳤어요. 이제 보이는 그대로 들어와요. 이미 넣은 머리는 '×'로 뺐다가 다시 넣어 주세요. 내 아바타가 키메라라면 이제 머리를 전부 찾으니, 모습을 한번 확인하고 업로드해 주세요.",
+      "en": "If you added an avatar that already wears hair from several makers, some of it was left out. Now you get the hairstyle as you see it. For hair you've already added, take it off with \"×\" and add it again. If your own avatar wears such a mix, all of its hair is found now, so check how it looks before you upload."
     },
     {
       "name": "Avatar Diagnostics",
