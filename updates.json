@@ -53,12 +53,12 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "最初のバージョンです。",
-      "ko": "첫 버전이에요.",
-      "en": "First release."
+      "ja": "体型を変えたアバターで、追加した髪型が頭の上に浮いてしまうことがあったのを直しました。すでに追加した髪型は「最初の位置に戻す」を押すと合わせ直します。「テクスチャの質感もそろえる」のスイッチが、すぐ見える所に出ました。オフにすると、毛筋は元のテクスチャのまま、色だけをそろえます。今の見た目でよければ、アバターをアップロードし直す必要はありません。",
+      "ko": "체형을 바꾼 아바타에서 넣은 머리가 위로 떠 있던 문제를 고쳤어요. 이미 넣은 머리는 '처음 맞춤으로'를 누르면 다시 맞춰져요. '텍스처 느낌도 맞추기' 스위치를 바로 보이는 곳에 꺼내 뒀어요. 끄면 결은 원래 텍스처 그대로 두고 색만 맞춰요. 지금 모습이 마음에 들면 아바타를 다시 업로드하지 않아도 돼요.",
+      "en": "On avatars with a changed body, added hair could float above the head. That's fixed. For hair you've already added, press \"Back to the first fit\" and it's fitted again. The \"Match the texture too\" switch is now in plain sight. Turn it off and the strands stay as in the hair's own texture, with only the colour matched. If you like how your avatar looks now, there's no need to upload it again."
     },
     {
       "name": "Avatar Diagnostics",

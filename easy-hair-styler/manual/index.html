@@ -124,11 +124,11 @@
   <p>迷ったら <span class="ui">ランダムで組み合わせる</span> を押してみてください。押すたびに組み合わせが変わり、Ctrl+Z でひとつ前に戻ります。</p>
 
   <h3>位置を直す</h3>
-  <p>髪型は頭の大きさに合わせて自動でかぶさります。ずれているときは <span class="ui">頭に合わせる</span> で大きさ、上下、前後を動かします。<span class="ui">アバターの上で動かす</span> を押すと、シーンビューで点をドラッグして動かせます。<span class="ui">最初の位置に戻す</span> で自動の位置に戻ります。</p>
+  <p>髪型は頭の大きさに合わせて自動でかぶさります。ずれているときは <span class="ui">頭に合わせる</span> で大きさ、上下、前後を動かします。<span class="ui">アバターの上で動かす</span> を押すと、シーンビューで点をドラッグして動かせます。<span class="ui">最初の位置に戻す</span> を押すと、自動で合わせ直します。</p>
   <p>帽子や耳のあるアバターでは <span class="ui">帽子と耳を合わせる</span> が出ます（最初からオン）。髪は帽子の下に収まり、耳や髪飾りは新しい髪の高さに合わせて動きます。</p>
 
   <h3>色と質感をそろえる</h3>
-  <p><span class="ui">色と質感をそろえる</span> で、お手本にする髪を写真で選びます。ほかの髪の色、影、ツヤ、輪郭線、描き込み、形、揺れ方がその髪に合います。一部だけそろえたいときは <span class="ui">そろえるものを選ぶ</span> を開いてください。元のままがよければ <span class="ui">そろえない</span> を選びます。</p>
+  <p><span class="ui">色と質感をそろえる</span> で、お手本にする髪を写真で選びます。ほかの髪の色、影、ツヤ、輪郭線、形、揺れ方がその髪に合います。<span class="ui">テクスチャの質感もそろえる</span> がオンのときは、テクスチャの毛筋も似せて描き直します。元の毛筋を残したいときはオフにしてください。一部だけそろえたいときは <span class="ui">そろえるものを選ぶ</span> を開いてください。元のままがよければ <span class="ui">そろえない</span> を選びます。</p>
   <ul>
     <li><b>つなぎ目をなじませる</b>　髪と髪が出会う所の色を、境目が見えないようにつなぎます。上げるほど遠くまでなじみます。</li>
     <li><b>揺れ</b>　歩いたり首を振ったりしたときの揺れ方です。ショートに足したポニーテールのように大きく違う髪は、元の揺れ方のまま残します。シーンビューの髪は動かないので、再生モードで確かめてください。</li>
@@ -246,7 +246,7 @@
     <li><span class="n">2</span><span>表示された受付番号を、BOOTHのメッセージか Discord でお知らせください。送りたくないときは <span class="ui">コピーだけ</span> でコピーして、メッセージに貼り付けてください。</span></li>
   </ol>
   <h3 id="ja-history">更新履歴</h3>
-  <ul><li>v1.0.0　公開</li></ul>
+  <ul><li>v1.0.1　体型を変えたアバターで、追加した髪型が頭の上に浮いてしまうことがあったのを直しました。すでに追加した髪型は「最初の位置に戻す」を押すと合わせ直します。「色と質感をそろえる」に「テクスチャの質感もそろえる」のスイッチを出しました。オフにすると、毛筋は元のテクスチャのまま、色だけをそろえます（1.0.0では「そろえるものを選ぶ」の中の「描き込み」でした）。</li><li>v1.0.0　公開</li></ul>
   <h3>お問い合わせ</h3>
   <div class="contact"><span>BOOTH のメッセージ / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="コピーしました">コピー</button></div>
 </section>
@@ -286,11 +286,11 @@
   <p>뭘 고를지 모르겠으면 <span class="ui">랜덤으로 섞기</span>를 눌러 보세요. 누를 때마다 조합이 바뀌고 Ctrl+Z를 누르면 앞의 조합으로 돌아가요.</p>
 
   <h3>자리 고치기</h3>
-  <p>머리는 아바타의 머리 크기에 맞춰 자동으로 씌워져요. 어긋났으면 <span class="ui">머리에 맞추기</span>에서 크기, 위아래, 앞뒤를 움직이세요. <span class="ui">아바타에서 끌어서 맞추기</span>를 누르면 Scene 뷰에서 점을 끌어 옮길 수 있어요. <span class="ui">처음 맞춤으로</span>를 누르면 자동으로 맞춘 자리로 돌아가요.</p>
+  <p>머리는 아바타의 머리 크기에 맞춰 자동으로 씌워져요. 어긋났으면 <span class="ui">머리에 맞추기</span>에서 크기, 위아래, 앞뒤를 움직이세요. <span class="ui">아바타에서 끌어서 맞추기</span>를 누르면 Scene 뷰에서 점을 끌어 옮길 수 있어요. <span class="ui">처음 맞춤으로</span>를 누르면 자동으로 다시 맞춰요.</p>
   <p>모자나 귀가 있는 아바타에서는 <span class="ui">모자와 귀 맞추기</span>가 나와요(처음부터 켜져 있어요). 머리는 모자 밑으로 들어가고, 귀와 장식은 새 머리 높이에 맞춰 움직여요.</p>
 
   <h3>색과 느낌 맞추기</h3>
-  <p><span class="ui">색과 느낌 맞추기</span>에서 기준이 될 머리를 사진으로 골라요. 나머지 머리의 색, 음영, 윤기, 외곽선, 머릿결, 모양, 흔들림이 그 머리를 따라가요. 몇 가지만 맞추고 싶으면 <span class="ui">따라갈 것 고르기</span>를 여세요. 원래대로가 좋으면 <span class="ui">안 맞춤</span>을 고르면 돼요.</p>
+  <p><span class="ui">색과 느낌 맞추기</span>에서 기준이 될 머리를 사진으로 골라요. 나머지 머리의 색, 음영, 윤기, 외곽선, 모양, 흔들림이 그 머리를 따라가요. <span class="ui">텍스처 느낌도 맞추기</span>가 켜져 있으면 텍스처에 그려진 결도 비슷하게 다시 그려요. 원래 결을 두고 싶으면 끄세요. 몇 가지만 맞추고 싶으면 <span class="ui">따라갈 것 고르기</span>를 여세요. 원래대로가 좋으면 <span class="ui">안 맞춤</span>을 고르면 돼요.</p>
   <ul>
     <li><b>이음매 부드럽게</b>　머리끼리 만나는 곳의 색을 경계가 안 보이게 이어 줘요. 높일수록 더 멀리까지 번져요.</li>
     <li><b>흔들림</b>　걷거나 고개를 돌릴 때 흔들리는 정도예요. 단발에 넣은 포니테일처럼 많이 다른 머리는 원래 흔들림을 그대로 둬요. Scene 뷰에서는 머리가 멈춰 있으니 재생 모드에서 확인해 주세요.</li>
@@ -408,7 +408,7 @@
     <li><span class="n">2</span><span>화면에 나온 접수 번호를 BOOTH 메시지나 Discord로 알려 주세요. 보내기 싫으면 <span class="ui">복사만 하기</span>로 복사해서 메시지에 붙여 넣어 주세요.</span></li>
   </ol>
   <h3 id="ko-history">업데이트 기록</h3>
-  <ul><li>v1.0.0　공개</li></ul>
+  <ul><li>v1.0.1　체형을 바꾼 아바타에서 넣은 머리가 위로 떠 있던 문제를 고쳤어요. 이미 넣은 머리는 '처음 맞춤으로'를 누르면 다시 맞춰져요. '색과 느낌 맞추기'에 '텍스처 느낌도 맞추기' 스위치를 꺼내 뒀어요. 끄면 결은 원래 텍스처 그대로 두고 색만 맞춰요(1.0.0에서는 '따라갈 것 고르기' 안의 '머릿결'이었어요).</li><li>v1.0.0　공개</li></ul>
   <h3>문의</h3>
   <div class="contact"><span>BOOTH 메시지 / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="복사했어요">복사</button></div>
 </section>
@@ -448,11 +448,11 @@
   <p>Can't decide? Press <span class="ui">Mix at random</span>. You get a new mix each time, and Ctrl+Z takes you back to the last one.</p>
 
   <h3>Fixing the position</h3>
-  <p>Added hair is fitted to the size of your avatar's head. If it sits wrong, change its size or move it under <span class="ui">Fit it to the head</span>. With <span class="ui">Move it on the avatar</span> you drag dots in the Scene view instead. <span class="ui">Back to the first fit</span> undoes your changes to the position.</p>
+  <p>Added hair is fitted to the size of your avatar's head. If it sits wrong, change its size or move it under <span class="ui">Fit it to the head</span>. With <span class="ui">Move it on the avatar</span> you drag dots in the Scene view instead. <span class="ui">Back to the first fit</span> fits it again by itself and takes back what you moved.</p>
   <p>Avatars with a hat or ears also get <span class="ui">Fit hat and ears</span>, which is on from the start. The hair goes under the hat, and ears and accessories move to the height of the new hair.</p>
 
   <h3>Matching colour and look</h3>
-  <p>Under <span class="ui">Match colour and look</span>, pick the hair the others should follow. Their colour, shading, gloss, outline, painted strands, shape and sway are matched to it. To match only some of these, open <span class="ui">What to match</span>. If you'd rather leave every hairstyle as it came, pick <span class="ui">Don't match</span>.</p>
+  <p>Under <span class="ui">Match colour and look</span>, pick the hair the others should follow. Their colour, shading, gloss, outline, shape and sway are matched to it. With <span class="ui">Match the texture too</span> on, the strands painted in the texture are redrawn to look like it as well; turn it off to keep the hair's own. To match only some of these, open <span class="ui">What to match</span>. If you'd rather leave every hairstyle as it came, pick <span class="ui">Don't match</span>.</p>
   <ul>
     <li><b>Blend the join</b>　Lets the colours run into each other where two hairstyles meet. The higher it is, the further they run.</li>
     <li><b>Sway</b>　How the hair moves when you walk or turn your head. Hair that is very different, like a ponytail added to a bob, keeps its own sway. Hair doesn't move in the Scene view, so check it in Play mode.</li>
@@ -570,7 +570,7 @@
     <li><span class="n">2</span><span>Tell us the reference number it shows, by BOOTH message or on Discord. If you'd rather not send anything, press <span class="ui">Copy only</span> and paste it into a message.</span></li>
   </ol>
   <h3 id="en-history">Update history</h3>
-  <ul><li>v1.0.0　First release</li></ul>
+  <ul><li>v1.0.1　On avatars with a changed body, added hair could float above the head. That's fixed. For hair you've already added, press "Back to the first fit" and it's fitted again. The "Match the texture too" switch now stands on the "Match colour and look" card. Turn it off and the strands stay as in the hair's own texture, with only the colour matched (in 1.0.0 it was "Strands" under "What to match").</li><li>v1.0.0　First release</li></ul>
   <h3>Contact</h3>
   <div class="contact"><span>BOOTH message / Discord</span><span class="id">eukkbi_soft</span><button type="button" class="copy" data-copy="eukkbi_soft" data-done="Copied">Copy</button></div>
 </section>
