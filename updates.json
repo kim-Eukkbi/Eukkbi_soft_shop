@@ -47,14 +47,14 @@
       "nameJa": "イージータイツメーカー",
       "nameKo": "이지 타이즈 메이커",
       "type": "EasyTightsMaker.EditorScripts.EasyTightsEditor",
-      "version": "1.4.2",
+      "version": "1.4.3",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-tights-maker/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Tights_Maker",
-      "ja": "インスペクターが中国語（簡体字と繁体字）でも使えるようになりました。言語は、右上のリストから選べます。ほかの機能は変わっていないので、アバターをアップロードし直さなくて大丈夫です。",
-      "ko": "인스펙터를 중국어(간체와 번체)로도 쓸 수 있어요. 언어는 오른쪽 위 목록에서 골라요. 다른 기능은 그대로라서 아바타를 다시 업로드하지 않아도 돼요.",
-      "en": "The inspector now comes in Chinese, both Simplified and Traditional. Pick your language from the list at the top right. Nothing else has changed, so you don't need to upload your avatar again.",
-      "zhHans": "Inspector 现在支持简体中文和繁体中文了。语言可以在右上角的列表里选择。其他功能没有变化，不需要重新上传模型。",
-      "zhHant": "Inspector 現在支援簡體中文和繁體中文了。語言可以在右上角的清單裡選擇。其他功能沒有變化，不需要重新上傳模型。"
+      "ja": "触れるとへこむシェーダーを一緒に使っていると、白など明るい色の透けるタイツの、触れた所だけが黒く破れたように見えることがあったのを直しました。新しい版を入れて Unity でアバターのシーンを開くと、前に作ったタイツも一緒に直ります。そのあと、アバターをアップロードし直してください。そういうシェーダーを使っていなければ、アップロードし直さなくて大丈夫です。",
+      "ko": "닿으면 들어가는 셰이더를 같이 쓰면, 흰색처럼 밝은 비치는 타이즈에서 닿은 자리만 검게 찢어진 것처럼 보이던 문제를 고쳤어요. 새 버전을 넣고 Unity에서 아바타가 있는 씬을 열면 전에 만든 타이즈도 같이 고쳐져요. 그다음 아바타를 다시 업로드해 주세요. 그런 셰이더를 안 쓰면 다시 업로드하지 않아도 돼요.",
+      "en": "Fixed white and other light sheer tights looking torn and black where they're touched, which could happen together with a shader that dents under a finger. Install the new version and open your avatar's scene in Unity: tights you've already made are fixed too. Then upload your avatar again. If you don't use a shader like that, you don't need to.",
+      "zhHans": "修复了一个问题：同时使用触碰后会凹陷的着色器时，白色等浅色的半透明丝袜，被碰到的地方看起来像破了一块黑洞。安装新版本后，在 Unity 里打开模型所在的场景，之前做好的丝袜也会一起修好。之后请重新上传模型。没有使用这类着色器的话，不需要重新上传。",
+      "zhHant": "修正了一個問題：同時使用觸碰後會凹陷的著色器時，白色等淺色的半透明絲襪，被碰到的地方看起來像破了一塊黑洞。安裝新版本後，在 Unity 裡開啟模型所在的場景，之前做好的絲襪也會一起修好。之後請重新上傳模型。沒有使用這類著色器的話，不需要重新上傳。"
     },
     {
       "name": "Easy Hair Styler",
