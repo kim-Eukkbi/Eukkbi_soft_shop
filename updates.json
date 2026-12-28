@@ -61,12 +61,12 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "追加した髪のテクスチャが軽くなり、組み合わせた髪の色もそろいやすくなりました。髪に入れる模様、位置や傾きの調整、髪が体にめり込みにくくなる設定も追加しています。軽さと色は、アバターをアップロードし直すと反映されます。",
-      "ko": "넣은 헤어의 텍스처가 가벼워지고, 섞은 머리의 색도 더 잘 맞아요. 머리에 넣는 무늬, 위치와 기울기 조절, 머리가 몸을 덜 뚫게 하는 설정도 생겼어요. 용량과 색은 아바타를 다시 업로드해야 바뀌어요.",
-      "en": "Added hair has lighter textures, and mixed hair matches in colour more closely. There are also patterns for the hair, finer control over its position and tilt, and a setting that keeps more of the hair out of the body. Upload your avatar again to get the lighter textures and the closer colours."
+      "ja": "髪を組み合わせるときの計算とアップロードのときの処理が速くなりました。髪を組み合わせずに、透け・影・髪色だけを使うためのスイッチもあります。Modular Avatar の Mesh Cutter で切った顔では、プレビューにだけ透けと影が出ていませんでした（アップロードには反映されています）。いまはプレビューにも出ます。髪の見た目は変わらないので、アップロードし直さなくて大丈夫です。",
+      "ko": "머리를 섞을 때의 계산과 업로드할 때의 처리가 빨라졌어요. 머리를 섞지 않고 비침, 그림자, 머리색만 쓰는 스위치도 생겼어요. Modular Avatar의 Mesh Cutter로 자른 얼굴은 미리 보기에만 비침과 그림자가 안 나왔어요(업로드에는 정상으로 적용돼요). 이제 미리 보기에도 나와요. 머리 모습은 그대로라서 다시 업로드하지 않아도 돼요.",
+      "en": "Mixing hair and the work done at upload are faster. There's also a switch for using only the see-through, the shadow and the colours, without mixing. On a face cut with Modular Avatar's Mesh Cutter, only the preview was missing the see-through and the shadow (uploads have them). The preview shows them now, too. Your hair looks the same, so you don't need to upload again."
     },
     {
       "name": "Avatar Diagnostics",
