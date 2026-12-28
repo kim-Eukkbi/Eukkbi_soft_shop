@@ -53,12 +53,12 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "ツートンに染められるようになりました。色は2つとも選べて、分ける角度と位置も変えられます。lilToonMulti の髪が真っ白になること、画面全体に影をつけるギミックと一緒に使うと前髪が透けること、横から見ると前髪の影が耳や首に落ちることがあったのも直しています。更新したら見た目を確かめて、アバターをもう一度アップロードしてください。",
-      "ko": "투톤 염색이 생겼어요. 두 색을 따로 고르고, 나누는 각도와 위치도 바꿀 수 있어요. lilToonMulti로 된 헤어가 하얗게 날아가던 것, 화면 전체에 그림자를 씌우는 기믹과 같이 쓰면 앞머리가 비치던 것, 옆에서 볼 때 앞머리 그림자가 귀나 목에 지던 것도 고쳤어요. 업데이트한 다음 모습을 확인하고 아바타를 다시 업로드해 주세요.",
-      "en": "Two-tone hair is here: pick both colours, then turn and move the line between them. Also fixed: hair on the lilToonMulti shader turning white, bangs turning clear next to gimmicks that shade the whole screen, and the bangs shadow falling on the ears and neck from the side. After updating, check how the hair looks and upload your avatar again."
+      "ja": "透明なもの越しに見ると、アバターによっては前髪が消えることがあったのを直しました。束を1つだけ染めたときに、耳や角まで同じ色になることもなくなりました。インスペクターは使いやすくなり、Unity が止まる時間も短くなっています。前髪が消えていた方と、耳や角に色が付いていた方は、更新してからアバターをもう一度アップロードしてください。v1.1.0 をお使いで当てはまらない方は、アップロードし直さなくて大丈夫です。",
+      "ko": "투명한 물체 너머로 보면 일부 아바타에서 앞머리가 사라질 때가 있던 문제를 고쳤어요. 가닥 하나만 물들였는데 귀나 뿔까지 물들던 것도 고쳤고, 인스펙터가 쓰기 편해지고 Unity가 멈추는 시간도 줄었어요. 앞머리가 사라졌거나 귀나 뿔에 색이 들어갔다면 업데이트한 다음 아바타를 다시 업로드해 주세요. v1.1.0을 쓰고 있고 해당되지 않으면 다시 업로드하지 않아도 돼요.",
+      "en": "On some avatars the bangs could vanish when you looked at them through something transparent, and dyeing a single strand could colour the ears or horns as well. Both are fixed. The inspector is easier to use, and Unity freezes for less time. If you've seen either, update and upload your avatar again. If you're on v1.1.0 and neither applies, you can skip the upload."
     },
     {
       "name": "Avatar Diagnostics",
