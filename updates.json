@@ -61,12 +61,12 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.1.4",
+      "version": "1.2.0",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "中国語でお使いのとき、シーンビューで髪を塗ったり位置を合わせたりする道具を開くとエラーが出て、操作の説明が表示されなかったのを直しました。一緒に入っているアバター診断ツールも、中国語で使えます。ほかの言語でお使いの方は、更新しなくても大丈夫です。",
-      "ko": "중국어로 쓸 때 Scene 뷰에서 머리를 칠하거나 자리를 맞추는 도구를 열면 오류가 나고 키 안내가 안 보이던 문제를 고쳤어요. 같이 들어 있는 아바타 진단 도구도 중국어로 쓸 수 있어요. 다른 언어로 쓰고 있다면 업데이트하지 않아도 돼요.",
-      "en": "In Chinese, opening a tool in the Scene view to paint the hair or move it into place caused an error and left out the key hints. That's fixed. The Avatar Diagnostics tool that comes with it is in Chinese now, too. If you use another language, you can skip this update."
+      "ja": "追加した髪のテクスチャが軽くなり、組み合わせた髪の色もそろいやすくなりました。髪に入れる模様、位置や傾きの調整、髪が体にめり込みにくくなる設定も追加しています。軽さと色は、アバターをアップロードし直すと反映されます。",
+      "ko": "넣은 헤어의 텍스처가 가벼워지고, 섞은 머리의 색도 더 잘 맞아요. 머리에 넣는 무늬, 위치와 기울기 조절, 머리가 몸을 덜 뚫게 하는 설정도 생겼어요. 용량과 색은 아바타를 다시 업로드해야 바뀌어요.",
+      "en": "Added hair has lighter textures, and mixed hair matches in colour more closely. There are also patterns for the hair, finer control over its position and tilt, and a setting that keeps more of the hair out of the body. Upload your avatar again to get the lighter textures and the closer colours."
     },
     {
       "name": "Avatar Diagnostics",
