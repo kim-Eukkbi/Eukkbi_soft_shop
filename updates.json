@@ -53,12 +53,12 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.0.3",
+      "version": "1.1.0",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "組み合わせた髪で前髪だけ明るく浮いて見えたり、前髪や横髪の根元が頭から浮いたりすることがあったのを直しました。頭のてっぺんに出ることがあった黒い帯も消えます。髪を組み合わせている方は、更新したら見た目を確かめて、アバターをもう一度アップロードしてください。",
-      "ko": "섞은 머리에서 앞머리만 밝게 떠 보이거나, 앞머리와 옆머리 뿌리가 머리에서 떠 있을 때가 있던 문제를 고쳤어요. 정수리에 까만 띠가 보일 때가 있던 것도 없앴어요. 머리를 섞어 쓴다면 업데이트한 다음 모습을 확인하고 아바타를 다시 업로드해 주세요.",
-      "en": "Fixed: on mixed hair the bangs could stay too bright, and the roots of bangs and side hair could stand off the head. The black band that sometimes showed across the crown is gone too. If you mix hairstyles, update, check how the hair looks and upload your avatar again."
+      "ja": "ツートンに染められるようになりました。色は2つとも選べて、分ける角度と位置も変えられます。lilToonMulti の髪が真っ白になること、画面全体に影をつけるギミックと一緒に使うと前髪が透けること、横から見ると前髪の影が耳や首に落ちることがあったのも直しています。更新したら見た目を確かめて、アバターをもう一度アップロードしてください。",
+      "ko": "투톤 염색이 생겼어요. 두 색을 따로 고르고, 나누는 각도와 위치도 바꿀 수 있어요. lilToonMulti로 된 헤어가 하얗게 날아가던 것, 화면 전체에 그림자를 씌우는 기믹과 같이 쓰면 앞머리가 비치던 것, 옆에서 볼 때 앞머리 그림자가 귀나 목에 지던 것도 고쳤어요. 업데이트한 다음 모습을 확인하고 아바타를 다시 업로드해 주세요.",
+      "en": "Two-tone hair is here: pick both colours, then turn and move the line between them. Also fixed: hair on the lilToonMulti shader turning white, bangs turning clear next to gimmicks that shade the whole screen, and the bangs shadow falling on the ears and neck from the side. After updating, check how the hair looks and upload your avatar again."
     },
     {
       "name": "Avatar Diagnostics",
