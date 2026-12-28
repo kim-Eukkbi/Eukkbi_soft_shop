@@ -47,12 +47,14 @@
       "nameJa": "イージータイツメーカー",
       "nameKo": "이지 타이즈 메이커",
       "type": "EasyTightsMaker.EditorScripts.EasyTightsEditor",
-      "version": "1.4.1",
+      "version": "1.4.2",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-tights-maker/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Tights_Maker",
-      "ja": "長さを短くしたり部位を減らしたりしたタイツが、ゲーム内で服を脱ぐと所々欠けて見えることがあったのを直しました。あてはまる方は、更新してからアバターをもう一度アップロードしてください。",
-      "ko": "길이를 줄이거나 부위를 뺀 타이즈가 게임에서 옷을 벗으면 군데군데 뚫려 보이던 문제를 고쳤어요. 해당되면 업데이트한 다음 아바타를 한 번 더 업로드해 주세요.",
-      "en": "Tights you had shortened, or removed parts from, could show gaps once you took clothes off in game. That's fixed. If you've seen this, update and upload your avatar again."
+      "ja": "インスペクターが中国語（簡体字と繁体字）でも使えるようになりました。言語は、右上のリストから選べます。ほかの機能は変わっていないので、アバターをアップロードし直さなくて大丈夫です。",
+      "ko": "인스펙터를 중국어(간체와 번체)로도 쓸 수 있어요. 언어는 오른쪽 위 목록에서 골라요. 다른 기능은 그대로라서 아바타를 다시 업로드하지 않아도 돼요.",
+      "en": "The inspector now comes in Chinese, both Simplified and Traditional. Pick your language from the list at the top right. Nothing else has changed, so you don't need to upload your avatar again.",
+      "zhHans": "Inspector 现在支持简体中文和繁体中文了。语言可以在右上角的列表里选择。其他功能没有变化，不需要重新上传模型。",
+      "zhHant": "Inspector 現在支援簡體中文和繁體中文了。語言可以在右上角的清單裡選擇。其他功能沒有變化，不需要重新上傳模型。"
     },
     {
       "name": "Easy Hair Styler",
