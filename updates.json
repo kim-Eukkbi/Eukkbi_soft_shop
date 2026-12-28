@@ -5,36 +5,42 @@
       "nameJa": "イージークローゼットレイヤー",
       "nameKo": "이지 옷장 레이어",
       "type": "EasyClosetLayer.EditorScripts.EasyClosetLayerEditor",
-      "version": "1.3.9",
+      "version": "1.3.10",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-closet-layer/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Closet_Layer",
-      "ja": "金具などの飾りが付いた服（バニースーツなど）の下にタイツを重ねると、破れたような切れ端が脚の前に見えたり、股のあたりでタイツが突き抜けて見えたりすることがあったのを直しました。あてはまる方は、更新してからアバターをアップロードし直してください。それ以外の方は、何も変わりません。",
-      "ko": "금장식 같은 장식이 달린 옷(바니슈트 등) 안에 타이즈를 입으면, 찢어진 듯한 조각이 다리 앞에 보이거나 가랑이 쪽에서 타이즈가 뚫고 나올 때가 있던 문제를 고쳤어요. 해당되면 업데이트한 다음 아바타를 다시 업로드해 주세요. 다른 분은 달라지는 게 없어요.",
-      "en": "With tights under a garment that has metal trims, such as a bunny suit, torn-looking pieces could show in front of the legs, or the tights could poke through at the crotch. Fixed. If you've seen this, update and upload the avatar again. For everyone else, nothing changes."
+      "ja": "中国語（簡体字と繁体字）に対応しました。インスペクター、アップロード時のお知らせ、ゲーム内メニューの名前が中国語で表示されます。言語は、インスペクターの右上のリストから選べます。ほかの機能は変わっていないので、アバターをアップロードし直さなくて大丈夫です。",
+      "ko": "중국어(간체와 번체)로도 쓸 수 있어요. 인스펙터, 업로드할 때 뜨는 알림, 게임 안 메뉴의 이름이 중국어로 나와요. 언어는 인스펙터 오른쪽 위 목록에서 골라요. 다른 기능은 그대로라서 아바타를 다시 업로드하지 않아도 돼요.",
+      "en": "Now in Chinese too, both Simplified and Traditional: the inspector, the upload notices and the names in the in-game menu. Pick your language from the list at the top right of the inspector. Nothing else has changed, so you don't need to upload your avatar again.",
+      "zhHans": "支持简体中文和繁体中文了。Inspector、上传时的通知和游戏内菜单的名称都会显示中文。语言可以在 Inspector 右上角的列表里选择。其他功能没有变化，不需要重新上传模型。",
+      "zhHant": "支援簡體中文和繁體中文了。Inspector、上傳時的通知和遊戲內選單的名稱都會顯示中文。語言可以在 Inspector 右上角的清單裡選擇。其他功能沒有變化，不需要重新上傳模型。"
     },
     {
       "name": "Easy Ikiiki",
       "nameJa": "イージーいきいき",
       "nameKo": "이지 이키이키",
       "type": "SimpleLively.EditorScripts.SimpleLivelyGimmickEditor",
-      "version": "1.5.13",
+      "version": "1.5.14",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-ikiiki/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Ikiiki_Asset",
-      "ja": "フェイストラッキングで顔が動いている間は、まばたきと目・眉・口の動きが自動で休むようになりました。笑ったときにまばたきが重なって目がつぶれることがなくなります。フェイストラッキングを使っている方は、アップデートしてからアバターをアップロードし直してください。使っていない方は、アップロードし直さなくて大丈夫です。",
-      "ko": "페이스 트래킹으로 얼굴이 움직이는 동안에는 깜빡임과 눈·눈썹·입 움직임이 알아서 쉬어요. 웃을 때 깜빡임이 겹쳐서 눈이 찌그러지던 문제를 고쳤어요. 페이스 트래킹을 쓴다면 업데이트한 다음 아바타를 다시 업로드해 주세요. 안 쓴다면 다시 업로드하지 않아도 돼요.",
-      "en": "The blink and the eye, brow and mouth moves now rest while face tracking moves the face, so a blink no longer lands on top of a smile and squashes the eyes. If you use face tracking, update and upload the avatar again. If you don't, there's no need to."
+      "ja": "インスペクターが中国語（簡体字と繁体字）でも使えるようになりました。言語は、右上のリストから選べます。ほかの機能は変わっていないので、アバターをアップロードし直さなくて大丈夫です。",
+      "ko": "인스펙터를 중국어(간체와 번체)로도 쓸 수 있어요. 언어는 오른쪽 위 목록에서 골라요. 다른 기능은 그대로라서 아바타를 다시 업로드하지 않아도 돼요.",
+      "en": "The inspector now comes in Chinese, both Simplified and Traditional. Pick your language from the list at the top right. Nothing else has changed, so you don't need to upload your avatar again.",
+      "zhHans": "Inspector 现在支持简体中文和繁体中文了。语言可以在右上角的列表里选择。其他功能没有变化，不需要重新上传模型。",
+      "zhHant": "Inspector 現在支援簡體中文和繁體中文了。語言可以在右上角的清單裡選擇。其他功能沒有變化，不需要重新上傳模型。"
     },
     {
       "name": "Epic Soul Translator",
       "nameJa": "エピックソウルトランスレーター",
       "nameKo": "에픽 소울 트랜슬레이터",
       "type": "EpicSoulTranslator.EditorScripts.EpicSoulFormEditor",
-      "version": "1.1.3",
+      "version": "1.1.4",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/epic-soul-translator/manual/",
       "folder": "Assets/Eukkbi_Soft/Epic_Soul_Translator",
-      "ja": "Unityでの動作を軽くしました。アップロードやPlayの前のビルドの時間が短くなり、インスペクターの反応も速くなりました。アバターの再アップロードは不要で、アプリの exe もそのままで使えます。",
-      "ko": "Unity가 덜 무거워지게 했어요. 업로드나 Play 전에 도는 빌드가 빨라졌고, 인스펙터 조작도 가벼워졌어요. 아바타는 다시 업로드하지 않아도 되고, 앱의 exe도 그대로 쓰면 돼요.",
-      "en": "Easier on Unity: the build before an upload or Play is faster, and the inspector responds more quickly. You don't have to upload your avatar again, and you can keep the app's exe."
+      "ja": "インスペクターが中国語（簡体字と繁体字）でも使えるようになりました。言語は、右上のリストから選べます。ほかの機能は変わっていないので、アバターをアップロードし直さなくて大丈夫です。アプリの exe もそのままで使えます。",
+      "ko": "인스펙터를 중국어(간체와 번체)로도 쓸 수 있어요. 언어는 오른쪽 위 목록에서 골라요. 다른 기능은 그대로라서 아바타를 다시 업로드하지 않아도 되고, 앱의 exe도 그대로 쓰면 돼요.",
+      "en": "The inspector now comes in Chinese, both Simplified and Traditional. Pick your language from the list at the top right. Nothing else has changed, so you don't need to upload your avatar again, and you can keep the app's exe.",
+      "zhHans": "Inspector 现在支持简体中文和繁体中文了。语言可以在右上角的列表里选择。其他功能没有变化，不需要重新上传模型，OSC 程序的 exe 也不用更换。",
+      "zhHant": "Inspector 現在支援簡體中文和繁體中文了。語言可以在右上角的清單裡選擇。其他功能沒有變化，不需要重新上傳模型，OSC 程式的 exe 也不用更換。"
     },
     {
       "name": "Easy Tights Maker",
@@ -63,13 +69,15 @@
     {
       "name": "Avatar Diagnostics",
       "type": "EukkbiSoft.AvatarDiagnostics.UpdateCheck",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "url": "https://eukkbi.booth.pm/items/9093824",
       "folder": "Assets/Eukkbi_Soft/Avatar_Diagnostics",
       "alone": true,
-      "ja": "一部のツールが入っていると、Modular Avatar が読み込めていないなどの問題があっても、表示されないことがあったのを直しました。イージータイツメーカーとイージーヘアスタイラーの設定も、診断情報に一緒に入ります。アバターをアップロードし直す必要はありません。",
-      "ko": "몇몇 도구가 들어 있으면 Modular Avatar가 로드되지 않아도 알려 주지 않을 때가 있었는데, 고쳤어요. 진단 정보에 이지 타이즈 메이커와 이지 헤어 스타일러 설정도 같이 들어가요. 아바타는 다시 업로드하지 않아도 돼요.",
-      "en": "With certain other tools installed, a problem such as Modular Avatar not loading could go unmentioned. That's fixed. Your Easy Tights Maker and Easy Hair Styler settings are now part of the diagnostics, too. There's no need to upload your avatar again."
+      "ja": "中国語（簡体字・繁体字）でも使えるようになりました。アバターをアップロードし直す必要はありません。",
+      "ko": "중국어(간체, 번체)로도 쓸 수 있어요. 아바타는 다시 업로드하지 않아도 돼요.",
+      "en": "It now also comes in Chinese, Simplified and Traditional. You don't need to upload your avatar again.",
+      "zhHans": "现在也支持简体中文和繁体中文。不需要重新上传模型。",
+      "zhHant": "現在也支援簡體中文和繁體中文。不需要重新上傳模型。"
     }
   ]
 }
