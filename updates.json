@@ -61,14 +61,14 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.2.4",
+      "version": "1.2.5",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "アップロード後に VRChat で「セキュリティチェックに失敗」と出て、エラーアバターになる不具合に対応しました。メッシュカラーなどで髪を染めたときに起こることがありました。目を動かすギミックを入れたアバターで、髪の色や影がプレビューと違って見えることも直しています。エラーになったアバターは、もう一度アップロードしてください。",
-      "ko": "업로드한 뒤 VRChat에서 보안 검사에 실패했다고 나오면서 에러 아바타가 되는 문제를 고쳤어요. 브릿지 같은 염색을 썼을 때 생길 수 있었어요. 눈을 움직이는 기믹을 넣은 아바타에서 머리 색이나 그림자가 미리보기와 다르던 것도 고쳤어요. 에러가 난 아바타는 다시 업로드해 주세요.",
-      "en": "Fixed avatars that showed up as the error avatar in VRChat with \"Security checks failed\" after an upload. It could happen when hair was dyed, with streaks for example. On avatars with a gimmick that moves the eyes, the uploaded colours and shadow now match the preview. If your avatar shows the error, upload it again.",
-      "zhHans": "修复了上传后在 VRChat 里提示安全检查失败、变成错误模型的问题。用挑染等方式染发时可能会出现。装了眼睛活动类功能的模型，头发颜色和阴影和预览不一样的问题也修复了。出现错误的模型，请重新上传。",
-      "zhHant": "修正了上傳後在 VRChat 裡提示安全檢查失敗、變成錯誤模型的問題。用挑染等方式染髮時可能會發生。裝了眼睛活動類功能的模型，頭髮顏色和陰影和預覽不一樣的問題也修正了。出現錯誤的模型，請重新上傳。"
+      "ja": "髪を染めると、輪郭線の色も自動で合うようになりました。毛先のグラデにも輪郭線がなじみます。「髪色」タブの「重ね方と向き」でオフにもできます。アップロード済みのアバターには、もう一度アップロードすると反映されます。",
+      "ko": "머리를 염색하면 외곽선 색도 자동으로 맞춰져요. 머리끝 그라데이션에도 외곽선이 어울려요. '머리색' 탭의 '섞는 방식과 방향'에서 끌 수도 있어요. 업로드한 아바타에는 다시 업로드하면 적용돼요.",
+      "en": "When you dye hair, its outline now changes colour to match, along a gradient too. You can switch this off under \"Blending and direction\" on the Colour tab. Upload your avatar again to see the change in the game.",
+      "zhHans": "给头发染色后，轮廓线的颜色也会自动跟着变，发尾的渐变也一样。可以在“发色”页的“混合方式和方向”里关闭。已上传的模型，重新上传后生效。",
+      "zhHant": "幫頭髮染色後，輪廓線的顏色也會自動跟著變，髮尾的漸層也一樣。可以在「髮色」頁的「混合方式和方向」裡關閉。已上傳的模型，重新上傳後生效。"
     },
     {
       "name": "Avatar Diagnostics",
