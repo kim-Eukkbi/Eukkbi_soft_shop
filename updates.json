@@ -61,14 +61,14 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.2.5",
+      "version": "1.2.6",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "髪を染めると、輪郭線の色も自動で合うようになりました。毛先のグラデにも輪郭線がなじみます。「髪色」タブの「重ね方と向き」でオフにもできます。アップロード済みのアバターには、もう一度アップロードすると反映されます。",
-      "ko": "머리를 염색하면 외곽선 색도 자동으로 맞춰져요. 머리끝 그라데이션에도 외곽선이 어울려요. '머리색' 탭의 '섞는 방식과 방향'에서 끌 수도 있어요. 업로드한 아바타에는 다시 업로드하면 적용돼요.",
-      "en": "When you dye hair, its outline now changes colour to match, along a gradient too. You can switch this off under \"Blending and direction\" on the Colour tab. Upload your avatar again to see the change in the game.",
-      "zhHans": "给头发染色后，轮廓线的颜色也会自动跟着变，发尾的渐变也一样。可以在“发色”页的“混合方式和方向”里关闭。已上传的模型，重新上传后生效。",
-      "zhHant": "幫頭髮染色後，輪廓線的顏色也會自動跟著變，髮尾的漸層也一樣。可以在「髮色」頁的「混合方式和方向」裡關閉。已上傳的模型，重新上傳後生效。"
+      "ja": "髪色を切り替えるメニューが付いたアバターで、染めた色やメニューが正しく出ない不具合を直しました（v1.2.5 で発生）。Avatar Optimizer と併用したときに前髪が透けなくなる問題も直しています。髪として扱われて隠れた小物は、写真の「▾」から「髪ではない」で戻せます。更新したあと、もう一度アップロードしてください。",
+      "ko": "머리색을 바꾸는 메뉴가 달린 아바타에서 염색한 색과 메뉴가 제대로 안 나오던 문제를 고쳤어요(v1.2.5에서 생긴 문제예요). Avatar Optimizer와 같이 쓸 때 앞머리가 안 비치던 문제도 고쳤어요. 머리로 잡혀서 숨은 소품은 사진의 '▾'에서 '머리 아님'을 눌러 되돌려요. 업데이트한 뒤 다시 업로드해 주세요.",
+      "en": "Fixed dyed hair and our menu on avatars that have their own hair colour menu (this came with v1.2.5), and see-through bangs turning solid with Avatar Optimizer. If an accessory was taken for hair and disappeared, press \"▾\" on its picture, then \"Not hair\". Update, then upload your avatar again.",
+      "zhHans": "修复了模型自带发色菜单时，染发颜色和本工具菜单不正常的问题（v1.2.5 出现），以及和 Avatar Optimizer 一起使用时刘海不再透明的问题。被当成头发而隐藏的饰品，可以按图片上的“▾”，再按“不是头发”恢复。更新后请重新上传模型。",
+      "zhHant": "修正了模型自帶髮色選單時，染髮顏色和本工具選單不正常的問題（v1.2.5 出現），以及和 Avatar Optimizer 一起使用時瀏海不再透明的問題。被當成頭髮而隱藏的飾品，可以按圖片上的「▾」，再按「不是頭髮」恢復。更新後請重新上傳模型。"
     },
     {
       "name": "Avatar Diagnostics",
