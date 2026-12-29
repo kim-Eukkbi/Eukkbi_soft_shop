@@ -61,12 +61,14 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.2.1",
+      "version": "1.2.2",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "髪を組み合わせるときの計算とアップロードのときの処理が速くなりました。髪を組み合わせずに、透け・影・髪色だけを使うためのスイッチもあります。Modular Avatar の Mesh Cutter で切った顔では、プレビューにだけ透けと影が出ていませんでした（アップロードには反映されています）。いまはプレビューにも出ます。髪の見た目は変わらないので、アップロードし直さなくて大丈夫です。",
-      "ko": "머리를 섞을 때의 계산과 업로드할 때의 처리가 빨라졌어요. 머리를 섞지 않고 비침, 그림자, 머리색만 쓰는 스위치도 생겼어요. Modular Avatar의 Mesh Cutter로 자른 얼굴은 미리 보기에만 비침과 그림자가 안 나왔어요(업로드에는 정상으로 적용돼요). 이제 미리 보기에도 나와요. 머리 모습은 그대로라서 다시 업로드하지 않아도 돼요.",
-      "en": "Mixing hair and the work done at upload are faster. There's also a switch for using only the see-through, the shadow and the colours, without mixing. On a face cut with Modular Avatar's Mesh Cutter, only the preview was missing the see-through and the shadow (uploads have them). The preview shows them now, too. Your hair looks the same, so you don't need to upload again."
+      "ja": "上書きで更新したときに、前のバージョンのまま残ることがあったのを直しました。頭の大きさを変えたアバターでも、追加した髪が合うようになりました（追加済みの髪は「位置を元に戻す」を押してください）。髪を組み合わせたときに前髪がつぶれることや、取り除いたメッシュが紫色で出てくることも直しています。「プロジェクトにある髪型」から、髪型ではないものを外せます。",
+      "ko": "덮어써서 업데이트했을 때 예전 버전이 그대로 남던 문제를 고쳤어요. 머리 크기를 바꾼 아바타에도 넣은 헤어가 맞아요(이미 넣은 헤어는 '자리 되돌리기'를 눌러 주세요). 머리를 섞었을 때 앞머리가 찌그러지던 것과, 지운 메시가 보라색으로 나오던 것도 고쳤어요. '프로젝트에 있는 머리'에서 헤어가 아닌 것을 뺄 수 있어요.",
+      "en": "Importing an update over the old version could leave the old one running. That's fixed. Added hair now fits avatars whose head was made bigger or smaller (for hair you've already added, press \"Reset the fit\"). Bangs no longer get pressed flat when you mix hair, and removed parts of a mesh no longer come back in purple. You can take things that aren't hair off \"Hair in your project\".",
+      "zhHans": "修复了覆盖更新后仍停留在旧版本的问题。改变过头部大小的模型，添加的头发也能对准了（已经添加的头发，请按“恢复自动对准的位置”）。混搭时刘海被压扁，以及删掉的网格以紫色出现的问题也已修复。“项目里的发型”里不是头发的东西可以隐藏。",
+      "zhHant": "修正了覆蓋更新後仍停留在舊版本的問題。改變過頭部大小的模型，加入的頭髮也能對準了（已經加入的頭髮，請按「恢復自動對準的位置」）。混搭時瀏海被壓扁，以及刪掉的網格以紫色出現的問題也已修正。「專案裡的髮型」裡不是頭髮的東西可以隱藏。"
     },
     {
       "name": "Avatar Diagnostics",
