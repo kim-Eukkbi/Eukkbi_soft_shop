@@ -47,14 +47,14 @@
       "nameJa": "イージータイツメーカー",
       "nameKo": "이지 타이즈 메이커",
       "type": "EasyTightsMaker.EditorScripts.EasyTightsEditor",
-      "version": "1.4.3",
+      "version": "1.4.4",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-tights-maker/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Tights_Maker",
-      "ja": "触れるとへこむシェーダーを一緒に使っていると、白など明るい色の透けるタイツの、触れた所だけが黒く破れたように見えることがあったのを直しました。新しい版を入れて Unity でアバターのシーンを開くと、前に作ったタイツも一緒に直ります。そのあと、アバターをアップロードし直してください。そういうシェーダーを使っていなければ、アップロードし直さなくて大丈夫です。",
-      "ko": "닿으면 들어가는 셰이더를 같이 쓰면, 흰색처럼 밝은 비치는 타이즈에서 닿은 자리만 검게 찢어진 것처럼 보이던 문제를 고쳤어요. 새 버전을 넣고 Unity에서 아바타가 있는 씬을 열면 전에 만든 타이즈도 같이 고쳐져요. 그다음 아바타를 다시 업로드해 주세요. 그런 셰이더를 안 쓰면 다시 업로드하지 않아도 돼요.",
-      "en": "Fixed white and other light sheer tights looking torn and black where they're touched, which could happen together with a shader that dents under a finger. Install the new version and open your avatar's scene in Unity: tights you've already made are fixed too. Then upload your avatar again. If you don't use a shader like that, you don't need to.",
-      "zhHans": "修复了一个问题：同时使用触碰后会凹陷的着色器时，白色等浅色的半透明丝袜，被碰到的地方看起来像破了一块黑洞。安装新版本后，在 Unity 里打开模型所在的场景，之前做好的丝袜也会一起修好。之后请重新上传模型。没有使用这类着色器的话，不需要重新上传。",
-      "zhHant": "修正了一個問題：同時使用觸碰後會凹陷的著色器時，白色等淺色的半透明絲襪，被碰到的地方看起來像破了一塊黑洞。安裝新版本後，在 Unity 裡開啟模型所在的場景，之前做好的絲襪也會一起修好。之後請重新上傳模型。沒有使用這類著色器的話，不需要重新上傳。"
+      "ja": "上書きで更新しても、前のバージョンのまま動いてしまうことがあったのを直しました。そうなっている方も、このバージョンをそのままインポートすれば新しくなります。機能は v1.4.3 と同じです。v1.4.3 を入れたのに、触れた所がまだ黒く見えるときは、このバージョンを入れて Unity でシーンを開いてから、もう一度アップロードしてください。",
+      "ko": "덮어써서 업데이트해도 예전 버전이 그대로 돌던 문제를 고쳤어요. 지금 그런 상태여도 이 버전을 그대로 임포트하면 새 버전으로 바뀌어요. 기능은 v1.4.3과 같아요. v1.4.3을 넣었는데도 닿은 자리가 검게 보였다면, 이 버전을 넣고 Unity에서 씬을 연 뒤 다시 업로드해 주세요.",
+      "en": "Importing an update over the old version could leave the old one running. That's fixed, and if you're stuck on an old version now, just import this one. Nothing else has changed since v1.4.3. If your tights still look black where they're touched after v1.4.3, import this version, open your scene in Unity and upload again.",
+      "zhHans": "修复了覆盖更新后仍在使用旧版本的问题。现在遇到这种情况的话，直接导入这个版本就能更新。功能和 v1.4.3 一样。如果装了 v1.4.3，丝袜被碰到的地方看起来还是黑的，请导入这个版本，在 Unity 里打开场景，再重新上传。",
+      "zhHant": "修正了覆蓋更新後仍在使用舊版本的問題。現在遇到這種情況的話，直接匯入這個版本就能更新。功能和 v1.4.3 一樣。如果裝了 v1.4.3，絲襪被碰到的地方看起來還是黑的，請匯入這個版本，在 Unity 裡開啟場景，再重新上傳。"
     },
     {
       "name": "Easy Hair Styler",
