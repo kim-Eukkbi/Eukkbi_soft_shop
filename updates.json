@@ -61,14 +61,14 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.2.3",
+      "version": "1.2.4",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "プロジェクトにアバターや髪型がたくさんあっても、重くなりにくくなりました。髪を組み合わせたときに頭のてっぺんが平らにつぶれたり、アホ毛が切れたように見えたりすることも直しています。アップロード済みのアバターには、もう一度アップロードすると反映されます。",
-      "ko": "프로젝트에 아바타나 헤어가 많아도 덜 무거워요. 머리를 섞었을 때 정수리가 납작하게 눌리거나 위로 뻗은 잔머리가 잘린 것처럼 보이던 것도 고쳤어요. 업로드한 아바타에는 다시 업로드하면 적용돼요.",
-      "en": "Projects with lots of avatars and hairstyles run more smoothly. Mixed hair no longer ends up flat on top of the head, and a lock that stands up no longer looks cut off. Upload your avatar again to get the fix in the game.",
-      "zhHans": "项目里有很多模型和发型时，不再那么卡了。还修复了混搭头发时头顶被压平、呆毛看起来像被剪断的问题。已上传的模型，重新上传后生效。",
-      "zhHant": "專案裡有很多模型和髮型時，不再那麼卡了。還修正了混搭頭髮時頭頂被壓平、呆毛看起來像被剪斷的問題。已上傳的模型，重新上傳後生效。"
+      "ja": "アップロード後に VRChat で「セキュリティチェックに失敗」と出て、エラーアバターになる不具合に対応しました。メッシュカラーなどで髪を染めたときに起こることがありました。目を動かすギミックを入れたアバターで、髪の色や影がプレビューと違って見えることも直しています。エラーになったアバターは、もう一度アップロードしてください。",
+      "ko": "업로드한 뒤 VRChat에서 보안 검사에 실패했다고 나오면서 에러 아바타가 되는 문제를 고쳤어요. 브릿지 같은 염색을 썼을 때 생길 수 있었어요. 눈을 움직이는 기믹을 넣은 아바타에서 머리 색이나 그림자가 미리보기와 다르던 것도 고쳤어요. 에러가 난 아바타는 다시 업로드해 주세요.",
+      "en": "Fixed avatars that showed up as the error avatar in VRChat with \"Security checks failed\" after an upload. It could happen when hair was dyed, with streaks for example. On avatars with a gimmick that moves the eyes, the uploaded colours and shadow now match the preview. If your avatar shows the error, upload it again.",
+      "zhHans": "修复了上传后在 VRChat 里提示安全检查失败、变成错误模型的问题。用挑染等方式染发时可能会出现。装了眼睛活动类功能的模型，头发颜色和阴影和预览不一样的问题也修复了。出现错误的模型，请重新上传。",
+      "zhHant": "修正了上傳後在 VRChat 裡提示安全檢查失敗、變成錯誤模型的問題。用挑染等方式染髮時可能會發生。裝了眼睛活動類功能的模型，頭髮顏色和陰影和預覽不一樣的問題也修正了。出現錯誤的模型，請重新上傳。"
     },
     {
       "name": "Avatar Diagnostics",
