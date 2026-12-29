@@ -61,14 +61,14 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.2.2",
+      "version": "1.2.3",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "上書きで更新したときに、前のバージョンのまま残ることがあったのを直しました。頭の大きさを変えたアバターでも、追加した髪が合うようになりました（追加済みの髪は「位置を元に戻す」を押してください）。髪を組み合わせたときに前髪がつぶれることや、取り除いたメッシュが紫色で出てくることも直しています。「プロジェクトにある髪型」から、髪型ではないものを外せます。",
-      "ko": "덮어써서 업데이트했을 때 예전 버전이 그대로 남던 문제를 고쳤어요. 머리 크기를 바꾼 아바타에도 넣은 헤어가 맞아요(이미 넣은 헤어는 '자리 되돌리기'를 눌러 주세요). 머리를 섞었을 때 앞머리가 찌그러지던 것과, 지운 메시가 보라색으로 나오던 것도 고쳤어요. '프로젝트에 있는 머리'에서 헤어가 아닌 것을 뺄 수 있어요.",
-      "en": "Importing an update over the old version could leave the old one running. That's fixed. Added hair now fits avatars whose head was made bigger or smaller (for hair you've already added, press \"Reset the fit\"). Bangs no longer get pressed flat when you mix hair, and removed parts of a mesh no longer come back in purple. You can take things that aren't hair off \"Hair in your project\".",
-      "zhHans": "修复了覆盖更新后仍停留在旧版本的问题。改变过头部大小的模型，添加的头发也能对准了（已经添加的头发，请按“恢复自动对准的位置”）。混搭时刘海被压扁，以及删掉的网格以紫色出现的问题也已修复。“项目里的发型”里不是头发的东西可以隐藏。",
-      "zhHant": "修正了覆蓋更新後仍停留在舊版本的問題。改變過頭部大小的模型，加入的頭髮也能對準了（已經加入的頭髮，請按「恢復自動對準的位置」）。混搭時瀏海被壓扁，以及刪掉的網格以紫色出現的問題也已修正。「專案裡的髮型」裡不是頭髮的東西可以隱藏。"
+      "ja": "プロジェクトにアバターや髪型がたくさんあっても、重くなりにくくなりました。髪を組み合わせたときに頭のてっぺんが平らにつぶれたり、アホ毛が切れたように見えたりすることも直しています。アップロード済みのアバターには、もう一度アップロードすると反映されます。",
+      "ko": "프로젝트에 아바타나 헤어가 많아도 덜 무거워요. 머리를 섞었을 때 정수리가 납작하게 눌리거나 위로 뻗은 잔머리가 잘린 것처럼 보이던 것도 고쳤어요. 업로드한 아바타에는 다시 업로드하면 적용돼요.",
+      "en": "Projects with lots of avatars and hairstyles run more smoothly. Mixed hair no longer ends up flat on top of the head, and a lock that stands up no longer looks cut off. Upload your avatar again to get the fix in the game.",
+      "zhHans": "项目里有很多模型和发型时，不再那么卡了。还修复了混搭头发时头顶被压平、呆毛看起来像被剪断的问题。已上传的模型，重新上传后生效。",
+      "zhHant": "專案裡有很多模型和髮型時，不再那麼卡了。還修正了混搭頭髮時頭頂被壓平、呆毛看起來像被剪斷的問題。已上傳的模型，重新上傳後生效。"
     },
     {
       "name": "Avatar Diagnostics",
