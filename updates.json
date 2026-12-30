@@ -47,14 +47,14 @@
       "nameJa": "イージータイツメーカー",
       "nameKo": "이지 타이즈 메이커",
       "type": "EasyTightsMaker.EditorScripts.EasyTightsEditor",
-      "version": "1.4.4",
+      "version": "1.5.0",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-tights-maker/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Tights_Maker",
-      "ja": "上書きで更新しても、前のバージョンのまま動いてしまうことがあったのを直しました。そうなっている方も、このバージョンをそのままインポートすれば新しくなります。機能は v1.4.3 と同じです。v1.4.3 を入れたのに、触れた所がまだ黒く見えるときは、このバージョンを入れて Unity でシーンを開いてから、もう一度アップロードしてください。",
-      "ko": "덮어써서 업데이트해도 예전 버전이 그대로 돌던 문제를 고쳤어요. 지금 그런 상태여도 이 버전을 그대로 임포트하면 새 버전으로 바뀌어요. 기능은 v1.4.3과 같아요. v1.4.3을 넣었는데도 닿은 자리가 검게 보였다면, 이 버전을 넣고 Unity에서 씬을 연 뒤 다시 업로드해 주세요.",
-      "en": "Importing an update over the old version could leave the old one running. That's fixed, and if you're stuck on an old version now, just import this one. Nothing else has changed since v1.4.3. If your tights still look black where they're touched after v1.4.3, import this version, open your scene in Unity and upload again.",
-      "zhHans": "修复了覆盖更新后仍在使用旧版本的问题。现在遇到这种情况的话，直接导入这个版本就能更新。功能和 v1.4.3 一样。如果装了 v1.4.3，丝袜被碰到的地方看起来还是黑的，请导入这个版本，在 Unity 里打开场景，再重新上传。",
-      "zhHant": "修正了覆蓋更新後仍在使用舊版本的問題。現在遇到這種情況的話，直接匯入這個版本就能更新。功能和 v1.4.3 一樣。如果裝了 v1.4.3，絲襪被碰到的地方看起來還是黑的，請匯入這個版本，在 Unity 裡開啟場景，再重新上傳。"
+      "ja": "動くと、ひじ、ひざ、腰、足のつけ根にしわが寄るようになりました（素材タブの「しわ」）。胸の間をぴんと張った形、アメリカンスリーブ、トレンカ、斜めのふちも作れて、ふちごとに仕上げを変えられます。新しい形やしわは、選んでからアバターをアップロードするとゲーム内に出ます。",
+      "ko": "움직이면 팔꿈치, 무릎, 허리, 골반에 주름이 잡혀요(재질 탭의 '주름'). 가슴 사이를 팽팽하게 이은 모양, 어깨 트임, 발고리, 비스듬한 끝단도 만들 수 있고, 끝단마다 마감을 다르게 할 수 있어요. 새 모양과 주름은 고른 다음 아바타를 업로드하면 게임에 나와요.",
+      "en": "Fabric can now crease at the elbows, knees, waist and hips as you move (Folds, on the Material tab). You can also stretch the fabric taut across the chest, make cutaway sides, stirrups and slanted edges, and give each edge its own finish. To see new shapes and folds in game, pick them and upload your avatar.",
+      "zhHans": "动起来时，手肘、膝盖、腰和胯部会出现褶皱（在“材质”标签页的“褶皱”里）。还可以让布料在胸部之间绷紧，或者做削肩、踩脚和倾斜的边缘，每条边缘都可以分别设置收口。选好新的形状或褶皱后上传模型，就能在游戏里看到。",
+      "zhHant": "動起來時，手肘、膝蓋、腰和髖部會出現皺褶（在「材質」分頁的「皺褶」裡）。還可以讓布料在胸部之間繃緊，或是做削肩、踩腳和傾斜的邊緣，每條邊緣都可以分別設定收邊。選好新的形狀或皺褶後上傳模型，就能在遊戲裡看到。"
     },
     {
       "name": "Easy Hair Styler",
