@@ -61,14 +61,14 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.2.6",
+      "version": "1.2.7",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "髪色を切り替えるメニューが付いたアバターで、染めた色やメニューが正しく出ない不具合を直しました（v1.2.5 で発生）。Avatar Optimizer と併用したときに前髪が透けなくなる問題も直しています。髪として扱われて隠れた小物は、写真の「▾」から「髪ではない」で戻せます。更新したあと、もう一度アップロードしてください。",
-      "ko": "머리색을 바꾸는 메뉴가 달린 아바타에서 염색한 색과 메뉴가 제대로 안 나오던 문제를 고쳤어요(v1.2.5에서 생긴 문제예요). Avatar Optimizer와 같이 쓸 때 앞머리가 안 비치던 문제도 고쳤어요. 머리로 잡혀서 숨은 소품은 사진의 '▾'에서 '머리 아님'을 눌러 되돌려요. 업데이트한 뒤 다시 업로드해 주세요.",
-      "en": "Fixed dyed hair and our menu on avatars that have their own hair colour menu (this came with v1.2.5), and see-through bangs turning solid with Avatar Optimizer. If an accessory was taken for hair and disappeared, press \"▾\" on its picture, then \"Not hair\". Update, then upload your avatar again.",
-      "zhHans": "修复了模型自带发色菜单时，染发颜色和本工具菜单不正常的问题（v1.2.5 出现），以及和 Avatar Optimizer 一起使用时刘海不再透明的问题。被当成头发而隐藏的饰品，可以按图片上的“▾”，再按“不是头发”恢复。更新后请重新上传模型。",
-      "zhHant": "修正了模型自帶髮色選單時，染髮顏色和本工具選單不正常的問題（v1.2.5 出現），以及和 Avatar Optimizer 一起使用時瀏海不再透明的問題。被當成頭髮而隱藏的飾品，可以按圖片上的「▾」，再按「不是頭髮」恢復。更新後請重新上傳模型。"
+      "ja": "Avatar Optimizer を使っているアバターで、アップロード後に前髪が濃く見えたり、ちらついたりする不具合を直しました。ランプなどの照明が当たると前髪が透けなくなる不具合も直しています。更新したあと、もう一度アップロードしてください。",
+      "ko": "Avatar Optimizer를 쓰는 아바타에서 업로드한 뒤 앞머리가 진하게 보이거나 깜빡이던 문제를 고쳤어요. 램프 같은 조명이 닿으면 앞머리가 안 비치던 문제도 고쳤어요. 업데이트한 뒤 다시 업로드해 주세요.",
+      "en": "Fixed see-through bangs that turned solid or flickered after uploading an avatar that uses Avatar Optimizer, and bangs that turned solid when a lamp or another real-time light shines on them. Update, then upload your avatar again.",
+      "zhHans": "修复了使用 Avatar Optimizer 的模型上传后刘海变得不透明或闪烁的问题，以及灯等光源照到时刘海不再透明的问题。更新后请重新上传模型。",
+      "zhHant": "修正了使用 Avatar Optimizer 的模型上傳後瀏海變得不透明或閃爍的問題，以及燈等光源照到時瀏海不再透明的問題。更新後請重新上傳模型。"
     },
     {
       "name": "Avatar Diagnostics",
