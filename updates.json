@@ -47,14 +47,14 @@
       "nameJa": "イージータイツメーカー",
       "nameKo": "이지 타이즈 메이커",
       "type": "EasyTightsMaker.EditorScripts.EasyTightsEditor",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-tights-maker/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Tights_Maker",
-      "ja": "動くと、ひじ、ひざ、腰、足のつけ根にしわが寄るようになりました（素材タブの「しわ」）。胸の間をぴんと張った形、アメリカンスリーブ、トレンカ、斜めのふちも作れて、ふちごとに仕上げを変えられます。新しい形やしわは、選んでからアバターをアップロードするとゲーム内に出ます。",
-      "ko": "움직이면 팔꿈치, 무릎, 허리, 골반에 주름이 잡혀요(재질 탭의 '주름'). 가슴 사이를 팽팽하게 이은 모양, 어깨 트임, 발고리, 비스듬한 끝단도 만들 수 있고, 끝단마다 마감을 다르게 할 수 있어요. 새 모양과 주름은 고른 다음 아바타를 업로드하면 게임에 나와요.",
-      "en": "Fabric can now crease at the elbows, knees, waist and hips as you move (Folds, on the Material tab). You can also stretch the fabric taut across the chest, make cutaway sides, stirrups and slanted edges, and give each edge its own finish. To see new shapes and folds in game, pick them and upload your avatar.",
-      "zhHans": "动起来时，手肘、膝盖、腰和胯部会出现褶皱（在“材质”标签页的“褶皱”里）。还可以让布料在胸部之间绷紧，或者做削肩、踩脚和倾斜的边缘，每条边缘都可以分别设置收口。选好新的形状或褶皱后上传模型，就能在游戏里看到。",
-      "zhHant": "動起來時，手肘、膝蓋、腰和髖部會出現皺褶（在「材質」分頁的「皺褶」裡）。還可以讓布料在胸部之間繃緊，或是做削肩、踩腳和傾斜的邊緣，每條邊緣都可以分別設定收邊。選好新的形狀或皺褶後上傳模型，就能在遊戲裡看到。"
+      "ja": "体が太ももやひざなど、いくつかのメッシュに分かれているアバターでも、タイツを作れるようになりました。メッシュは自動でまとまり、「レイヤー」タブの一番下にある「体のメッシュ」で確認や追加ができます。服に隠れる体がオフのままで、タイツの下に肌がないときは、インスペクターの「オン」で戻せます。",
+      "ko": "몸이 허벅지, 무릎처럼 여러 메시로 나뉜 아바타에서도 타이즈를 만들 수 있어요. 메시는 자동으로 묶이고, '레이어' 탭 맨 아래 '몸 메시'에서 확인하거나 더할 수 있어요. 옷에 가려지던 몸이 꺼진 채라 타이즈 아래에 살이 없으면 인스펙터의 '켜기'로 되돌릴 수 있어요.",
+      "en": "Tights now work on avatars whose body is split into several meshes, such as thigh and knee. The meshes are gathered for you, and you can check or add to them under 'Body meshes' at the bottom of the Layers tab. If parts an outfit used to hide are still off and there is no skin under your tights, press 'Turn on' in the inspector.",
+      "zhHans": "身体分成大腿、膝盖等几个网格的模型，现在也可以制作丝袜了。网格会自动归在一起，可以在“图层”标签页最下面的“身体网格”里查看或添加。如果被衣服挡住的身体还关着，丝袜下面没有皮肤，点 Inspector 里的“打开”就能恢复。",
+      "zhHant": "身體分成大腿、膝蓋等幾個網格的模型，現在也可以製作絲襪了。網格會自動歸在一起，可以在「圖層」分頁最下面的「身體網格」裡查看或新增。如果被衣服擋住的身體還關著，絲襪下面沒有皮膚，點 Inspector 裡的「打開」就能恢復。"
     },
     {
       "name": "Easy Hair Styler",
