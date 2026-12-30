@@ -5,14 +5,14 @@
       "nameJa": "イージークローゼットレイヤー",
       "nameKo": "이지 옷장 레이어",
       "type": "EasyClosetLayer.EditorScripts.EasyClosetLayerEditor",
-      "version": "1.3.11",
+      "version": "1.3.12",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-closet-layer/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Closet_Layer",
-      "ja": "中国語で使っているとき、ブラシをオンにしてもシーンビューのパネルが出なかったのを直しました。ほかの言語では起きていません。アバターをアップロードし直さなくて大丈夫です。",
-      "ko": "중국어로 쓸 때 브러시를 켜도 Scene 뷰 패널이 나오지 않던 문제를 고쳤어요. 다른 언어에서는 생기지 않았어요. 아바타를 다시 업로드하지 않아도 돼요.",
-      "en": "In Chinese, the Scene view panel didn't show up when you turned the brush on. Fixed. Other languages weren't affected, and you don't need to upload your avatar again.",
-      "zhHans": "修复了使用中文时，打开笔刷后 Scene 视图里的面板不显示的问题。其他语言没有这个问题，也不需要重新上传模型。",
-      "zhHant": "修正了使用中文時，開啟筆刷後 Scene 視窗裡的面板不顯示的問題。其他語言沒有這個問題，也不需要重新上傳模型。"
+      "ja": "服の重なりの計算を速くしました。服を7着着せたアバターで、約1.2秒かかっていた計算が約0.4秒になりました（手元の PC で計測）。見た目は v1.3.11 と同じなので、アバターをアップロードし直さなくて大丈夫です。上書きで更新しても、前のバージョンのまま動いてしまうことがあったのも直しました。そうなっている方も、フォルダを削除せずにそのままインポートすれば新しくなります。",
+      "ko": "옷 겹침 계산이 빨라졌어요. 옷을 일곱 벌 입힌 아바타에서 1.2초쯤 걸리던 계산이 0.4초쯤으로 줄었어요(저희 PC에서 쟀어요). 보이는 모습은 v1.3.11과 같아서 아바타를 다시 업로드하지 않아도 돼요. 덮어써서 업데이트해도 예전 버전이 그대로 돌던 문제도 고쳤어요. 지금 그런 상태여도 폴더를 지우지 말고 그대로 임포트하면 새 버전으로 바뀌어요.",
+      "en": "Working out how clothes overlap is faster. For an avatar wearing seven garments it took about 1.2 seconds on our PC, and now takes about 0.4. Your avatar looks the same as with v1.3.11, so you don't need to upload it again. Importing an update over the old version could also leave the old one running. That's fixed, and if you're stuck on an old version now, just import this one without deleting the folder.",
+      "zhHans": "衣服重叠的计算变快了。给模型穿7件衣服时，原来约1.2秒的计算现在约0.4秒（在我们的电脑上测得）。外观和 v1.3.11 一样，不需要重新上传模型。还修复了覆盖更新后仍在使用旧版本的问题。现在遇到这种情况的话，不用删除文件夹，直接导入这个版本就能更新。",
+      "zhHant": "衣服重疊的計算變快了。給模型穿7件衣服時，原本約1.2秒的計算現在約0.4秒（在我們的電腦上測得）。外觀和 v1.3.11 一樣，不需要重新上傳模型。也修正了覆蓋更新後仍在使用舊版本的問題。現在遇到這種情況的話，不用刪除資料夾，直接匯入這個版本就能更新。"
     },
     {
       "name": "Easy Ikiiki",
