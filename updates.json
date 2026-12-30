@@ -33,14 +33,14 @@
       "nameJa": "エピックソウルトランスレーター",
       "nameKo": "에픽 소울 트랜슬레이터",
       "type": "EpicSoulTranslator.EditorScripts.EpicSoulFormEditor",
-      "version": "1.1.4",
+      "version": "1.1.5",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/epic-soul-translator/manual/",
       "folder": "Assets/Eukkbi_Soft/Epic_Soul_Translator",
-      "ja": "インスペクターが中国語（簡体字と繁体字）でも使えるようになりました。言語は、右上のリストから選べます。ほかの機能は変わっていないので、アバターをアップロードし直さなくて大丈夫です。アプリの exe もそのままで使えます。",
-      "ko": "인스펙터를 중국어(간체와 번체)로도 쓸 수 있어요. 언어는 오른쪽 위 목록에서 골라요. 다른 기능은 그대로라서 아바타를 다시 업로드하지 않아도 되고, 앱의 exe도 그대로 쓰면 돼요.",
-      "en": "The inspector now comes in Chinese, both Simplified and Traditional. Pick your language from the list at the top right. Nothing else has changed, so you don't need to upload your avatar again, and you can keep the app's exe.",
-      "zhHans": "Inspector 现在支持简体中文和繁体中文了。语言可以在右上角的列表里选择。其他功能没有变化，不需要重新上传模型，OSC 程序的 exe 也不用更换。",
-      "zhHant": "Inspector 現在支援簡體中文和繁體中文了。語言可以在右上角的清單裡選擇。其他功能沒有變化，不需要重新上傳模型，OSC 程式的 exe 也不用更換。"
+      "ja": "アバターによっては、もともとあるゲーム内メニューで切り替えた服や表情、ハンドジェスチャーの表情が、一度変わると元に戻らなくなっていたのを直しました。あてはまる方は、更新してからアバターをアップロードし直してください。アプリの exe はそのままで使えます。",
+      "ko": "아바타에 따라, 원래 있던 게임 메뉴로 바꾼 옷이나 표정, 손 제스처 표정이 한 번 바뀌면 되돌아오지 않던 문제를 고쳤어요. 해당되면 업데이트한 다음 아바타를 다시 업로드해 주세요. 앱의 exe는 그대로 쓰면 돼요.",
+      "en": "On some avatars, clothes and expressions you switched in the avatar's own menu, and hand gesture expressions too, wouldn't go back once they had changed. That's fixed. If you've seen this, update and upload your avatar again. You can keep the app's exe.",
+      "zhHans": "修复了部分模型上的问题：用模型原有的游戏内菜单切换过的衣服和表情，还有手势表情，变了一次就恢复不了。遇到过这个问题的话，请更新后重新上传模型。OSC 程序的 exe 不用更换。",
+      "zhHant": "修正了部分模型上的問題：用模型原有的遊戲內選單切換過的衣服和表情，還有手勢表情，變了一次就恢復不了。遇過這個問題的話，請更新後重新上傳模型。OSC 程式的 exe 不用更換。"
     },
     {
       "name": "Easy Tights Maker",
