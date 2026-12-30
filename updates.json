@@ -61,14 +61,14 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.3.1",
+      "version": "1.3.2",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "すでに髪キメラをしているアバターでも、髪の色と質感をそろえられるようになりました。「髪型ミックス」タブのいちばん上から選べます。",
-      "ko": "이미 여러 헤어를 섞어 둔 키메라 아바타에서도 머리의 색과 결을 맞출 수 있어요. '머리 섞기' 탭 맨 위에서 골라요.",
-      "en": "You can now match the colour and look of hair you had already mixed on your avatar yourself. It's at the top of the Mix tab.",
-      "zhHans": "已经自己混搭过多个发型的模型，现在也可以统一头发的颜色和质感。在“混搭”页最上方选择。",
-      "zhHant": "已經自己混搭過多個髮型的模型，現在也可以統一頭髮的顏色和質感。在「混搭」頁最上方選擇。"
+      "ja": "アバターに元からあるメニューのスイッチが、一度切り替えると元に戻らなくなる不具合を直しました。更新したあとに、アバターをもう一度アップロードしてください。",
+      "ko": "아바타에 원래 있던 메뉴의 스위치를 한 번 바꾸면 다시 돌아오지 않던 문제를 고쳤어요. 업데이트한 다음 아바타를 다시 업로드해 주세요.",
+      "en": "Fixed switches in your avatar's own menu that changed once and then wouldn't change back. After updating, please upload your avatar again.",
+      "zhHans": "修复了模型自带菜单中的开关切换一次后就无法恢复的问题。更新后，请重新上传模型。",
+      "zhHant": "修復了模型內建選單中的開關切換一次後就無法恢復的問題。更新後，請重新上傳模型。"
     },
     {
       "name": "Avatar Diagnostics",
