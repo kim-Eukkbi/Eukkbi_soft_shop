@@ -61,14 +61,14 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.3.2",
+      "version": "1.3.3",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "アバターに元からあるメニューのスイッチが、一度切り替えると元に戻らなくなる不具合を直しました。更新したあとに、アバターをもう一度アップロードしてください。",
-      "ko": "아바타에 원래 있던 메뉴의 스위치를 한 번 바꾸면 다시 돌아오지 않던 문제를 고쳤어요. 업데이트한 다음 아바타를 다시 업로드해 주세요.",
-      "en": "Fixed switches in your avatar's own menu that changed once and then wouldn't change back. After updating, please upload your avatar again.",
-      "zhHans": "修复了模型自带菜单中的开关切换一次后就无法恢复的问题。更新后，请重新上传模型。",
-      "zhHant": "修復了模型內建選單中的開關切換一次後就無法恢復的問題。更新後，請重新上傳模型。"
+      "ja": "顔のメッシュを作り変えるほかのツールと一緒に使うと、アップロードするときや再生モードに入ったときに Unity が落ちることがあった不具合を直しました。同じことが起きていた方は、更新してからもう一度お試しください。",
+      "ko": "얼굴 메시를 바꾸는 다른 도구와 함께 쓰면 업로드할 때나 재생 모드에 들어갈 때 유니티가 꺼질 수 있던 문제를 고쳤어요. 같은 일을 겪으셨다면 업데이트한 다음 다시 해 보세요.",
+      "en": "Fixed Unity crashing on upload or when entering Play mode, which could happen together with other tools that rebuild the face mesh. If that happened to you, please update and try again.",
+      "zhHans": "修复了与其他会改动脸部网格的工具一起使用时，上传或进入播放模式时 Unity 可能崩溃的问题。如果遇到过这种情况，请更新后再试一次。",
+      "zhHant": "修復了與其他會改動臉部網格的工具一起使用時，上傳或進入播放模式時 Unity 可能當機的問題。如果遇過這種情況，請更新後再試一次。"
     },
     {
       "name": "Avatar Diagnostics",
