@@ -47,14 +47,14 @@
       "nameJa": "イージータイツメーカー",
       "nameKo": "이지 타이즈 메이커",
       "type": "EasyTightsMaker.EditorScripts.EasyTightsEditor",
-      "version": "1.5.1",
+      "version": "1.5.2",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-tights-maker/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Tights_Maker",
-      "ja": "体が太ももやひざなど、いくつかのメッシュに分かれているアバターでも、タイツを作れるようになりました。メッシュは自動でまとまり、「レイヤー」タブの一番下にある「体のメッシュ」で確認や追加ができます。服に隠れる体がオフのままで、タイツの下に肌がないときは、インスペクターの「オン」で戻せます。",
-      "ko": "몸이 허벅지, 무릎처럼 여러 메시로 나뉜 아바타에서도 타이즈를 만들 수 있어요. 메시는 자동으로 묶이고, '레이어' 탭 맨 아래 '몸 메시'에서 확인하거나 더할 수 있어요. 옷에 가려지던 몸이 꺼진 채라 타이즈 아래에 살이 없으면 인스펙터의 '켜기'로 되돌릴 수 있어요.",
-      "en": "Tights now work on avatars whose body is split into several meshes, such as thigh and knee. The meshes are gathered for you, and you can check or add to them under 'Body meshes' at the bottom of the Layers tab. If parts an outfit used to hide are still off and there is no skin under your tights, press 'Turn on' in the inspector.",
-      "zhHans": "身体分成大腿、膝盖等几个网格的模型，现在也可以制作丝袜了。网格会自动归在一起，可以在“图层”标签页最下面的“身体网格”里查看或添加。如果被衣服挡住的身体还关着，丝袜下面没有皮肤，点 Inspector 里的“打开”就能恢复。",
-      "zhHant": "身體分成大腿、膝蓋等幾個網格的模型，現在也可以製作絲襪了。網格會自動歸在一起，可以在「圖層」分頁最下面的「身體網格」裡查看或新增。如果被衣服擋住的身體還關著，絲襪下面沒有皮膚，點 Inspector 裡的「打開」就能恢復。"
+      "ja": "ストッキングとレオタード生地のタイツで、足の甲や足の裏に髪の毛のように細いすき間ができて、肌が見えることがあったのを直しました。更新して Unity でシーンを開いてから、アップロードし直してください。",
+      "ko": "스타킹과 레오타드 원단 타이즈에서 발등이나 발바닥에 머리카락처럼 가는 틈이 생겨 살이 보이던 문제를 고쳤어요. 업데이트하고 Unity에서 씬을 연 뒤 다시 업로드해 주세요.",
+      "en": "Fixed a hair-thin gap on the top or the sole of the foot that let the skin show through stockings and leotard fabric. Update, open your scene in Unity, then upload again.",
+      "zhHans": "修复了丝袜和连体衣面料在脚背或脚底出现头发丝一样细的缝隙、露出皮肤的问题。更新后在 Unity 里打开场景，再重新上传。",
+      "zhHant": "修正了絲襪和韻律服布料在腳背或腳底出現頭髮絲一樣細的縫隙、露出皮膚的問題。更新後在 Unity 裡開啟場景，再重新上傳。"
     },
     {
       "name": "Easy Hair Styler",
