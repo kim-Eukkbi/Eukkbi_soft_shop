@@ -61,14 +61,14 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.3.4",
+      "version": "1.3.5",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "画面全体に影や光の効果をかけるギミックと一緒に使うと、アバターによって髪が全部透けて見える不具合を直しました。同じことが起きていた方は、更新してからもう一度アップロードしてください。",
-      "ko": "화면 전체에 그림자나 빛 효과를 입히는 기믹과 함께 쓰면 일부 아바타에서 머리가 전부 비쳐 보이던 문제를 고쳤어요. 같은 일을 겪으셨다면 업데이트한 다음 다시 업로드해 주세요.",
-      "en": "Fixed hair looking completely see-through on some avatars when used together with gimmicks that put shadows or light effects over the whole screen. If that happened to you, please update and upload your avatar again.",
-      "zhHans": "修复了在部分模型上，与给整个画面添加阴影或光效的道具一起使用时，头发可能全部变透明的问题。如果遇到过这种情况，请更新后重新上传模型。",
-      "zhHant": "修復了在部分模型上，與替整個畫面加上陰影或光效的道具一起使用時，頭髮可能全部變透明的問題。如果遇過這種情況，請更新後重新上傳模型。"
+      "ja": "黒い髪など、とても暗い色の髪で、前髪が眉のあたりから消えたように見える不具合を直しました。前髪は目のすぐ上まで残り、目の前だけが透けます。一部のアバターで、目のまわりの透ける範囲が広くなりすぎていたのも直しています。アップロード済みのアバターは、もう一度アップロードすると反映されます。",
+      "ko": "검은 머리처럼 아주 어두운 색의 머리에서 앞머리가 눈썹 언저리부터 사라진 것처럼 보이던 문제를 고쳤어요. 이제 앞머리는 눈 바로 위까지 남고 눈 앞만 비쳐요. 일부 아바타에서 눈가의 비치는 범위가 너무 넓던 것도 고쳤어요. 이미 업로드한 아바타는 다시 업로드하면 바뀌어요.",
+      "en": "On black and very dark hair, the bangs could look as if they were gone from the brows down. Now they stay until just above the eyes, and only the part in front of the eyes is see-through. On some avatars the see-through area around the eyes was too large; that's fixed too. Avatars you've already uploaded change when you upload them again.",
+      "zhHans": "修复了黑色等非常深的发色下，刘海从眉毛附近开始像消失了一样的问题。现在刘海会保留到眼睛正上方，只有眼睛前面会透明。部分模型上眼睛周围的透明范围过大的问题也已修复。已经上传的模型，重新上传后就会更新。",
+      "zhHant": "修復了黑色等非常深的髮色下，瀏海從眉毛附近開始像消失了一樣的問題。現在瀏海會保留到眼睛正上方，只有眼睛前面會透明。部分模型上眼睛周圍的透明範圍過大的問題也已修復。已經上傳的模型，重新上傳後就會更新。"
     },
     {
       "name": "Avatar Diagnostics",
