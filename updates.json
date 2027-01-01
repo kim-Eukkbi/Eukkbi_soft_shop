@@ -61,14 +61,14 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.3.5",
+      "version": "1.3.6",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "黒い髪など、とても暗い色の髪で、前髪が眉のあたりから消えたように見える不具合を直しました。前髪は目のすぐ上まで残り、目の前だけが透けます。一部のアバターで、目のまわりの透ける範囲が広くなりすぎていたのも直しています。アップロード済みのアバターは、もう一度アップロードすると反映されます。",
-      "ko": "검은 머리처럼 아주 어두운 색의 머리에서 앞머리가 눈썹 언저리부터 사라진 것처럼 보이던 문제를 고쳤어요. 이제 앞머리는 눈 바로 위까지 남고 눈 앞만 비쳐요. 일부 아바타에서 눈가의 비치는 범위가 너무 넓던 것도 고쳤어요. 이미 업로드한 아바타는 다시 업로드하면 바뀌어요.",
-      "en": "On black and very dark hair, the bangs could look as if they were gone from the brows down. Now they stay until just above the eyes, and only the part in front of the eyes is see-through. On some avatars the see-through area around the eyes was too large; that's fixed too. Avatars you've already uploaded change when you upload them again.",
-      "zhHans": "修复了黑色等非常深的发色下，刘海从眉毛附近开始像消失了一样的问题。现在刘海会保留到眼睛正上方，只有眼睛前面会透明。部分模型上眼睛周围的透明范围过大的问题也已修复。已经上传的模型，重新上传后就会更新。",
-      "zhHant": "修復了黑色等非常深的髮色下，瀏海從眉毛附近開始像消失了一樣的問題。現在瀏海會保留到眼睛正上方，只有眼睛前面會透明。部分模型上眼睛周圍的透明範圍過大的問題也已修復。已經上傳的模型，重新上傳後就會更新。"
+      "ja": "メッシュなどの髪色が、Unity で見たときとゲームで違う束に入ることがある不具合を直しました。元の髪をオフにして EditorOnly で残しているアバターなどで起きていました。これからは、Unity で見えているとおりの束に色が入ります。アバターに元からあるメニューで髪のマテリアルを切り替えると、髪色が消えることがある不具合も直しました。更新したあと、もう一度アップロードすると反映されます。",
+      "ko": "브릿지 같은 머리색이 유니티에서 볼 때와 게임에서 다른 가닥에 들어갈 수 있던 문제를 고쳤어요. 원래 머리를 끄고 EditorOnly로 남겨 둔 아바타 등에서 생겼어요. 이제 유니티에서 보이는 그대로 들어가요. 아바타에 원래 있던 메뉴로 머리 재질을 바꾸면 머리색이 사라질 수 있던 문제도 고쳤어요. 업데이트한 다음 다시 업로드하면 적용돼요.",
+      "en": "Streaks and other hair colours could land on different strands in the game than in Unity. It happened on avatars that still had their old hair on them, switched off and set to EditorOnly. Now the game shows the same strands you see in Unity. Hair colours could also disappear when one of the avatar's own menus swapped the hair material. That's fixed too. Update, then upload the avatar again.",
+      "zhHans": "修复了挑染等发色在 Unity 里和游戏里出现在不同发束上的问题。如果模型上还留着已关闭并设为 EditorOnly 的原有头发，就可能出现这种情况。现在游戏里的发束会和 Unity 里看到的一致。用模型自带的菜单切换头发材质时，发色有时会消失的问题也已修复。更新后请重新上传一次。",
+      "zhHant": "修復了挑染等髮色在 Unity 裡和遊戲裡出現在不同髮束上的問題。如果模型上還留著已關閉並設為 EditorOnly 的原有頭髮，就可能出現這種情況。現在遊戲裡的髮束會和 Unity 裡看到的一致。用模型內建的選單切換頭髮材質時，髮色有時會消失的問題也已修復。更新後請重新上傳一次。"
     },
     {
       "name": "Avatar Diagnostics",
