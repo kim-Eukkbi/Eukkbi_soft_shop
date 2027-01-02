@@ -189,7 +189,8 @@
     <li><span class="ui">ふちの影</span>　ふちのすぐ外の肌に落ちる影の濃さです。0 で影なし。薄手と厚手のストッキングだけに出ます。</li>
     <li><span class="ui">バンドの幅</span>　ストッキングのふちのバンドの幅です。ラテックスでは代わりに細いゴムのふち（<span class="ui">ゴムのふち</span>）になります。</li>
     <li><span class="ui">光の筋の強さ</span>・<span class="ui">ラメ</span>・<span class="ui">センターシーム</span>　光り方と、脚の後ろの縫い目です。</li>
-    <li><span class="ui">靴下のつま先</span>・<span class="ui">指の形</span>・<span class="ui">爪を包む</span>　足の指をまとめて包むか、指ごとに沿わせるか。指先の爪を覆うかどうかです。</li>
+    <li><span class="ui">靴下のつま先</span>・<span class="ui">指の形</span>・<span class="ui">爪を包む</span>　足の指をまとめて包むか、指ごとに沿わせるか。指先の爪を覆うかどうかです。動物の足のように指が太くて少ない足では、いつも指ごとに沿い、<span class="ui">靴下のつま先</span> と <span class="ui">指の形</span> は出ません。</li>
+    <li><span class="ui">しっぽも包む</span>　しっぽが体のメッシュに入っているアバターで、しっぽの所を通るタイツに出ます。オフなら、しっぽはそのまま外に出ます。オンなら、しっぽも同じ生地で包みます。v1.5.3 までに作ったタイツは包んだままです。</li>
   </ul>
 </section>
 
@@ -262,7 +263,8 @@
     <li><span class="n">2</span><span>表示された受付番号を、BOOTHのメッセージか Discord でお知らせください。送りたくないときは <span class="ui">コピーだけ</span> でコピーして、メッセージに貼り付けてください。</span></li>
   </ol>
   <h3 id="ja-history">更新履歴</h3>
-  <ul><li>v1.5.3　脚の部位を削除したり、脚をごく短くしたりすると、脚まわりのふちがギザギザになっていたのを直しました。胸が小さめのアバターで「胸の間をぴんと張る」をオンにすると、胸ではなくお腹のほうが張られていたのと、VRCFury も使っているアバターで MMD ワールドに入るとタイツの一部が消えることがあったのも直しました。ほかのツールで作り変えた服を着せていると、Unity が落ちることがあった不具合も直しています。更新して Unity でシーンを開いてから、アップロードし直してください。</li>
+  <ul><li>v1.5.4　しっぽが体のメッシュに入っているアバター（ケモノアバターなど）では、新しく作るタイツからしっぽがそのまま外に出るようになりました。包みたいときは「カット」タブの「しっぽも包む」をオンにしてください。前に作ったタイツはしっぽを包んだままで、同じスイッチをオフにすると外に出せます。動物の足のように指が太くて少ない足で、指の上に細いすき間ができていたのと、脚の短いアバターでパンストのウエストが両脇だけ上がっていたのも直しました。当てはまる方は、更新して Unity でシーンを開いてから、アップロードし直してください。おかしいところがあったら、「オプション」タブの「診断情報を見る・送る」からお知らせください。</li>
+    <li>v1.5.3　脚の部位を削除したり、脚をごく短くしたりすると、脚まわりのふちがギザギザになっていたのを直しました。胸が小さめのアバターで「胸の間をぴんと張る」をオンにすると、胸ではなくお腹のほうが張られていたのと、VRCFury も使っているアバターで MMD ワールドに入るとタイツの一部が消えることがあったのも直しました。ほかのツールで作り変えた服を着せていると、Unity が落ちることがあった不具合も直しています。更新して Unity でシーンを開いてから、アップロードし直してください。</li>
     <li>v1.5.2　ストッキングとレオタード生地のタイツで、足の甲や足の裏に髪の毛のように細いすき間ができて、肌が見えることがあったのを直しました。更新して Unity でシーンを開いてから、アップロードし直してください。</li>
     <li>v1.5.1　体が太ももやひざなど、いくつかのメッシュに分かれているアバターでも、タイツを作れるようになりました。メッシュは自動でまとまり、「レイヤー」タブの一番下にある「体のメッシュ」で確認や追加ができます。服に隠れる体がオフのままで、タイツの下に肌がないときは、インスペクターの「オン」で戻せます。</li>
     <li>v1.5.0　動くと、ひじ、ひざ、腰、足のつけ根にしわが寄るようになりました（素材タブの「しわ」）。胸の間をぴんと張った形、アメリカンスリーブ、トレンカ、斜めのふちも作れて、ふちごとに仕上げを変えられます。新しい形やしわは、選んでからアバターをアップロードするとゲーム内に出ます。明るい色のストッキングとレオタード生地のピンクのムラと、透けるストッキングのふちの内側に見えていた細い点線を直しました。シーンで非表示にしていたタイツが、ほかのタイツを編集するとまた表示されることがあったのも直しました。タイツを直したときの待ち時間も短くなりました。タイツのファイルが入ったフォルダーを消すと、素材が空のまま戻らなかったのも直しました。</li>
@@ -379,7 +381,8 @@
     <li><span class="ui">끝단 그림자</span>　끝단 바로 바깥 맨살에 지는 그림자의 진하기예요. 0이면 그림자가 없어요. 얇은 스타킹과 두꺼운 스타킹에만 나와요.</li>
     <li><span class="ui">밴드 폭</span>　스타킹 끝단 밴드의 폭이에요. 라텍스는 밴드 대신 얇은 고무 테(<span class="ui">고무 테 두께</span>)가 생겨요.</li>
     <li><span class="ui">빛줄기 세기</span>·<span class="ui">라메</span>·<span class="ui">센터 심</span>　빛나는 모양과 다리 뒤쪽 봉제선이에요.</li>
-    <li><span class="ui">양말 발끝</span>·<span class="ui">발가락 윤곽</span>·<span class="ui">손톱 덮기</span>　발가락을 한 장으로 감쌀지 하나하나에 붙일지, 손끝의 손톱을 덮을지 정해요.</li>
+    <li><span class="ui">양말 발끝</span>·<span class="ui">발가락 윤곽</span>·<span class="ui">손톱 덮기</span>　발가락을 한 장으로 감쌀지 하나하나에 붙일지, 손끝의 손톱을 덮을지 정해요. 동물 발처럼 발가락이 굵고 몇 개 없는 발은 늘 발가락 하나하나에 붙고, <span class="ui">양말 발끝</span>과 <span class="ui">발가락 윤곽</span>이 나오지 않아요.</li>
+    <li><span class="ui">꼬리도 덮기</span>　꼬리가 몸 메시에 들어 있는 아바타에서, 꼬리 자리를 지나는 타이즈에 나와요. 끄면 꼬리가 그대로 밖으로 나오고, 켜면 꼬리도 같은 천으로 덮어요. v1.5.3까지 만든 타이즈는 꼬리를 덮은 그대로예요.</li>
   </ul>
 </section>
 
@@ -452,7 +455,8 @@
     <li><span class="n">2</span><span>화면에 나온 접수 번호를 BOOTH 메시지나 Discord로 알려 주세요. 보내기 싫으면 <span class="ui">복사만 하기</span>로 복사해서 메시지에 붙여 넣어 주세요.</span></li>
   </ol>
   <h3 id="ko-history">업데이트 기록</h3>
-  <ul><li>v1.5.3　다리 부위를 지우거나 다리를 아주 짧게 하면 다리 둘레 끝단이 들쭉날쭉하던 문제를 고쳤어요. 가슴이 작은 아바타에서 "가슴 사이 팽팽하게"가 배에 걸리던 문제와, VRCFury도 쓰는 아바타로 MMD 월드에 가면 타이즈 일부가 사라지던 문제도 고쳤어요. 다른 도구가 다시 만든 옷을 입히면 Unity가 꺼질 수 있던 문제도 없앴어요. 업데이트하고 Unity에서 씬을 연 뒤 다시 업로드해 주세요.</li>
+  <ul><li>v1.5.4　꼬리가 몸 메시에 들어 있는 아바타(퍼리 아바타 등)에서는 새로 만드는 타이즈 밖으로 꼬리가 그대로 나와요. 덮고 싶으면 "재단" 탭의 "꼬리도 덮기"를 켜 주세요. 전에 만든 타이즈는 꼬리를 덮은 그대로예요. 같은 스위치를 끄면 꼬리가 나와요. 동물 발처럼 발가락이 굵고 몇 개 없는 발에서 발가락 위에 가는 틈이 생기던 문제와, 다리가 짧은 아바타에서 팬티스타킹 허리가 양옆만 올라가던 문제도 고쳤어요. 해당되면 업데이트하고 Unity에서 씬을 연 뒤 다시 업로드해 주세요. 이상한 곳이 보이면 "옵션" 탭의 "진단 정보 보기·보내기"로 알려 주세요.</li>
+    <li>v1.5.3　다리 부위를 지우거나 다리를 아주 짧게 하면 다리 둘레 끝단이 들쭉날쭉하던 문제를 고쳤어요. 가슴이 작은 아바타에서 "가슴 사이 팽팽하게"가 배에 걸리던 문제와, VRCFury도 쓰는 아바타로 MMD 월드에 가면 타이즈 일부가 사라지던 문제도 고쳤어요. 다른 도구가 다시 만든 옷을 입히면 Unity가 꺼질 수 있던 문제도 없앴어요. 업데이트하고 Unity에서 씬을 연 뒤 다시 업로드해 주세요.</li>
     <li>v1.5.2　스타킹과 레오타드 원단 타이즈에서 발등이나 발바닥에 머리카락처럼 가는 틈이 생겨 살이 보이던 문제를 고쳤어요. 업데이트하고 Unity에서 씬을 연 뒤 다시 업로드해 주세요.</li>
     <li>v1.5.1　몸이 허벅지, 무릎처럼 여러 메시로 나뉜 아바타에서도 타이즈를 만들 수 있어요. 메시는 자동으로 묶이고, '레이어' 탭 맨 아래 '몸 메시'에서 확인하거나 더할 수 있어요. 옷에 가려지던 몸이 꺼진 채라 타이즈 아래에 살이 없으면 인스펙터의 '켜기'로 되돌릴 수 있어요.</li>
     <li>v1.5.0　움직이면 팔꿈치, 무릎, 허리, 골반에 주름이 잡혀요(재질 탭의 '주름'). 가슴 사이를 팽팽하게 이은 모양, 어깨 트임, 발고리, 비스듬한 끝단도 만들 수 있고, 끝단마다 마감을 다르게 할 수 있어요. 새 모양과 주름은 고른 다음 아바타를 업로드하면 게임에 나와요. 밝은 색 스타킹과 레오타드 원단의 분홍빛 얼룩, 비치는 스타킹의 끝단 안쪽에 보이던 가는 점선을 고쳤어요. 씬에서 꺼 둔 타이즈가 다른 타이즈를 고치면 다시 켜지던 문제도 고쳤어요. 타이즈를 고칠 때 기다리는 시간도 줄었어요. 타이즈 파일이 든 폴더를 지우면 재질이 빈 채로 돌아오지 않던 문제도 고쳤어요.</li>
@@ -569,7 +573,8 @@
     <li><span class="ui">Edge shadow</span>　How dark the shadow on the skin just outside the edge is. 0 = no shadow. Only for sheer and thick stockings.</li>
     <li><span class="ui">Band width</span>　How wide the band at the edge of stockings is. Latex gets a thin rolled rubber rim instead (<span class="ui">Rubber rim</span>).</li>
     <li><span class="ui">Highlight strength</span>, <span class="ui">Sparkle</span>, <span class="ui">Centre seam</span>　How the light falls, and the seam down the back of the leg.</li>
-    <li><span class="ui">Sock toe</span>, <span class="ui">Toe shape</span>, <span class="ui">Cover the nails</span>　Wrap the toes together or follow each toe, and whether the fingertips cover the nails.</li>
+    <li><span class="ui">Sock toe</span>, <span class="ui">Toe shape</span>, <span class="ui">Cover the nails</span>　Wrap the toes together or follow each toe, and whether the fingertips cover the nails. On feet with only a few thick toes, like paws, the tights always follow each toe, and <span class="ui">Sock toe</span> and <span class="ui">Toe shape</span> aren't shown.</li>
+    <li><span class="ui">Cover the tail</span>　Shown on avatars whose tail is part of the body mesh, for tights that pass over the place where the tail begins. Off, the tail stays out. On, it is covered with the same fabric. Tights made up to v1.5.3 still cover it.</li>
   </ul>
 </section>
 
@@ -642,7 +647,8 @@
     <li><span class="n">2</span><span>Tell us the reference number it shows, by BOOTH message or on Discord. If you'd rather not send it, use <span class="ui">Copy only</span> and paste the report into your message.</span></li>
   </ol>
   <h3 id="en-history">Version history</h3>
-  <ul><li>v1.5.3　Fixed: the edge round the legs came out jagged when you deleted the leg parts or made them very short. On avatars with a smaller chest, "Taut across the chest" went to the belly instead. On avatars that also use VRCFury, part of the tights could disappear in MMD worlds. Unity could also crash with clothes that another tool had rebuilt. Update, open your scene in Unity, then upload again.</li>
+  <ul><li>v1.5.4　On avatars whose tail is part of the body mesh (furry avatars, for example), new tights now leave the tail out. To cover it, turn on "Cover the tail" on the Cut tab. Tights you made before still cover the tail; turn that switch off to let it out. Fixed: thin gaps over the toes on feet with only a few thick toes, like paws, and a pantyhose waist that climbed at the sides on avatars with short legs. If that's you, update, open your scene in Unity, then upload again. If something looks wrong, let me know with "View and send diagnostics" on the Options tab.</li>
+    <li>v1.5.3　Fixed: the edge round the legs came out jagged when you deleted the leg parts or made them very short. On avatars with a smaller chest, "Taut across the chest" went to the belly instead. On avatars that also use VRCFury, part of the tights could disappear in MMD worlds. Unity could also crash with clothes that another tool had rebuilt. Update, open your scene in Unity, then upload again.</li>
     <li>v1.5.2　Fixed a hair-thin gap on the top or the sole of the foot that let the skin show through stockings and leotard fabric. Update, open your scene in Unity, then upload again.</li>
     <li>v1.5.1　Tights now work on avatars whose body is split into several meshes, such as thigh and knee. The meshes are gathered for you, and you can check or add to them under "Body meshes" at the bottom of the Layers tab. If parts an outfit used to hide are still off and there is no skin under your tights, press "Turn on" in the inspector.</li>
     <li>v1.5.0　Fabric can now crease at the elbows, knees, waist and hips as you move (Folds, on the Material tab). You can also stretch the fabric taut across the chest, make cutaway sides, stirrups and slanted edges, and give each edge its own finish. To see new shapes and folds in game, pick them and upload your avatar. Fixed pink patches on light-coloured stockings and leotard fabric, and a thin dotted line just inside the edge of sheer stockings. Tights you had hidden in the scene could come back on when you edited another pair. That's fixed too. You also wait less each time you change your tights. If you deleted the folder with the files of your tights, their materials stayed empty. Now they come back.</li>
