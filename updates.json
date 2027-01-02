@@ -61,14 +61,14 @@
       "nameJa": "イージーヘアスタイラー",
       "nameKo": "이지 헤어 스타일러",
       "type": "EasyBangs.EditorScripts.EasyBangsText",
-      "version": "1.3.6",
+      "version": "1.3.7",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-hair-styler/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Hair_Styler",
-      "ja": "メッシュなどの髪色が、Unity で見たときとゲームで違う束に入ることがある不具合を直しました。元の髪をオフにして EditorOnly で残しているアバターなどで起きていました。これからは、Unity で見えているとおりの束に色が入ります。アバターに元からあるメニューで髪のマテリアルを切り替えると、髪色が消えることがある不具合も直しました。更新したあと、もう一度アップロードすると反映されます。",
-      "ko": "브릿지 같은 머리색이 유니티에서 볼 때와 게임에서 다른 가닥에 들어갈 수 있던 문제를 고쳤어요. 원래 머리를 끄고 EditorOnly로 남겨 둔 아바타 등에서 생겼어요. 이제 유니티에서 보이는 그대로 들어가요. 아바타에 원래 있던 메뉴로 머리 재질을 바꾸면 머리색이 사라질 수 있던 문제도 고쳤어요. 업데이트한 다음 다시 업로드하면 적용돼요.",
-      "en": "Streaks and other hair colours could land on different strands in the game than in Unity. It happened on avatars that still had their old hair on them, switched off and set to EditorOnly. Now the game shows the same strands you see in Unity. Hair colours could also disappear when one of the avatar's own menus swapped the hair material. That's fixed too. Update, then upload the avatar again.",
-      "zhHans": "修复了挑染等发色在 Unity 里和游戏里出现在不同发束上的问题。如果模型上还留着已关闭并设为 EditorOnly 的原有头发，就可能出现这种情况。现在游戏里的发束会和 Unity 里看到的一致。用模型自带的菜单切换头发材质时，发色有时会消失的问题也已修复。更新后请重新上传一次。",
-      "zhHant": "修復了挑染等髮色在 Unity 裡和遊戲裡出現在不同髮束上的問題。如果模型上還留著已關閉並設為 EditorOnly 的原有頭髮，就可能出現這種情況。現在遊戲裡的髮束會和 Unity 裡看到的一致。用模型內建的選單切換頭髮材質時，髮色有時會消失的問題也已修復。更新後請重新上傳一次。"
+      "ja": "ポニーテールやツインテールのように結んだ髪を染めると、後頭部だけ色が合わず、うなじに毛先の色が出ていた不具合を直しました。これからは、生え際から結び目を通って毛先まで、色がつながります。すでに染めてある髪は、今の見た目のままです。新しい染まり方にするときは、「髪色」タブで使っている色を一度オフにしてから、もう一度オンにしてください。そのあとアップロードし直すと反映されます。Modular Avatar のメニューで最初はオフになっている小物が、プレビュー写真に写ってしまう不具合を直しました。アバターや髪型の名前が長いときに、シーンビューのパネルが横に伸びたり、名前がスライダーに重なったりするのも直しています。",
+      "ko": "포니테일이나 트윈테일처럼 묶은 머리를 염색하면 뒤통수만 색이 안 맞고 목덜미에 머리끝 색이 나오던 문제를 고쳤어요. 이제 이마선에서 묶은 자리를 지나 머리끝까지 색이 이어져요. 이미 염색해 둔 머리는 지금 모습 그대로예요. 새로 고친 방식으로 바꾸려면 '머리색' 탭에서 쓰고 있는 색을 한 번 껐다가 다시 켜 주세요. 그런 다음 다시 업로드하면 적용돼요. Modular Avatar 메뉴로 켜고 끄는 소품 가운데 처음에 꺼져 있는 것까지 미리보기 사진에 나오던 문제와, 아바타나 헤어 이름이 길면 Scene 뷰의 패널이 옆으로 늘어나거나 이름이 슬라이더와 겹치던 문제도 고쳤어요.",
+      "en": "On tied hair, like a ponytail or twintails, hair colours didn't match at the back of the head, and the colour of the tips showed up at the nape. Now the colour runs from the hairline through the tie to the tips. Hair you've already dyed stays as it is. To switch it over, turn the colours you use off and on again in the Colour tab, then upload your avatar again. The preview pictures also showed accessories that a Modular Avatar menu keeps off at the start, and long names of avatars or hairstyles stretched the panel in the Scene view or ran into the sliders. Both are fixed too.",
+      "zhHans": "修复了给马尾、双马尾等扎起来的头发染色时，只有后脑勺颜色对不上、后颈处露出发尾颜色的问题。现在颜色会从发际线经过扎起的位置，一直连到发尾。已经染好的头发保持现在的样子。想换成新的染法时，请在“发色”标签页把正在使用的颜色关闭一次再打开，然后重新上传模型。用 Modular Avatar 菜单切换的配件中，一开始处于关闭状态的也会出现在预览图里，以及模型或发型名称较长时 Scene 视图的面板会被横向撑开、名称与滑块重叠，这两个问题也已修复。",
+      "zhHant": "修復了幫馬尾、雙馬尾等紮起來的頭髮染色時，只有後腦勺顏色對不上、後頸處露出髮尾顏色的問題。現在顏色會從髮際線經過紮起的位置，一直連到髮尾。已經染好的頭髮保持現在的樣子。想換成新的染法時，請在「髮色」分頁把正在使用的顏色關閉一次再打開，然後重新上傳模型。用 Modular Avatar 選單切換的配件中，一開始處於關閉狀態的也會出現在預覽圖裡，以及模型或髮型名稱較長時 Scene 視窗的面板會被橫向撐開、名稱與滑桿重疊，這兩個問題也已修復。"
     },
     {
       "name": "Avatar Diagnostics",
