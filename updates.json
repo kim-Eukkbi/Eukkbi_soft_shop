@@ -5,14 +5,14 @@
       "nameJa": "イージークローゼットレイヤー",
       "nameKo": "이지 옷장 레이어",
       "type": "EasyClosetLayer.EditorScripts.EasyClosetLayerEditor",
-      "version": "1.3.14",
+      "version": "1.4.0",
       "url": "https://kim-eukkbi.github.io/Eukkbi_soft_shop/easy-closet-layer/manual/",
       "folder": "Assets/Eukkbi_Soft/Easy_Closet_Layer",
-      "ja": "VRCFury も使っているアバターで、MMD ワールドにいるときに上の服をオフにすると、下の服に穴があいたり、へこんだままになったりすることがあったのを直しました。VRCFury を使っていて MMD ワールドに行く方は、更新してからアバターをアップロードし直してください。ほかの方は、アップロードし直さなくて大丈夫です。",
-      "ko": "VRCFury도 쓰는 아바타로 MMD 월드에서 위 옷을 끄면, 아래 옷에 구멍이 나거나 눌린 자국이 남을 때가 있던 문제를 고쳤어요. VRCFury를 쓰면서 MMD 월드에도 가신다면 업데이트한 다음 아바타를 다시 업로드해 주세요. 그 외에는 다시 업로드하지 않아도 돼요.",
-      "en": "On avatars that also use VRCFury, switching off the top garment in an MMD world could leave holes or dents in the one underneath. That's fixed. If you use VRCFury and go to MMD worlds, update and upload the avatar again. If not, you don't have to upload it again.",
-      "zhHans": "装了 VRCFury 的模型在 MMD 世界里隐藏上层衣服后，下层衣服可能会留下破洞或凹陷，这个问题修复了。如果你用 VRCFury，并且会去 MMD 世界，请更新后重新上传模型。其他情况不需要重新上传。",
-      "zhHant": "有裝 VRCFury 的模型在 MMD 世界裡隱藏上層衣服後，下層衣服可能會留下破洞或凹陷，這個問題修正了。如果你有用 VRCFury，而且會去 MMD 世界，請更新後重新上傳模型。其他情況不需要重新上傳。"
+      "ja": "はみ出した部分を、クリックで消せるようになりました。服の ✎（ブラシ）を押して「消す」を選び、その部分をクリックしてください。隠れた部分を消すかどうかも、服ごとの ✂ で選べます。Unity を開いた直後や Play モードに入った直後に計算すると、中の服が消えすぎて、ゲーム内でジャケットのすき間などから途中で切れて見えることがあったのを直しました。裏地のあるジャケットなど、前を開けて着る服の裏地が、離れて見たときやワールドの鏡で中の服の手前に見えてしまうことがあったのも直しました。どちらかが起きていた方は、更新してからアバターをアップロードし直してください。ほかの方は、アップロードし直さなくて大丈夫です。",
+      "ko": "튀어나온 부분을 클릭해서 없앨 수 있어요. 옷의 ✎(브러시)를 누르고 '지우기'를 고른 다음 그 부분을 클릭하세요. 가려진 곳을 지울지도 옷마다 ✂로 고를 수 있어요. 유니티를 켠 직후나 Play 모드에 들어간 직후에 계산하면 안쪽 옷이 너무 많이 지워져서, 게임에서 재킷 틈으로 잘려 보일 때가 있던 문제를 고쳤어요. 안감이 있는 재킷처럼 앞을 열고 입는 옷의 안감이, 멀리서 보거나 월드 거울에 비췄을 때 안에 입은 옷 앞으로 보일 때가 있던 문제도 고쳤어요. 둘 중 하나라도 겪으셨다면 업데이트한 다음 아바타를 다시 업로드해 주세요. 그 외에는 다시 업로드하지 않아도 돼요.",
+      "en": "You can now remove a part that sticks out with a click: press the garment's ✎ (brush), pick \"Remove\" and click the part. Each garment also has a ✂ to choose whether its hidden parts are cut. Fixed: if the layers were worked out right after you opened Unity or entered Play mode, too much of the clothes underneath could be cut, and in game they looked cut off through the gap of a jacket. Also fixed: the lining of an open jacket could show in front of the clothes underneath when seen from a distance or in a world mirror. If you've had either of these, update and upload the avatar again. If not, you don't have to upload it again.",
+      "zhHans": "露出来的部分现在可以点击去掉：点击衣服那一行的 ✎（笔刷），选择“去掉”，再点击那个部分。是否删除被遮住的部分，也可以用每件衣服的 ✂ 来选择。修复了一个问题：刚打开 Unity 或刚进入 Play 模式就进行计算时，里面的衣服有时会被删掉太多，在游戏里从外套的缝隙看过去，像是被切掉了一块。另外，有里衬的外套等敞开穿的衣服，从远处看或者照世界里的镜子时，里衬有时会显示在里面衣服的前面，这个问题也修复了。遇到过其中一种情况的话，请更新后重新上传模型。其他情况不需要重新上传。",
+      "zhHant": "露出來的部分現在可以點擊去掉：點擊衣服那一行的 ✎（筆刷），選擇「去掉」，再點擊那個部分。是否刪除被遮住的部分，也可以用每件衣服的 ✂ 來選擇。修正了一個問題：剛開啟 Unity 或剛進入 Play 模式就進行計算時，裡面的衣服有時會被刪掉太多，在遊戲裡從外套的縫隙看過去，像是被切掉了一塊。另外，有內裡的外套等敞開穿的衣服，從遠處看或者照世界裡的鏡子時，內裡有時會顯示在裡面衣服的前面，這個問題也修正了。遇過其中一種情況的話，請更新後重新上傳模型。其他情況不需要重新上傳。"
     },
     {
       "name": "Easy Ikiiki",
